@@ -1,0 +1,4 @@
+Contact: mailto:contact@eudataproject.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://eudataproject.com/.well-known/security.txt

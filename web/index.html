@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>European Data Project — independent monitor of European security data</title>
+<meta name="description" content="Independent monitor of European security: Ukraine war casualties and displacement, EU accession progress, migration, cyber incidents and defence spending. Open data from Eurostat, the UN, GDELT and the Council of the EU, updated continuously.">
+
+<!-- __SITE_URL__ is substituted at container start from the SITE_URL variable
+     in .env. Absolute URLs are required here: Open Graph and canonical tags
+     are resolved by crawlers and scrapers that have no page context to
+     resolve a relative path against. -->
+<link rel="canonical" href="__SITE_URL__/">
+
+<meta name="author" content="Stephen Stirling">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="European Data Project">
+<meta property="og:title" content="European Data Project">
+<meta property="og:description" content="An independent monitor of European security, assembled from open data. Ukraine, EU accession, migration, cyber and defence — each figure shown with what it does and does not measure.">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="European Data Project — an independent monitor of European security, assembled from open data.">
+<meta property="og:locale" content="en_GB">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="European Data Project">
+<meta name="twitter:description" content="An independent monitor of European security, assembled from open data.">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
+
+<link rel="icon" href="favicon.svg?v=20261022a" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=20261022a" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png?v=20261022a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261022a">
+<meta name="theme-color" content="#06204f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<script>
+  // Google Consent Mode v2, defaults denied.
+  //
+  // This block has to run before gtag.js loads, otherwise the first pageview
+  // fires with cookies already written — which is exactly what consent is
+  // supposed to gate. gtag.js itself is not loaded here at all; app.js loads
+  // it only after an explicit accept.
+  //
+  // __GA_ID__ is substituted at container start from GA_MEASUREMENT_ID.
+  // Left unset, it stays as the literal placeholder, analytics never load,
+  // and no banner is shown.
+  window.EDP_GA_ID = '__GA_ID__';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+</script>
+<!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
+     browser cache, so without it a returning visitor keeps the OLD stylesheet
+     against NEW markup. Bump the value whenever style.css or app.js changes. -->
+<link rel="stylesheet" href="style.css?v=20261217a">
+<script>
+  // Applied before first paint to avoid a flash of the wrong theme.
+  // Dark is the default; the OS preference is not consulted. Light is opt-in
+  // via the toggle, and that choice persists.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('edp-theme'); } catch (e) { /* storage blocked */ }
+    document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "__SITE_URL__/#website",
+      "url": "__SITE_URL__/",
+      "name": "European Data Project",
+      "description": "An independent monitor of European security, assembled from open data.",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "__SITE_URL__/#dataset",
+      "name": "European security indicators",
+      "description": "Continuously updated indicators of European security: verified civilian casualties in Ukraine, temporary protection beneficiaries across EU states, EU accession chapter progress by candidate country, asylum applications and border refusals, government defence expenditure, and news coverage volume for conflict and cyber incidents.",
+      "url": "__SITE_URL__/",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-GB",
+      "keywords": [
+        "European security", "Ukraine", "Russia", "civilian casualties",
+        "temporary protection", "EU accession", "enlargement", "migration",
+        "asylum", "cyber incidents", "defence spending", "open data"
+      ],
+      "spatialCoverage": { "@type": "Place", "name": "Europe" },
+      "temporalCoverage": "2014/..",
+      "creator": {
+        "@type": "Person",
+        "name": "Stephen Stirling",
+        "jobTitle": "Product & BI Leader; Founder, European Data Project",
+        "url": "__SITE_URL__/#about",
+        "sameAs": [
+          "https://www.linkedin.com/in/stevestirling",
+          "https://github.com/stephenstirling"
+        ]
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "__SITE_URL__/api/metrics",
+          "name": "Metrics API — aggregated indicator values"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "__SITE_URL__/api/events",
+          "name": "Events API — individual dated incidents and milestones"
+        }
+      ],
+      "citation": [
+        "Eurostat", "United Nations Human Rights Monitoring Mission in Ukraine",
+        "The GDELT Project", "Council of the European Union"
+      ]
+    }
+  ]
+}
+</script>
+<!-- dataset-ld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-gas_storage_eu",
+   "name": "EU gas storage, % full",
+   "description": "How full EU underground gas storage is, as a share of working capacity, reported daily by the storage operators themselves. A percentage of capacity, not a volume. Capacity itself changes as sites are added or mothballed, so a flat line can hide a shrinking denominator — read it alongside the TWh series rather than on its own. The EU storage regulation sets a filling target for 1 November, but the level has been revised more than once; check the current figure before quoting one.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/gas_storage_eu?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/gas_storage_eu?format=json"
+    }
+   ],
+   "isBasedOn": "GIE AGSI+"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-gas_storage_twh",
+   "name": "Gas in storage",
+   "description": "Absolute energy held in EU underground storage, in terawatt-hours. The volume that matters for supply, as opposed to the percentage that gets quoted. Winter draw and summer injection dominate the shape, so compare against the same week in previous years rather than against last month.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/gas_storage_twh?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/gas_storage_twh?format=json"
+    }
+   ],
+   "isBasedOn": "GIE AGSI+"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-gas_storage_by_country",
+   "name": "Storage by country, % full",
+   "description": "How full each country's storage is on the latest reported gas day. Percentages are not comparable as supply: a state with small capacity can sit at 100% and still hold a fraction of what a larger neighbour holds at 60%. Ukraine is included — its storage is the largest in Europe and a security question in its own right.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/gas_storage_by_country?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/gas_storage_by_country?format=json"
+    }
+   ],
+   "isBasedOn": "GIE AGSI+"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-gas_flows",
+   "name": "Injection and withdrawal",
+   "description": "Gas flowing into storage against gas drawn out, across the EU. The crossover points mark the start and end of the heating season. A withdrawal spike in mild weather, or injection failing to start on time, is the signal worth noticing — not the absolute level.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/gas_flows?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/gas_flows?format=json"
+    }
+   ],
+   "isBasedOn": "GIE AGSI+"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-gas_route_map",
+   "name": "Caspian gas into Europe",
+   "description": "Where gas from Azerbaijan's Shah Deniz field crosses into the EU along the Southern Gas Corridor (SCP, TANAP, TAP), and how much of each border pipe is in use. Dots are the three EU border points with live data: Kipoi (Türkiye to Greece), Strandzha (Türkiye to Bulgaria, where TurkStream gas arrives) and Melendugno (TAP into Italy). Tap or hover a dot for its latest reading. Thin dotted lines are other gas pipelines (Blue Stream, TurkStream, Greenstream, Transmed, the Greece-Bulgaria interconnector) and the dashed line is the BTC oil pipeline, drawn for context only. Drag the map to pan and use the buttons to zoom, or choose Balkans for a close-up of the crossings. A border reading is gas passing a point, not who supplied a country: swaps and contracts can differ, and Kipoi gas is not all Azerbaijani. ENTSOG does not cover Azerbaijan, Georgia or Türkiye's own pipelines, so the route there is drawn but carries no data. Pipeline routes are traced from published maps through their main waypoints and simplified, so they show roughly where each line runs, not its surveyed path. A hollow grey ring means no telemetry for that gas day, never zero. Capacity is the operator's published technical capacity, which is updated irregularly.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/gas_route_map?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/gas_route_map?format=json"
+    }
+   ],
+   "isBasedOn": "ENTSOG; imagery NASA Blue Marble; relief and outlines Natural Earth"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-gas_route_flows",
+   "name": "Daily flow at the border points",
+   "description": "Physical gas flow per gas day at the three EU border points on the Southern Gas Corridor and TurkStream routes, for the last 60 days. Figures for the latest days are provisional and ENTSOG can revise them. Strandzha sums its two measurement points.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/gas_route_flows?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/gas_route_flows?format=json"
+    }
+   ],
+   "isBasedOn": "ENTSOG Transparency Platform"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-power_price_trend",
+   "name": "Day-ahead electricity prices",
+   "description": "The average day-ahead wholesale electricity price each day for six large markets, over the last 60 days. Wholesale auction prices, not what households pay, which adds network charges, taxes and supplier margins. Italy is its northern zone, Germany includes Luxembourg. A daily average hides the evening peaks that drive many of the costs.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/power_price_trend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/power_price_trend?format=json"
+    }
+   ],
+   "isBasedOn": "Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-power_price_by_country",
+   "name": "Electricity prices by country",
+   "description": "The average day-ahead wholesale price on each country's latest day, highest first. Gaps between neighbours show where cross-border lines are full. One bidding zone stands for each country (northern Italy, western Denmark, southern Norway and Sweden), so a national average could differ. Wholesale, not retail, prices.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/power_price_by_country?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/power_price_by_country?format=json"
+    }
+   ],
+   "isBasedOn": "Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-accession_chapters",
+   "name": "Negotiating chapters, of 33",
+   "description": "How far each candidate has progressed through the 33 negotiating chapters: provisionally closed, opened but not closed, and not yet opened. Provisional closure is not final — under the negotiating principles, nothing is settled until agreement is reached on all chapters. Chapter count also says nothing about difficulty: the rule-of-law chapters are far harder than the rest and are deliberately closed last. Target dates and Commission roadmaps (published 4 Nov 2026) are plans, not stage changes: a country's own accession target is not a forecast, and this chart moves only on Council decisions at an Accession Conference.",
+   "url": "__SITE_URL__/#accession",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/accession_chapters?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/accession_chapters?format=json"
+    }
+   ],
+   "isBasedOn": "Council of the EU"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-accession_alignment",
+   "name": "Acquis alignment score",
+   "description": "Each candidate's average preparedness across the 33 negotiating chapters in the latest Commission report, from Bruegel's coding of the Commission's wording on a 0-100 scale. A third-party reading of narrative reports, not an official score: the Commission publishes no number. A plain average treats every chapter as equal, though the rule-of-law chapters weigh far more in practice.",
+   "url": "__SITE_URL__/#accession",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/accession_alignment?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/accession_alignment?format=json"
+    }
+   ],
+   "isBasedOn": "Bruegel (Dabrowski & Louro)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_casualties",
+   "name": "Civilian casualties",
+   "description": "Civilians killed and injured in Ukraine, verified by UN human rights monitors. These are verified minimums, not estimates of the true toll. HRMMU states actual figures are likely considerably higher — verification lags, and access to occupied areas is limited. HRMMU also revises earlier months as verification continues: July 2026 was first published as 437 killed and later reported as 448, so a month's figure can rise after it first appears.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_casualties?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_casualties?format=json"
+    }
+   ],
+   "isBasedOn": "UN HRMMU"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_protection_stock",
+   "name": "Under temporary protection in the EU",
+   "description": "People from Ukraine holding active temporary protection status across EU states at month end. A stock, not arrivals. It falls when status is withdrawn or people return, so a decline does not by itself mean fewer people are leaving Ukraine.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_protection_stock?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_protection_stock?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asytpsm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_protection_by_country",
+   "name": "Host countries",
+   "description": "Where Ukrainians under temporary protection are hosted, at the latest month. Reflects where people registered, not necessarily where they now live — onward movement within the EU is not fully captured.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_protection_by_country?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_protection_by_country?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asytpsm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_refugees_europe",
+   "name": "Refugees from Ukraine recorded in Europe",
+   "description": "Refugees from Ukraine recorded by UNHCR across European host countries at the end of each year since the full-scale invasion, including non-EU hosts such as the UK, Moldova, Norway and Switzerland. A recorded stock, not arrivals, and not a count of who is physically present: people who move on or go home can stay on the books for a time, and a few may be counted in two countries. Russia is left out because its figure stopped being comparable when the authorities stopped sharing data. Annual points only; the EU temporary protection panels above are monthly.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_refugees_europe?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_refugees_europe?format=json"
+    }
+   ],
+   "isBasedOn": "UNHCR Refugee Data Finder"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_refugees_by_host",
+   "name": "Refugees from Ukraine by host country",
+   "description": "Where refugees from Ukraine were recorded at the end of the latest year UNHCR has published, across Europe. Shows where people are registered, which can lag where they live now. UNHCR reports Serbia and Kosovo together, shown here as Serbia. Russia is omitted because its figure is not comparable with the rest.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_refugees_by_host?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_refugees_by_host?format=json"
+    }
+   ],
+   "isBasedOn": "UNHCR Refugee Data Finder"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_alerts",
+   "name": "Oblasts under air raid alert",
+   "description": "How many Ukrainian oblasts had an active air raid alert at the moment of the last fetch. A snapshot, not a daily total. Alerts start and end within minutes, so this undercounts unless fetched frequently. Requires an API token; blank until set.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_alerts?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_alerts?format=json"
+    }
+   ],
+   "isBasedOn": "alerts.in.ua"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_news",
+   "name": "Strike and shelling coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that report strikes, shelling or drone and missile attacks in Ukraine. Media attention, not events. A spike means coverage rose — which may reflect a major attack, or simply a news cycle. Never read this as a count of incidents.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_news?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_news?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-conflict",
+   "name": "Ceasefire violation coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that report ceasefire violations or truce breaches, anywhere. Media attention, not verified violations. The OSCE monitoring mission that once counted these directly closed in March 2022; no equivalent live count exists.",
+   "url": "__SITE_URL__/#conflict",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/conflict?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/conflict?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-conflict_talk_vs_breach",
+   "name": "Ceasefire talk versus breach reports",
+   "description": "Two daily shares of English-language headlines: all ceasefire or truce stories, and the subset that report a violation or breach. Media attention, not events. When the first line rises alone, the story is usually negotiation; when both rise together, coverage is of a truce under strain. Neither line counts violations, and the OSCE no longer does either.",
+   "url": "__SITE_URL__/#conflict",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/conflict_talk_vs_breach?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/conflict_talk_vs_breach?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-conflict_truce_countries",
+   "name": "Where ceasefire stories are set",
+   "description": "Countries named in English-language ceasefire or truce headlines over the last 14 days. A headline counts for every country its story mentions, so a mediator or sponsor such as the US or Qatar is counted alongside the countries at war. Counts come from a sample of GDELT's 15-minute files and show relative attention, not totals.",
+   "url": "__SITE_URL__/#conflict",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/conflict_truce_countries?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/conflict_truce_countries?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-conflict_vs_strikes",
+   "name": "Ceasefire coverage against strike coverage",
+   "description": "The ceasefire-violation share and the Ukraine strike-and-shelling share, each scaled so its own 90-day average is 100, so the two can be compared on one axis. Compares shape, not size: the raw shares differ by an order of magnitude. A ceasefire line that follows strikes with a lag suggests truce news reacting to the fighting; it does not show cause. Both are media attention, not events.",
+   "url": "__SITE_URL__/#conflict",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/conflict_vs_strikes?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/conflict_vs_strikes?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-nato_spend",
+   "name": "NATO members' defence spending",
+   "description": "Each ally's core defence spending as a share of GDP in 2026, on NATO's own definition. Dotted lines mark the long-standing 2% guideline and the 3.5% core-defence share of the 5% by 2035 commitment made in 2025. 2025 and 2026 are NATO's estimates from July 2026, and the next edition will revise them. This is core defence spending only: the extra 1.5% of GDP for defence- and security-related investment in the 5% pledge is not included. The 3.5% target is a 2035 goal, not a current threshold. NATO definitions differ from Eurostat's, so these will not match the EU series.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/nato_spend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/nato_spend?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-nato_trend",
+   "name": "Defence spending since 2014",
+   "description": "Core defence spending as a share of GDP, 2014 to 2026, for the European and Canadian allies together, the United States, Germany and Poland. 2025 and 2026 are estimates. Aggregates include members from the year they joined (Finland 2023, Sweden 2024). A share of GDP can rise because spending grew or because the economy shrank.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/nato_trend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/nato_trend?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-nato_equipment",
+   "name": "Equipment share of defence spending",
+   "description": "The share of each ally's defence budget spent on major equipment and the research and development tied to it. NATO's guideline is at least 20%. Single-year shares swing with large purchases, so one high year does not show a lasting shift. Estimates for 2026, from NATO's July 2026 report.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/nato_equipment?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/nato_equipment?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-nato_per_capita",
+   "name": "Defence spending per person",
+   "description": "Core defence spending divided by population, in constant 2021 US dollars, for 2026. Constant dollars at 2021 prices and exchange rates, so the figures are lower than today's money and compare countries fairly rather than showing current budgets. 2026 values are estimates.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/nato_per_capita?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/nato_per_capita?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-nato_movers",
+   "name": "Biggest increases since 2014",
+   "description": "How many percentage points of GDP each ally's defence spending rose between 2014 and 2026. A change in share, not in money. Countries that started from a low base show large jumps for modest budgets, and the 2026 end point is an estimate.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/nato_movers?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/nato_movers?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-eu_stance_vote",
+   "name": "Vote share by party stance on the EU",
+   "description": "How each country's vote at its last national election before the October 2024 survey split between parties that country experts rate in favour of the EU (5 or more on a 7-point scale), mixed (above 3 and below 5) and opposed (3 or less). Parties not rated, independents and small parties make up the rest. The expert ratings are the survey's, not this site's, and a party's position can differ from its government's. Each bar is the last election before the survey, and the year is in the hover text. Countries that have voted since include Ireland and Romania (late 2024), Germany, Portugal, Czechia and the Netherlands (2025), and Slovenia, Denmark, Hungary, Bulgaria, Cyprus, Malta, Sweden, Latvia and Spain (2026), so their bars show the parliament before those votes. The results list above has the 2026 outcomes.",
+   "url": "__SITE_URL__/#elections",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/eu_stance_vote?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/eu_stance_vote?format=json"
+    }
+   ],
+   "isBasedOn": "Chapel Hill Expert Survey 2024 (Rovny et al.), vote shares from ParlGov and the survey team"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-eu_stance_vs_defence",
+   "name": "Pro-EU vote and military spending",
+   "description": "Each dot is a country: the share of its last pre-2024 national vote that went to parties rated in favour of the EU, against its military spending as a share of GDP in 2025. An association across about thirty countries, not a cause: spending also tracks proximity to Russia and wealth. The two measures come from different years, and the vote shares predate elections after late 2024.",
+   "url": "__SITE_URL__/#elections",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/eu_stance_vs_defence?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/eu_stance_vs_defence?format=json"
+    }
+   ],
+   "isBasedOn": "Chapel Hill Expert Survey 2024; SIPRI Military Expenditure Database via Our World in Data (2025)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-sipri_spend",
+   "name": "Military spending, latest year (SIPRI)",
+   "description": "Military spending as a share of GDP in 2025 for European countries, the United States, Canada and Russia, on SIPRI's definition. Ukraine, at about 40% of GDP, is left out so the scale stays readable. SIPRI counts more than NATO does, such as paramilitary forces, and uses its own GDP figures, so allies' shares will differ from the NATO charts above. Russia's figure is SIPRI's estimate.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/sipri_spend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/sipri_spend?format=json"
+    }
+   ],
+   "isBasedOn": "SIPRI Military Expenditure Database, via Our World in Data"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-sipri_gap",
+   "name": "Distance to the 3.5% target",
+   "description": "How many percentage points of GDP each NATO member would have to add to reach the 3.5% core-defence target agreed in 2025, from SIPRI's 2025 spending. The twenty biggest gaps are shown; members already at 3.5% have none. The target is for 2035, and NATO counts spending on its own definition, not SIPRI's, so a member can sit nearer or further than shown. A gap in points of GDP is not a gap in money: the same points are a far larger sum for a big economy than for a small one.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/sipri_gap?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/sipri_gap?format=json"
+    }
+   ],
+   "isBasedOn": "SIPRI Military Expenditure Database, via Our World in Data"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-sipri_trend",
+   "name": "Military spending since 2000 (SIPRI)",
+   "description": "Military spending as a share of GDP since 2000 for Russia, the United States, Poland, the United Kingdom, France and Germany. A share of GDP can rise because spending grew or because the economy shrank. SIPRI revises earlier years when new data arrives.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/sipri_trend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/sipri_trend?format=json"
+    }
+   ],
+   "isBasedOn": "SIPRI Military Expenditure Database, via Our World in Data"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-migration",
+   "name": "Asylum applications",
+   "description": "First-time and repeat asylum applications lodged across the EU, all citizenships. Applications, not arrivals or approvals. Ukrainians mostly use temporary protection instead, so they barely appear here.",
+   "url": "__SITE_URL__/#migration",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/migration?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/migration?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asyappctzm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-migration_by_country",
+   "name": "Applications by state",
+   "description": "Which European states (EU plus EFTA) received the most asylum applications over the period. Where applications were lodged, which is shaped by route and border geography as much as by destination preference.",
+   "url": "__SITE_URL__/#migration",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/migration_by_country?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/migration_by_country?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asyappctzm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-border_refusals",
+   "name": "Entry refusals at the external border",
+   "description": "Non-EU nationals refused entry at the EU's external border. Counts refusal decisions, not people — one person refused repeatedly is counted each time.",
+   "url": "__SITE_URL__/#migration",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/border_refusals?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/border_refusals?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_eirfs)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-cyber",
+   "name": "Cyberattack coverage",
+   "description": "Share of English-language news headlines GDELT saw each day about cyberattacks or ransomware, in stories GDELT places in Europe. Media attention, not incidents. Most breaches are never reported publicly, and large victims generate far more coverage than small ones.",
+   "url": "__SITE_URL__/#cyber",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/cyber?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/cyber?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-cyber_retail",
+   "name": "Supermarket and retail hack coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that link a hack or cyberattack to supermarkets, grocers, refrigeration or named European grocery chains. Media attention, not damage. It rises on the day an attack is reported, and shows nothing about how many stores or how much food was affected. The counts of stores in the chart beside it come from press reports, not from this series.",
+   "url": "__SITE_URL__/#cyber",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/cyber_retail?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/cyber_retail?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-cyber_infra",
+   "name": "Infrastructure attack coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that link a hack or cyberattack to energy, water, hospitals, transport, telecoms or pipelines, in stories GDELT places in Europe. Media attention, not incidents. The keyword match is broad, so a headline about a cyberattack on a hospital group and one about an energy company's customer data both count.",
+   "url": "__SITE_URL__/#cyber",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/cyber_infra?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/cyber_infra?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-cyber_ransomware",
+   "name": "Ransomware coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that mention ransomware, in stories GDELT places in Europe. Media attention, not incidents. A single large victim can dominate a week. Most ransomware cases are never made public.",
+   "url": "__SITE_URL__/#cyber",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/cyber_ransomware?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/cyber_ransomware?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-defense_spend",
+   "name": "Defence expenditure",
+   "description": "General government spending on defence as a share of GDP. Annual and lagging — typically a year or more behind. Uses the COFOG definition, which differs from NATO's, so figures will not match NATO published numbers. Shows the EU27 aggregate; if Eurostat stops publishing that geo code this panel goes empty rather than silently averaging countries.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/defense_spend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/defense_spend?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (gov_10a_exp, COFOG GF02)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-defense_news",
+   "name": "Defence spending coverage",
+   "description": "Share of English-language news headlines GDELT saw each day about European or NATO defence spending. Media attention, not budget movement. Leads the official figures above by a year or more, which is the point of showing both.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/defense_news?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/defense_news?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-defense_plant_blasts",
+   "name": "Arms and explosives plant blast coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that report an explosion at a factory, munitions plant or depot, in stories GDELT places in Europe. Media attention, not incidents. The match is broad, so a blast at a chemical or other factory in Europe also counts. The casualty figures beside it come from Serbian authorities, not from this series.",
+   "url": "__SITE_URL__/#defense",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/defense_plant_blasts?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/defense_plant_blasts?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  }
+ ]
+}
+</script>
+<!-- dataset-ld:end -->
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="rail">
+    <a class="rail-mark" href="#ukraine" aria-label="European Data Project — home">
+      <svg class="rail-logo-full" aria-hidden="true" focusable="false" viewBox="70 262 770 306"><defs>
+<linearGradient id="lfarcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#1a5cff"/><stop offset="1" stop-color="#19b8ff"/></linearGradient>
+<linearGradient id="lfdotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8cff"/></linearGradient>
+<linearGradient id="lfbarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lfbarF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff" stop-opacity="0"/><stop offset=".22" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lfdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
+</defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lfarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lfdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lfdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lfbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lfdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lfdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lfdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lfdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lfbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lfdotG)"/></g><path d="M420.64 357.0V315.0H451.3V321.54H428.44V350.46H452.14V357.0ZM427.84 338.88V332.46H448.72V338.88ZM486.86857142857144 357.6Q478.22857142857146 357.6 473.3385714285714 352.74Q468.4485714285714 347.88 468.4485714285714 338.7V315.0H476.24857142857144V338.4Q476.24857142857144 344.88 479.03857142857146 347.82Q481.8285714285715 350.76 486.92857142857144 350.76Q492.02857142857147 350.76 494.78857142857146 347.82Q497.54857142857145 344.88 497.54857142857145 338.4V315.0H505.22857142857146V338.7Q505.22857142857146 347.88 500.3385714285714 352.74Q495.4485714285714 357.6 486.86857142857144 357.6ZM524.1171428571429 357.0V315.0H541.3371428571429Q549.7371428571429 315.0 554.5071428571429 318.96000000000004Q559.2771428571428 322.92 559.2771428571428 329.94Q559.2771428571428 334.56 557.1171428571429 337.89Q554.9571428571429 341.22 550.9671428571429 342.99Q546.9771428571429 344.76 541.3971428571429 344.76H528.4371428571429L531.917142857143 341.22V357.0ZM551.5971428571429 357.0 540.9771428571429 341.76H549.3171428571429L559.9971428571429 357.0ZM531.917142857143 342.06 528.4371428571429 338.34H541.0371428571428Q546.1971428571429 338.34 548.8071428571429 336.12Q551.4171428571428 333.9 551.4171428571428 329.94Q551.4171428571428 325.92 548.8071428571429 323.76Q546.1971428571429 321.6 541.0371428571428 321.6H528.4371428571429L531.917142857143 317.76ZM595.6257142857144 357.6Q590.7057142857143 357.6 586.5657142857143 355.98Q582.4257142857143 354.36 579.3657142857144 351.45000000000005Q576.3057142857143 348.54 574.6257142857144 344.61Q572.9457142857143 340.68 572.9457142857143 336.0Q572.9457142857143 331.32 574.6257142857144 327.39Q576.3057142857143 323.46 579.3657142857144 320.54999999999995Q582.4257142857143 317.64 586.5657142857143 316.02Q590.7057142857143 314.4 595.5657142857143 314.4Q600.4857142857143 314.4 604.5957142857143 316.02Q608.7057142857143 317.64 611.7657142857142 320.54999999999995Q614.8257142857143 323.46 616.5057142857142 327.39Q618.1857142857143 331.32 618.1857142857143 336.0Q618.1857142857143 340.68 616.5057142857142 344.64Q614.8257142857143 348.6 611.7657142857142 351.48Q608.7057142857143 354.36 604.5957142857143 355.98Q600.4857142857143 357.6 595.6257142857144 357.6ZM595.5657142857143 350.76Q598.7457142857143 350.76 601.4457142857143 349.68Q604.1457142857143 348.6 606.1257142857144 346.59000000000003Q608.1057142857143 344.58 609.2157142857143 341.90999999999997Q610.3257142857143 339.24 610.3257142857143 336.0Q610.3257142857143 332.76 609.2157142857143 330.09000000000003Q608.1057142857143 327.42 606.1257142857144 325.40999999999997Q604.1457142857143 323.4 601.4457142857143 322.32Q598.7457142857143 321.24 595.5657142857143 321.24Q592.3857142857144 321.24 589.7157142857143 322.32Q587.0457142857143 323.4 585.0357142857143 325.40999999999997Q583.0257142857143 327.42 581.9157142857143 330.09000000000003Q580.8057142857143 332.76 580.8057142857143 336.0Q580.8057142857143 339.18 581.9157142857143 341.88Q583.0257142857143 344.58 585.0057142857142 346.59000000000003Q586.9857142857143 348.6 589.6857142857143 349.68Q592.3857142857144 350.76 595.5657142857143 350.76ZM634.4342857142857 357.0V315.0H651.7142857142857Q657.2942857142857 315.0 661.2842857142857 316.8Q665.2742857142857 318.6 667.4342857142857 321.96000000000004Q669.5942857142857 325.32 669.5942857142857 329.94Q669.5942857142857 334.56 667.4342857142857 337.91999999999996Q665.2742857142857 341.28 661.2842857142857 343.08Q657.2942857142857 344.88 651.7142857142857 344.88H638.7542857142857L642.2342857142858 341.22V357.0ZM642.2342857142858 342.06 638.7542857142857 338.28H651.3542857142857Q656.5142857142857 338.28 659.1242857142857 336.09Q661.7342857142858 333.9 661.7342857142858 329.94Q661.7342857142858 325.92 659.1242857142857 323.76Q656.5142857142857 321.6 651.3542857142857 321.6H638.7542857142857L642.2342857142858 317.76ZM685.9628571428572 357.0V315.0H716.6228571428571V321.54H693.7628571428572V350.46H717.4628571428572V357.0ZM693.1628571428572 338.88V332.46H714.0428571428572V338.88ZM728.1914285714287 357.0 747.0914285714287 315.0H754.7714285714286L773.7314285714286 357.0H765.5714285714287L749.3114285714287 319.14H752.4314285714286L736.2314285714286 357.0ZM736.8914285714286 347.28 738.9914285714286 341.16H761.6714285714286L763.7714285714286 347.28ZM787.0400000000001 357.0V315.0H793.46L819.8000000000001 347.34H816.6200000000001V315.0H824.3600000000001V357.0H817.94L791.6000000000001 324.66H794.7800000000001V357.0Z" fill="currentColor"/><path d="M422.6542857142857 446.0V389.0H447.57142857142856Q456.8542857142857 389.0 463.8571428571429 392.58285714285716Q470.86 396.1657142857143 474.7685714285715 402.51714285714286Q478.6771428571429 408.86857142857144 478.6771428571429 417.5Q478.6771428571429 426.05 474.7685714285715 432.44214285714287Q470.86 438.8342857142857 463.8571428571429 442.41714285714284Q456.8542857142857 446.0 447.57142857142856 446.0ZM433.24 437.04285714285714H447.08285714285716Q453.4342857142857 437.04285714285714 458.15714285714284 434.6Q462.88 432.15714285714284 465.445 427.76Q468.01 423.36285714285714 468.01 417.5Q468.01 411.55571428571426 465.445 407.1992857142857Q462.88 402.84285714285716 458.15714285714284 400.4Q453.4342857142857 397.95714285714286 447.08285714285716 397.95714285714286H433.24ZM490.0995238095238 446.0 515.7495238095238 389.0H526.172380952381L551.9038095238095 446.0H540.8295238095238L518.7623809523809 394.61857142857144H522.9966666666667L501.0109523809524 446.0ZM501.90666666666664 432.80857142857144 504.75666666666666 424.5028571428571H535.5366666666666L538.3866666666667 432.80857142857144ZM578.9604761904762 446.0V397.95714285714286H560.0690476190476V389.0H608.437619047619V397.95714285714286H589.5461904761905V446.0ZM616.6028571428571 446.0 642.2528571428571 389.0H652.6757142857143L678.4071428571428 446.0H667.3328571428572L645.2657142857142 394.61857142857144H649.5L627.5142857142857 446.0ZM628.41 432.80857142857144 631.26 424.5028571428571H662.04L664.89 432.80857142857144Z" fill="url(#lfdataG)"/><path d="M420.64 522.0V480.0H437.92Q443.5 480.0 447.49 481.8Q451.48 483.6 453.64 486.96000000000004Q455.8 490.32 455.8 494.94Q455.8 499.56 453.64 502.91999999999996Q451.48 506.28 447.49 508.08Q443.5 509.88 437.92 509.88H424.96L428.44 506.22V522.0ZM428.44 507.06 424.96 503.28H437.56Q442.72 503.28 445.33000000000004 501.09Q447.94 498.9 447.94 494.94Q447.94 490.92 445.33000000000004 488.76Q442.72 486.6 437.56 486.6H424.96L428.44 482.76ZM479.37333333333333 522.0V480.0H496.59333333333336Q504.99333333333334 480.0 509.7633333333333 483.96000000000004Q514.5333333333333 487.92 514.5333333333333 494.94Q514.5333333333333 499.56 512.3733333333333 502.89Q510.21333333333337 506.22 506.22333333333336 507.99Q502.23333333333335 509.76 496.65333333333336 509.76H483.6933333333333L487.17333333333335 506.22V522.0ZM506.85333333333335 522.0 496.23333333333335 506.76H504.5733333333333L515.2533333333333 522.0ZM487.17333333333335 507.06 483.6933333333333 503.34H496.29333333333335Q501.4533333333334 503.34 504.0633333333334 501.12Q506.67333333333335 498.9 506.67333333333335 494.94Q506.67333333333335 490.92 504.0633333333334 488.76Q501.4533333333334 486.6 496.29333333333335 486.6H483.6933333333333L487.17333333333335 482.76ZM558.0866666666667 522.6Q553.1666666666666 522.6 549.0266666666666 520.98Q544.8866666666667 519.36 541.8266666666666 516.45Q538.7666666666667 513.54 537.0866666666666 509.61Q535.4066666666666 505.68 535.4066666666666 501.0Q535.4066666666666 496.32 537.0866666666666 492.39Q538.7666666666667 488.46 541.8266666666666 485.54999999999995Q544.8866666666667 482.64 549.0266666666666 481.02Q553.1666666666666 479.4 558.0266666666666 479.4Q562.9466666666666 479.4 567.0566666666666 481.02Q571.1666666666666 482.64 574.2266666666667 485.54999999999995Q577.2866666666666 488.46 578.9666666666667 492.39Q580.6466666666666 496.32 580.6466666666666 501.0Q580.6466666666666 505.68 578.9666666666667 509.64Q577.2866666666666 513.6 574.2266666666667 516.48Q571.1666666666666 519.36 567.0566666666666 520.98Q562.9466666666666 522.6 558.0866666666667 522.6ZM558.0266666666666 515.76Q561.2066666666667 515.76 563.9066666666668 514.6800000000001Q566.6066666666667 513.6 568.5866666666666 511.59000000000003Q570.5666666666666 509.58 571.6766666666666 506.90999999999997Q572.7866666666666 504.24 572.7866666666666 501.0Q572.7866666666666 497.76 571.6766666666666 495.09000000000003Q570.5666666666666 492.42 568.5866666666666 490.40999999999997Q566.6066666666667 488.4 563.9066666666668 487.32Q561.2066666666667 486.24 558.0266666666666 486.24Q554.8466666666667 486.24 552.1766666666667 487.32Q549.5066666666667 488.4 547.4966666666667 490.40999999999997Q545.4866666666667 492.42 544.3766666666667 495.09000000000003Q543.2666666666667 497.76 543.2666666666667 501.0Q543.2666666666667 504.18 544.3766666666667 506.88Q545.4866666666667 509.58 547.4666666666667 511.59000000000003Q549.4466666666666 513.6 552.1466666666666 514.6800000000001Q554.8466666666667 515.76 558.0266666666666 515.76ZM610.64 522.6Q606.62 522.6 603.23 521.04Q599.84 519.48 597.6800000000001 516.54L602.12 511.2Q603.86 513.6 605.9300000000001 514.8Q608.0 516.0 610.46 516.0Q617.0 516.0 617.0 508.26V486.54H602.0600000000001V480.0H624.8000000000001V507.84Q624.8000000000001 515.28 621.1700000000001 518.94Q617.5400000000001 522.6 610.64 522.6ZM650.8933333333333 522.0V480.0H681.5533333333333V486.54H658.6933333333334V515.46H682.3933333333333V522.0ZM658.0933333333334 503.88V497.46H678.9733333333334V503.88ZM725.7066666666667 522.6Q720.9066666666666 522.6 716.7966666666666 521.01Q712.6866666666666 519.42 709.6566666666666 516.51Q706.6266666666667 513.6 704.9466666666667 509.64Q703.2666666666667 505.68 703.2666666666667 501.0Q703.2666666666667 496.32 704.9466666666667 492.36Q706.6266666666667 488.4 709.6866666666667 485.49Q712.7466666666667 482.58 716.8266666666666 480.99Q720.9066666666666 479.4 725.7666666666667 479.4Q730.9266666666666 479.4 735.1866666666667 481.16999999999996Q739.4466666666667 482.94 742.3866666666667 486.42L737.3466666666667 491.16Q735.0666666666666 488.7 732.2466666666667 487.47Q729.4266666666666 486.24 726.1266666666667 486.24Q722.8266666666667 486.24 720.0966666666667 487.32Q717.3666666666667 488.4 715.3566666666667 490.38Q713.3466666666667 492.36 712.2366666666667 495.06Q711.1266666666667 497.76 711.1266666666667 501.0Q711.1266666666667 504.24 712.2366666666667 506.94Q713.3466666666667 509.64 715.3566666666667 511.62Q717.3666666666667 513.6 720.0966666666667 514.6800000000001Q722.8266666666667 515.76 726.1266666666667 515.76Q729.4266666666666 515.76 732.2466666666667 514.53Q735.0666666666666 513.3 737.3466666666667 510.78L742.3866666666667 515.58Q739.4466666666667 519.0 735.1866666666667 520.8Q730.9266666666666 522.6 725.7066666666667 522.6ZM773.04 522.0V486.6H759.12V480.0H794.76V486.6H780.84V522.0Z" fill="currentColor"/></svg><svg class="rail-logo-mark" aria-hidden="true" focusable="false" viewBox="72 262 320 320"><defs>
+<linearGradient id="lmarcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#1a5cff"/><stop offset="1" stop-color="#19b8ff"/></linearGradient>
+<linearGradient id="lmdotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8cff"/></linearGradient>
+<linearGradient id="lmbarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lmbarF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff" stop-opacity="0"/><stop offset=".22" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lmdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
+</defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lmarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lmdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lmdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lmbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lmdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lmdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lmdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lmdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lmbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lmdotG)"/></g></svg>
+    </a>
+    <nav class="rail-nav" role="tablist" aria-label="Categories">
+      <a href="#ukraine" class="rail-link" data-accent="ukraine" role="tab"
+         aria-controls="ukraine" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="7.5" height="12" rx="1"/><rect x="14" y="6" width="7.5" height="12" rx="1"/><path d="M12 3v3M12 9v2.5M12 14.5V17M12 20v1.5"/></svg>Ukraine &amp; Russia</a>
+      <a href="#accession" class="rail-link" data-accent="accession" role="tab"
+         aria-controls="accession" aria-selected="false"><svg class="rail-icon rail-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.00 1.50 L12.85 2.83 L14.38 3.23 L13.38 4.45 L13.47 6.02 L12.00 5.45 L10.53 6.02 L10.62 4.45 L9.62 3.23 L11.15 2.83 Z M16.00 2.57 L16.85 3.90 L18.38 4.30 L17.38 5.52 L17.47 7.09 L16.00 6.52 L14.53 7.09 L14.62 5.52 L13.62 4.30 L15.15 3.90 Z M18.93 5.50 L19.78 6.83 L21.31 7.23 L20.31 8.45 L20.40 10.02 L18.93 9.45 L17.46 10.02 L17.55 8.45 L16.55 7.23 L18.08 6.83 Z M20.00 9.50 L20.85 10.83 L22.38 11.23 L21.38 12.45 L21.47 14.02 L20.00 13.45 L18.53 14.02 L18.62 12.45 L17.62 11.23 L19.15 10.83 Z M18.93 13.50 L19.78 14.83 L21.31 15.23 L20.31 16.45 L20.40 18.02 L18.93 17.45 L17.46 18.02 L17.55 16.45 L16.55 15.23 L18.08 14.83 Z M16.00 16.43 L16.85 17.76 L18.38 18.16 L17.38 19.38 L17.47 20.95 L16.00 20.38 L14.53 20.95 L14.62 19.38 L13.62 18.16 L15.15 17.76 Z M12.00 17.50 L12.85 18.83 L14.38 19.23 L13.38 20.45 L13.47 22.02 L12.00 21.45 L10.53 22.02 L10.62 20.45 L9.62 19.23 L11.15 18.83 Z M8.00 16.43 L8.85 17.76 L10.38 18.16 L9.38 19.38 L9.47 20.95 L8.00 20.38 L6.53 20.95 L6.62 19.38 L5.62 18.16 L7.15 17.76 Z M5.07 13.50 L5.92 14.83 L7.45 15.23 L6.45 16.45 L6.54 18.02 L5.07 17.45 L3.60 18.02 L3.69 16.45 L2.69 15.23 L4.22 14.83 Z M4.00 9.50 L4.85 10.83 L6.38 11.23 L5.38 12.45 L5.47 14.02 L4.00 13.45 L2.53 14.02 L2.62 12.45 L1.62 11.23 L3.15 10.83 Z M5.07 5.50 L5.92 6.83 L7.45 7.23 L6.45 8.45 L6.54 10.02 L5.07 9.45 L3.60 10.02 L3.69 8.45 L2.69 7.23 L4.22 6.83 Z M8.00 2.57 L8.85 3.90 L10.38 4.30 L9.38 5.52 L9.47 7.09 L8.00 6.52 L6.53 7.09 L6.62 5.52 L5.62 4.30 L7.15 3.90 Z"/></svg>EU accession</a>
+      <a href="#energy" class="rail-link" data-accent="energy" role="tab"
+         aria-controls="energy" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M5 14h14"/><path d="M9 4V2.5M15 4V2.5"/></svg>Energy</a>
+      <a href="#conflict" class="rail-link" data-accent="conflict" role="tab"
+         aria-controls="conflict" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h7M8 6.5L10.5 9 8 11.5"/><path d="M21 15h-7M16 12.5L13.5 15 16 17.5"/></svg>Conflict</a>
+      <a href="#migration" class="rail-link" data-accent="migration" role="tab"
+         aria-controls="migration" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v3M12 10v4M12 18v3"/><path d="M4 12h12M13 9l3 3-3 3"/></svg>Migration</a>
+      <a href="#cyber" class="rail-link" data-accent="cyber" role="tab"
+         aria-controls="cyber" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 8l3 8M16 8l-3 8M8.2 7h7.6"/></svg>Cyber</a>
+      <a href="#defense" class="rail-link" data-accent="defense" role="tab"
+         aria-controls="defense" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/></svg>Defence</a>
+      <a href="#elections" class="rail-link" data-accent="elections" role="tab"
+         aria-controls="elections" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M9 11V8.5L12 5l3 3.5V11"/><path d="M9 15.5h6"/></svg>Elections</a>
+      <a href="#sources" class="rail-link" role="tab"
+         aria-controls="sources" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4M9 12h7M9 16h5"/></svg>Sources</a>
+      <a href="#about" class="rail-link" role="tab"
+         aria-controls="about" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg>About</a>
+      <a href="#support" class="rail-link" data-accent="support" role="tab"
+         aria-controls="support" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.3a2.6 2.6 0 0 1 0 5.2H16.4"/><path d="M8.5 3.5c-.9 1 .9 2 0 3.2M12.5 3.5c-.9 1 .9 2 0 3.2"/><path d="M3 21.5h15"/></svg>Support</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span>Theme</span>
+      <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+      <span class="theme-toggle-state" id="theme-state">dark</span>
+    </button>
+
+    <div class="rail-foot">
+      <div class="rail-clock" id="clock">--:--:--</div>
+      <div class="rail-fetch" id="last-fetch">awaiting data</div>
+      <p class="rail-disclaimer">
+        An independent project by
+        <a href="#about">Stephen Stirling</a>. Not affiliated with, endorsed
+        by, or connected to any European Union institution.
+      </p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <div class="ticker-empty">Connecting to data store&hellip;</div>
+    </div>
+    </div>
+
+    <div class="health" id="health" data-state="loading">
+      <button type="button" class="health-bar" id="health-toggle" aria-expanded="false" aria-controls="health-list">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span class="health-main" id="health-main">Checking data health&hellip;</span>
+        <span class="health-sub" id="health-sub"></span>
+        <span class="health-more" aria-hidden="true">Sources <span class="health-caret">&#9662;</span></span>
+      </button>
+      <div class="health-list" id="health-list" hidden></div>
+    </div>
+
+    <header class="masthead">
+      <h1>European Data Project</h1>
+      <p class="standfirst">
+        An independent monitor of European security, assembled from open data.
+        Every figure below is published by someone else. This site collects them,
+        keeps them current, and states plainly what each one does and does not
+        measure.
+      </p>
+      <p class="byline">By <a href="#about">Stephen Stirling</a></p>
+    </header>
+
+    <details class="legend" id="how-to-read">
+      <summary><h2 id="legend-title">How to read this site</h2> <span class="legend-hint">what the badges on panels mean</span></summary>
+      <p class="legend-key"><span class="legend-key-label">Key</span> What each badge means when it appears on a panel. These are examples, not alerts.</p>
+      <dl class="legend-grid">
+        <div data-tag="minimum">
+          <dt><span class="tag tag-minimum">verified minimum</span></dt>
+          <dd>A count confirmed case by case. The real total is at least this, and usually higher.</dd>
+        </div>
+        <div data-tag="estimate">
+          <dt><span class="tag tag-estimate">estimate</span></dt>
+          <dd>A figure its source calls an estimate or projection. Later editions may revise it.</dd>
+        </div>
+        <div data-tag="stale">
+          <dt><span class="panel-flag stale">stale</span></dt>
+          <dd>Newer data should exist by now, or its fetcher is failing. The panel says which, and when it last updated.</dd>
+        </div>
+        <div data-tag="media">
+          <dt><span class="tag tag-media">media attention</span></dt>
+          <dd>How much news coverage a topic got, not how many events happened. A spike means more reporting.</dd>
+        </div>
+      </dl>
+      <p class="legend-foot">Under every chart, the panel says what it measures and what it does not. Downloaded files carry the same notes.</p>
+    </details>
+
+    <section class="block" id="ukraine" data-accent="ukraine" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Ukraine&ndash;Russia war</h2>
+        <p class="block-intro">
+          The war produces very little verified data in real time. Casualty
+          figures are verified minimums published a month in arrears. Displacement
+          figures are administrative records. Only air raid alerts are live. Read
+          each panel with its own caveat rather than as one picture.
+        </p>
+      </div>
+      <div class="grid grid-quad">
+        <div class="panel" data-panel="ua_casualties"><!-- seo:start --><h3 class="panel-title">Civilian casualties</h3><p class="panel-src">Source: UN HRMMU</p><p class="panel-measures">Civilians killed and injured in Ukraine, verified by UN human rights monitors.</p><p class="panel-caveat">These are verified minimums, not estimates of the true toll. HRMMU states actual figures are likely considerably higher — verification lags, and access to occupied areas is limited. HRMMU also revises earlier months as verification continues: July 2026 was first published as 437 killed and later reported as 448, so a month&#x27;s figure can rise after it first appears.</p><p class="panel-cadence">Updates: monthly, published mid-following-month</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_protection_stock"><!-- seo:start --><h3 class="panel-title">Under temporary protection in the EU</h3><p class="panel-src">Source: Eurostat (migr_asytpsm)</p><p class="panel-measures">People from Ukraine holding active temporary protection status across EU states at month end.</p><p class="panel-caveat">A stock, not arrivals. It falls when status is withdrawn or people return, so a decline does not by itself mean fewer people are leaving Ukraine.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_alerts"><!-- seo:start --><h3 class="panel-title">Oblasts under air raid alert</h3><p class="panel-src">Source: alerts.in.ua</p><p class="panel-measures">How many Ukrainian oblasts had an active air raid alert at the moment of the last fetch.</p><p class="panel-caveat">A snapshot, not a daily total. Alerts start and end within minutes, so this undercounts unless fetched frequently. Requires an API token; blank until set.</p><p class="panel-cadence">Updates: real time</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_protection_by_country"><!-- seo:start --><h3 class="panel-title">Host countries</h3><p class="panel-src">Source: Eurostat (migr_asytpsm)</p><p class="panel-measures">Where Ukrainians under temporary protection are hosted, at the latest month.</p><p class="panel-caveat">Reflects where people registered, not necessarily where they now live — onward movement within the EU is not fully captured.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="ua_news"><!-- seo:start --><h3 class="panel-title">Strike and shelling coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that report strikes, shelling or drone and missile attacks in Ukraine.</p><p class="panel-caveat">Media attention, not events. A spike means coverage rose — which may reflect a major attack, or simply a news cycle. Never read this as a count of incidents.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <div class="feed" data-feed="ukraine"></div>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="ua_refugees_europe"><!-- seo:start --><h3 class="panel-title">Refugees from Ukraine recorded in Europe</h3><p class="panel-src">Source: UNHCR Refugee Data Finder</p><p class="panel-measures">Refugees from Ukraine recorded by UNHCR across European host countries at the end of each year since the full-scale invasion, including non-EU hosts such as the UK, Moldova, Norway and Switzerland.</p><p class="panel-caveat">A recorded stock, not arrivals, and not a count of who is physically present: people who move on or go home can stay on the books for a time, and a few may be counted in two countries. Russia is left out because its figure stopped being comparable when the authorities stopped sharing data. Annual points only; the EU temporary protection panels above are monthly.</p><p class="panel-cadence">Updates: annual, end-year figures published each june</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_refugees_by_host"><!-- seo:start --><h3 class="panel-title">Refugees from Ukraine by host country</h3><p class="panel-src">Source: UNHCR Refugee Data Finder</p><p class="panel-measures">Where refugees from Ukraine were recorded at the end of the latest year UNHCR has published, across Europe.</p><p class="panel-caveat">Shows where people are registered, which can lag where they live now. UNHCR reports Serbia and Kosovo together, shown here as Serbia. Russia is omitted because its figure is not comparable with the rest.</p><p class="panel-cadence">Updates: annual, end-year figures published each june</p><!-- seo:end --></div>
+      </div>
+    </section>
+
+
+    <section class="block" id="accession" data-accent="accession" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>EU accession</h2>
+        <p class="block-intro">
+          Accession is the EU's principal instrument toward Kyiv and Chi&#351;in&#259;u,
+          which makes its progress a security indicator rather than a
+          bureaucratic one. Ukraine and Moldova opened their first cluster in
+          June 2026, after a Hungarian veto lasting more than two years was
+          lifted, and a second in July. Four clusters remain unopened for both.
+        </p>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="accession_chapters"><!-- seo:start --><h3 class="panel-title">Negotiating chapters, of 33</h3><p class="panel-src">Source: Council of the EU</p><p class="panel-measures">How far each candidate has progressed through the 33 negotiating chapters: provisionally closed, opened but not closed, and not yet opened.</p><p class="panel-caveat">Provisional closure is not final — under the negotiating principles, nothing is settled until agreement is reached on all chapters. Chapter count also says nothing about difficulty: the rule-of-law chapters are far harder than the rest and are deliberately closed last. Target dates and Commission roadmaps (published 4 Nov 2026) are plans, not stage changes: a country&#x27;s own accession target is not a forecast, and this chart moves only on Council decisions at an Accession Conference.</p><p class="panel-cadence">Updates: after each accession conference</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="accession_alignment"><!-- seo:start --><h3 class="panel-title">Acquis alignment score</h3><p class="panel-src">Source: Bruegel (Dabrowski &amp; Louro)</p><p class="panel-measures">Each candidate&#x27;s average preparedness across the 33 negotiating chapters in the latest Commission report, from Bruegel&#x27;s coding of the Commission&#x27;s wording on a 0-100 scale.</p><p class="panel-caveat">A third-party reading of narrative reports, not an official score: the Commission publishes no number. A plain average treats every chapter as equal, though the rule-of-law chapters weigh far more in practice.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="feed" data-feed="accession" data-since="2026-01-01"></div>
+      </div>
+      <div class="grid grid-split">
+        <div class="note-card" id="canada-eu">
+          <div class="panel-head">
+            <span class="panel-title">Canada and the EU: no formal status yet</span>
+            <span class="panel-src">Sources: European Commission, EEAS, press reports</span>
+          </div>
+          <div class="panel-context">
+            <p class="panel-measures">Canada is neither a member nor a candidate, and the EU treaties
+              have no &ldquo;associate member&rdquo; category. On 16 September 2026 Commission
+              President von der Leyen proposed that Canada become the EU&#x27;s first associate
+              member. By the Montreal summit on 29&ndash;30 October the phrase had reportedly been
+              dropped from the joint statement; the two sides instead committed to define a
+              &ldquo;closer association&rdquo; by the 2027 summit. Carney has ruled out full
+              membership and described the aim as the deepest possible partnership short of
+              accession.</p>
+            <p class="panel-caveat">This is a political track, not an accession process, so it has
+              no chapter counts and does not appear in the charts above. What it would involve
+              (trade, defence, programmes, any voice in EU institutions) has not been decided.</p>
+          </div>
+        </div>
+        <div class="feed" data-feed="canada_eu" data-since="2025-01-01"></div>
+      </div>
+    </section>
+
+
+    <section class="block" id="energy" data-accent="energy" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Energy</h2>
+        <p class="block-intro">
+          The most closely watched European security indicator since 2022, and
+          the only one here that updates daily. Storage operators report what is
+          held in every EU underground site each gas day; the aggregate arrives
+          about a day later. Read the percentage and the volume together &mdash;
+          the first is what gets quoted, the second is what actually has to last
+          the winter.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="gas_storage_eu"><!-- seo:start --><h3 class="panel-title">EU gas storage, % full</h3><p class="panel-src">Source: GIE AGSI+</p><p class="panel-measures">How full EU underground gas storage is, as a share of working capacity, reported daily by the storage operators themselves.</p><p class="panel-caveat">A percentage of capacity, not a volume. Capacity itself changes as sites are added or mothballed, so a flat line can hide a shrinking denominator — read it alongside the TWh series rather than on its own. The EU storage regulation sets a filling target for 1 November, but the level has been revised more than once; check the current figure before quoting one.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
+        <div class="panel" data-panel="gas_storage_twh"><!-- seo:start --><h3 class="panel-title">Gas in storage</h3><p class="panel-src">Source: GIE AGSI+</p><p class="panel-measures">Absolute energy held in EU underground storage, in terawatt-hours.</p><p class="panel-caveat">The volume that matters for supply, as opposed to the percentage that gets quoted. Winter draw and summer injection dominate the shape, so compare against the same week in previous years rather than against last month.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="gas_storage_by_country"><!-- seo:start --><h3 class="panel-title">Storage by country, % full</h3><p class="panel-src">Source: GIE AGSI+</p><p class="panel-measures">How full each country&#x27;s storage is on the latest reported gas day.</p><p class="panel-caveat">Percentages are not comparable as supply: a state with small capacity can sit at 100% and still hold a fraction of what a larger neighbour holds at 60%. Ukraine is included — its storage is the largest in Europe and a security question in its own right.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
+        <div class="panel" data-panel="gas_flows"><!-- seo:start --><h3 class="panel-title">Injection and withdrawal</h3><p class="panel-src">Source: GIE AGSI+</p><p class="panel-measures">Gas flowing into storage against gas drawn out, across the EU.</p><p class="panel-caveat">The crossover points mark the start and end of the heating season. A withdrawal spike in mild weather, or injection failing to start on time, is the signal worth noticing — not the absolute level.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
+      </div>
+          <div class="grid grid-1">
+        <div class="panel" data-panel="gas_route_map" data-responsive-map><!-- seo:start --><h3 class="panel-title">Caspian gas into Europe</h3><p class="panel-src">Source: ENTSOG; imagery NASA Blue Marble; relief and outlines Natural Earth</p><p class="panel-measures">Where gas from Azerbaijan&#x27;s Shah Deniz field crosses into the EU along the Southern Gas Corridor (SCP, TANAP, TAP), and how much of each border pipe is in use. Dots are the three EU border points with live data: Kipoi (Türkiye to Greece), Strandzha (Türkiye to Bulgaria, where TurkStream gas arrives) and Melendugno (TAP into Italy). Tap or hover a dot for its latest reading. Thin dotted lines are other gas pipelines (Blue Stream, TurkStream, Greenstream, Transmed, the Greece-Bulgaria interconnector) and the dashed line is the BTC oil pipeline, drawn for context only. Drag the map to pan and use the buttons to zoom, or choose Balkans for a close-up of the crossings.</p><p class="panel-caveat">A border reading is gas passing a point, not who supplied a country: swaps and contracts can differ, and Kipoi gas is not all Azerbaijani. ENTSOG does not cover Azerbaijan, Georgia or Türkiye&#x27;s own pipelines, so the route there is drawn but carries no data. Pipeline routes are traced from published maps through their main waypoints and simplified, so they show roughly where each line runs, not its surveyed path. A hollow grey ring means no telemetry for that gas day, never zero. Capacity is the operator&#x27;s published technical capacity, which is updated irregularly.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="gas_route_flows"><!-- seo:start --><h3 class="panel-title">Daily flow at the border points</h3><p class="panel-src">Source: ENTSOG Transparency Platform</p><p class="panel-measures">Physical gas flow per gas day at the three EU border points on the Southern Gas Corridor and TurkStream routes, for the last 60 days.</p><p class="panel-caveat">Figures for the latest days are provisional and ENTSOG can revise them. Strandzha sums its two measurement points.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="power_price_trend"><!-- seo:start --><h3 class="panel-title">Day-ahead electricity prices</h3><p class="panel-src">Source: Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0</p><p class="panel-measures">The average day-ahead wholesale electricity price each day for six large markets, over the last 60 days.</p><p class="panel-caveat">Wholesale auction prices, not what households pay, which adds network charges, taxes and supplier margins. Italy is its northern zone, Germany includes Luxembourg. A daily average hides the evening peaks that drive many of the costs.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
+        <div class="panel" data-panel="power_price_by_country"><!-- seo:start --><h3 class="panel-title">Electricity prices by country</h3><p class="panel-src">Source: Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0</p><p class="panel-measures">The average day-ahead wholesale price on each country&#x27;s latest day, highest first. Gaps between neighbours show where cross-border lines are full.</p><p class="panel-caveat">One bidding zone stands for each country (northern Italy, western Denmark, southern Norway and Sweden), so a national average could differ. Wholesale, not retail, prices.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
+      </div>
+    </section>
+
+    <section class="block" id="conflict" data-accent="conflict" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Conflict and ceasefires</h2>
+        <p class="block-intro">
+          No live count of ceasefire violations exists in Europe today. The OSCE
+          Special Monitoring Mission recorded them directly until its mandate
+          ended on 31 March 2022, when Russia blocked renewal. What follows is a
+          coverage proxy, useful for spotting that something happened, not for
+          counting what happened.
+        </p>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="conflict"><!-- seo:start --><h3 class="panel-title">Ceasefire violation coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that report ceasefire violations or truce breaches, anywhere.</p><p class="panel-caveat">Media attention, not verified violations. The OSCE monitoring mission that once counted these directly closed in March 2022; no equivalent live count exists.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <div class="feed" data-feed="conflict"></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="conflict_talk_vs_breach"><!-- seo:start --><h3 class="panel-title">Ceasefire talk versus breach reports</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Two daily shares of English-language headlines: all ceasefire or truce stories, and the subset that report a violation or breach.</p><p class="panel-caveat">Media attention, not events. When the first line rises alone, the story is usually negotiation; when both rise together, coverage is of a truce under strain. Neither line counts violations, and the OSCE no longer does either.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <div class="panel" data-panel="conflict_truce_countries"><!-- seo:start --><h3 class="panel-title">Where ceasefire stories are set</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Countries named in English-language ceasefire or truce headlines over the last 14 days.</p><p class="panel-caveat">A headline counts for every country its story mentions, so a mediator or sponsor such as the US or Qatar is counted alongside the countries at war. Counts come from a sample of GDELT&#x27;s 15-minute files and show relative attention, not totals.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="conflict_vs_strikes"><!-- seo:start --><h3 class="panel-title">Ceasefire coverage against strike coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">The ceasefire-violation share and the Ukraine strike-and-shelling share, each scaled so its own 90-day average is 100, so the two can be compared on one axis.</p><p class="panel-caveat">Compares shape, not size: the raw shares differ by an order of magnitude. A ceasefire line that follows strikes with a lag suggests truce news reacting to the fighting; it does not show cause. Both are media attention, not events.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+      </div>
+    </section>
+
+    <section class="block" id="migration" data-accent="migration" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Migration</h2>
+        <p class="block-intro">
+          Administrative counts from Eurostat, supplied by national interior
+          ministries. Slower than the news but actually countable: these are
+          decisions and applications recorded by governments, not estimates.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="migration"><!-- seo:start --><h3 class="panel-title">Asylum applications</h3><p class="panel-src">Source: Eurostat (migr_asyappctzm)</p><p class="panel-measures">First-time and repeat asylum applications lodged across the EU, all citizenships.</p><p class="panel-caveat">Applications, not arrivals or approvals. Ukrainians mostly use temporary protection instead, so they barely appear here.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+        <div class="panel" data-panel="migration_by_country"><!-- seo:start --><h3 class="panel-title">Applications by state</h3><p class="panel-src">Source: Eurostat (migr_asyappctzm)</p><p class="panel-measures">Which European states (EU plus EFTA) received the most asylum applications over the period.</p><p class="panel-caveat">Where applications were lodged, which is shaped by route and border geography as much as by destination preference.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="border_refusals"><!-- seo:start --><h3 class="panel-title">Entry refusals at the external border</h3><p class="panel-src">Source: Eurostat (migr_eirfs)</p><p class="panel-measures">Non-EU nationals refused entry at the EU&#x27;s external border.</p><p class="panel-caveat">Counts refusal decisions, not people — one person refused repeatedly is counted each time.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+    </section>
+
+    <section class="block" id="cyber" data-accent="cyber" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Cyber</h2>
+        <p class="block-intro">
+          The hardest domain to measure. Most incidents are never disclosed, and
+          those that are skew heavily towards large organisations. Everything
+          here except the incident snapshot is news coverage, which shows what
+          was reported and not what happened. The snapshot is hand-compiled from
+          press reports and says so.
+        </p>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="cyber"><!-- seo:start --><h3 class="panel-title">Cyberattack coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day about cyberattacks or ransomware, in stories GDELT places in Europe.</p><p class="panel-caveat">Media attention, not incidents. Most breaches are never reported publicly, and large victims generate far more coverage than small ones.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <div class="feed" data-feed="cyber"></div>
+      </div>
+      <div class="cx-head">
+        <h3>Refrigeration attacks on European supermarkets</h3>
+        <p>Early on 2 November 2026, refrigeration and freezer systems at supermarkets in several European countries were reported to have been driven to dangerous temperatures, spoiling stock. Reports name Belgium, Luxembourg, Ireland, Sweden, Italy, Portugal, Estonia, Finland and the Netherlands, though accounts differ on the list. It follows an attack on hundreds of French stores on 12 October.</p>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="cyber_retail"><!-- seo:start --><h3 class="panel-title">Supermarket and retail hack coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that link a hack or cyberattack to supermarkets, grocers, refrigeration or named European grocery chains.</p><p class="panel-caveat">Media attention, not damage. It rises on the day an attack is reported, and shows nothing about how many stores or how much food was affected. The counts of stores in the chart beside it come from press reports, not from this series.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <figure class="cx-chart" aria-labelledby="cx-title">
+          <h3 class="panel-title" id="cx-title">Stores reported affected, by retailer</h3>
+          <p class="panel-src">Source: press reports of 2 November 2026 (Yahoo Finance UK; Interesting Engineering)</p>
+          <ol class="cx-list">
+            <li><span class="cx-name">Carrefour<small>Belgium &middot; of about 700 stores</small></span><span class="cx-bar"><i style="width:100%"></i></span><span class="cx-val">15</span></li>
+            <li><span class="cx-name">Supervalu (Musgrave)<small>Ireland</small></span><span class="cx-bar"><i style="width:87%"></i></span><span class="cx-val">13</span></li>
+            <li><span class="cx-name">Intermarch&eacute; (Mousquetaires)<small>Portugal</small></span><span class="cx-bar"><i style="width:47%"></i></span><span class="cx-val">7</span></li>
+            <li><span class="cx-name">Coop<small>Sweden &middot; another report says seven</small></span><span class="cx-bar"><i style="width:40%"></i></span><span class="cx-val">6</span></li>
+            <li><span class="cx-name">Colruyt<small>Belgium and Luxembourg</small></span><span class="cx-bar"><i style="width:33%"></i></span><span class="cx-val">5</span></li>
+            <li><span class="cx-name">Delhaize<small>Luxembourg &middot; outlets</small></span><span class="cx-bar"><i style="width:27%"></i></span><span class="cx-val">4</span></li>
+            <li><span class="cx-name">Coop<small>Italy &middot; at least; Sicily</small></span><span class="cx-bar"><i style="width:27%"></i></span><span class="cx-val">4</span></li>
+          </ol>
+          <p class="panel-caveat">A hand-compiled snapshot, not a data feed. Counts are the lowest figure given in reports and will change as retailers finish checking. Ahold Delhaize, ICA, Kesko, IKEA and Estonian and Dutch outlets were named without a count and are left out. Sources disagree in places: one counts seven Coop stores in Sweden, another six.</p>
+        </figure>
+      </div>
+      <div class="cx-context">
+        <h3 class="panel-title">What is and is not known</h3>
+        <ul>
+          <li><strong>Vendor.</strong> Several retailers said affected stores used refrigeration controllers from the Danish maker Danfoss. Security researchers at Claroty had earlier reported vulnerabilities in Danfoss controllers, and the company released a software update. A Belgian refrigeration contractor, Sabcobel, said some of its systems had not yet been upgraded, and Coop Sweden said its affected stores were on a 4G link rather than the newer 5G one.</li>
+          <li><strong>Attribution.</strong> No group has claimed responsibility and investigators have not said who is behind it. It is not established that the French attack in October and this one used the same flaw or the same actor.</li>
+          <li><strong>Response.</strong> Belgian federal prosecutors opened an investigation. The EU agriculture commissioner, Christophe Hansen, called the incidents a deliberate attempt to disrupt the food supply chain. Italy planned a cybersecurity meeting with its intelligence services.</li>
+          <li><strong>Reading the coverage chart.</strong> The series is rebuilt from GDELT&rsquo;s 15-minute files and can take a day or two to fill back to mid-October, so it may look sparse at first.</li>
+        </ul>
+        <p class="panel-caveat">Reports were still developing on 2 November and the numbers above may be revised. Sources: <a href="https://uk.finance.yahoo.com/news/fridge-cyberattack-hits-supermarkets-across-150747275.html" rel="noopener">Yahoo Finance UK</a>, <a href="https://interestingengineering.com/culture/supermarket-refrigerators-cyberattack-six-countries" rel="noopener">Interesting Engineering</a>.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="cyber_infra"><!-- seo:start --><h3 class="panel-title">Infrastructure attack coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that link a hack or cyberattack to energy, water, hospitals, transport, telecoms or pipelines, in stories GDELT places in Europe.</p><p class="panel-caveat">Media attention, not incidents. The keyword match is broad, so a headline about a cyberattack on a hospital group and one about an energy company&#x27;s customer data both count.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <div class="panel" data-panel="cyber_ransomware"><!-- seo:start --><h3 class="panel-title">Ransomware coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that mention ransomware, in stories GDELT places in Europe.</p><p class="panel-caveat">Media attention, not incidents. A single large victim can dominate a week. Most ransomware cases are never made public.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+      </div>
+    </section>
+
+    <section class="block" id="defense" data-accent="defense" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Defence</h2>
+        <p class="block-intro">
+          Two clocks on the same subject. Official expenditure is accurate and
+          roughly a year late. News coverage moves immediately but proves nothing.
+          Shown together, the gap between them is the story.
+        </p>
+      </div>
+      <div class="cx-head" id="baric">
+        <h3>Explosions at the Prva Iskra plant, Bari&#269;, Serbia</h3>
+        <p>Before dawn on 12 December 2026, a series of explosions destroyed the Prva Iskra explosives plant in Bari&#269;, about 30&nbsp;km south-west of Belgrade. The first blast was in a building used to dry explosives, and Serbia&rsquo;s seismological survey recorded more than ten detonations in about 15 minutes. The plant mainly recycled high explosives taken from old munitions. Bari&#269; was evacuated and Serbia declared three days of national mourning.</p>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="defense_plant_blasts"><!-- seo:start --><h3 class="panel-title">Arms and explosives plant blast coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that report an explosion at a factory, munitions plant or depot, in stories GDELT places in Europe.</p><p class="panel-caveat">Media attention, not incidents. The match is broad, so a blast at a chemical or other factory in Europe also counts. The casualty figures beside it come from Serbian authorities, not from this series.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <figure class="cx-chart" aria-labelledby="baric-title">
+          <h3 class="panel-title" id="baric-title">Deaths reported, by date</h3>
+          <p class="panel-src">Source: Serbian authorities, as reported on each date (Emergency Situations Sector via AP; Reuters; Government of Serbia)</p>
+          <ol class="cx-list">
+            <li><span class="cx-name">12 December<small>first official count</small></span><span class="cx-bar"><i style="width:69%"></i></span><span class="cx-val">11</span></li>
+            <li><span class="cx-name">13 December<small>two more bodies found</small></span><span class="cx-bar"><i style="width:81%"></i></span><span class="cx-val">13</span></li>
+            <li><span class="cx-name">18 December<small>state Emergency Response Team</small></span><span class="cx-bar"><i style="width:100%"></i></span><span class="cx-val">16</span></li>
+          </ol>
+          <p class="panel-caveat">A hand-compiled snapshot, not a data feed. The 16 dead are one firefighter and 15 others, among them a member of the Gendarmerie. Four further deaths were under investigation on 20 December and are not counted until autopsies link them to the blast. Reports between these dates gave 14.</p>
+        </figure>
+      </div>
+      <div class="cx-context">
+        <h3 class="panel-title">What is and is not known</h3>
+        <ul>
+          <li><strong>Injuries.</strong> The prime minister said 1,772 people had sought medical help. About 240 were still in hospital on 13 December, 43 of them children. On 18 December the government said 48 people had been pulled from the rubble. Other early counts were lower, from about 1,300 upward.</li>
+          <li><strong>Cause.</strong> Not established. The defence minister said sabotage was not ruled out. Serbia&rsquo;s organised-crime prosecutors lead the investigation and say all options remain open. A Eurojust team is helping compare the blast with suspected sabotage elsewhere in Europe, and the EU, the UK and the US are assisting with forensics.</li>
+          <li><strong>Attribution.</strong> The New York Times reported, citing unnamed US officials, that US intelligence believes Russian military intelligence (the GRU) was responsible. Russia denies any role and Serbian officials have not commented. No investigating authority has named a culprit.</li>
+          <li><strong>Context.</strong> Days later an explosion hit a factory of the defence manufacturer KNDS in Colleferro, Italy. Prva Iskra had an earlier explosion in 2006 that killed three workers.</li>
+          <li><strong>Reading the coverage chart.</strong> The series is new and is rebuilt from GDELT&rsquo;s 15-minute files, so it can take a day to fill back to 12 December and may look sparse at first.</li>
+        </ul>
+        <p class="panel-caveat">Figures as reported up to 20 December 2026; they may be revised. Sources: <a href="https://www.srbija.gov.rs/vest/en/292305/death-toll-at-16-in-prva-iskra-factory-explosion-in-baric.php" rel="noopener">Government of Serbia</a>, <a href="https://www.euronews.com/2026/12/12/major-explosion-in-serbia-hundreds-injured-village-evacuated" rel="noopener">Euronews</a>, <a href="https://brusselssignal.eu/2026/12/serbia-weighs-sabotage-after-deadly-blasts-at-explosives-plant-near-belgrade/" rel="noopener">Brussels Signal</a>, <a href="https://www.dailymaverick.co.za/article/2026-12-13-corrected-update-6-death-toll-from-serbian-blasts-rises-to-13-government-seeks-cause/" rel="noopener">Reuters via Daily Maverick</a>, <a href="https://b92.net/english/society/295235/four-more-people-die-authorities-investigating-whether-they-were-victims-of-the-baric-tragedy/vest" rel="noopener">B92</a>, <a href="https://eualive.net/baric-factory-explosion-aftermath-eurojust-team-arrives-in-serbia/" rel="noopener">EU Alive</a>, <a href="https://www.aljazeera.com/news/2026/12/14/serbia-blast-is-latest-at-a-european-arms-factory-whats-going-on" rel="noopener">Al Jazeera</a>, <a href="https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions" rel="noopener">Wikipedia</a>.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="defense_spend"><!-- seo:start --><h3 class="panel-title">Defence expenditure</h3><p class="panel-src">Source: Eurostat (gov_10a_exp, COFOG GF02)</p><p class="panel-measures">General government spending on defence as a share of GDP.</p><p class="panel-caveat">Annual and lagging — typically a year or more behind. Uses the COFOG definition, which differs from NATO&#x27;s, so figures will not match NATO published numbers. Shows the EU27 aggregate; if Eurostat stops publishing that geo code this panel goes empty rather than silently averaging countries.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="defense_news"><!-- seo:start --><h3 class="panel-title">Defence spending coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day about European or NATO defence spending.</p><p class="panel-caveat">Media attention, not budget movement. Leads the official figures above by a year or more, which is the point of showing both.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="nato_spend"><!-- seo:start --><h3 class="panel-title">NATO members&#x27; defence spending</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">Each ally&#x27;s core defence spending as a share of GDP in 2026, on NATO&#x27;s own definition. Dotted lines mark the long-standing 2% guideline and the 3.5% core-defence share of the 5% by 2035 commitment made in 2025.</p><p class="panel-caveat">2025 and 2026 are NATO&#x27;s estimates from July 2026, and the next edition will revise them. This is core defence spending only: the extra 1.5% of GDP for defence- and security-related investment in the 5% pledge is not included. The 3.5% target is a 2035 goal, not a current threshold. NATO definitions differ from Eurostat&#x27;s, so these will not match the EU series.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="nato_trend"><!-- seo:start --><h3 class="panel-title">Defence spending since 2014</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">Core defence spending as a share of GDP, 2014 to 2026, for the European and Canadian allies together, the United States, Germany and Poland.</p><p class="panel-caveat">2025 and 2026 are estimates. Aggregates include members from the year they joined (Finland 2023, Sweden 2024). A share of GDP can rise because spending grew or because the economy shrank.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="nato_equipment"><!-- seo:start --><h3 class="panel-title">Equipment share of defence spending</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">The share of each ally&#x27;s defence budget spent on major equipment and the research and development tied to it. NATO&#x27;s guideline is at least 20%.</p><p class="panel-caveat">Single-year shares swing with large purchases, so one high year does not show a lasting shift. Estimates for 2026, from NATO&#x27;s July 2026 report.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="nato_per_capita"><!-- seo:start --><h3 class="panel-title">Defence spending per person</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">Core defence spending divided by population, in constant 2021 US dollars, for 2026.</p><p class="panel-caveat">Constant dollars at 2021 prices and exchange rates, so the figures are lower than today&#x27;s money and compare countries fairly rather than showing current budgets. 2026 values are estimates.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="nato_movers"><!-- seo:start --><h3 class="panel-title">Biggest increases since 2014</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">How many percentage points of GDP each ally&#x27;s defence spending rose between 2014 and 2026.</p><p class="panel-caveat">A change in share, not in money. Countries that started from a low base show large jumps for modest budgets, and the 2026 end point is an estimate.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="sipri_spend"><!-- seo:start --><h3 class="panel-title">Military spending, latest year (SIPRI)</h3><p class="panel-src">Source: SIPRI Military Expenditure Database, via Our World in Data</p><p class="panel-measures">Military spending as a share of GDP in 2025 for European countries, the United States, Canada and Russia, on SIPRI&#x27;s definition. Ukraine, at about 40% of GDP, is left out so the scale stays readable.</p><p class="panel-caveat">SIPRI counts more than NATO does, such as paramilitary forces, and uses its own GDP figures, so allies&#x27; shares will differ from the NATO charts above. Russia&#x27;s figure is SIPRI&#x27;s estimate.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="sipri_trend"><!-- seo:start --><h3 class="panel-title">Military spending since 2000 (SIPRI)</h3><p class="panel-src">Source: SIPRI Military Expenditure Database, via Our World in Data</p><p class="panel-measures">Military spending as a share of GDP since 2000 for Russia, the United States, Poland, the United Kingdom, France and Germany.</p><p class="panel-caveat">A share of GDP can rise because spending grew or because the economy shrank. SIPRI revises earlier years when new data arrives.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="sipri_gap"><!-- seo:start --><h3 class="panel-title">Distance to the 3.5% target</h3><p class="panel-src">Source: SIPRI Military Expenditure Database, via Our World in Data</p><p class="panel-measures">How many percentage points of GDP each NATO member would have to add to reach the 3.5% core-defence target agreed in 2025, from SIPRI&#x27;s 2025 spending. The twenty biggest gaps are shown; members already at 3.5% have none.</p><p class="panel-caveat">The target is for 2035, and NATO counts spending on its own definition, not SIPRI&#x27;s, so a member can sit nearer or further than shown. A gap in points of GDP is not a gap in money: the same points are a far larger sum for a big economy than for a small one.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="feed" data-feed="defense"></div>
+      </div>
+    </section>
+
+    <section class="block" id="elections" data-accent="elections" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Elections</h2>
+        <p class="block-intro">
+          Votes that can move security policy: who sits in the office that
+          commands the armed forces, and who writes the defence budget, across
+          the EU and the rest of Europe. The calendar is not a forecast: it lists
+          only votes whose exact date has been called or is fixed by law. The
+          results list covers national votes of the past year (parliaments,
+          presidents and national referendums, not regional or local ones). Every
+          row links to the source it was checked against, because there is no
+          free feed of European election data reliable enough to publish
+          unchecked.
+        </p>
+      </div>
+      <div class="grid grid-1">
+        <div class="feed" data-feed="elections" data-upcoming="true"></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="feed feed-results" data-feed="election_results" data-days="400" data-limit="60"></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="eu_stance_vote"><!-- seo:start --><h3 class="panel-title">Vote share by party stance on the EU</h3><p class="panel-src">Source: Chapel Hill Expert Survey 2024 (Rovny et al.), vote shares from ParlGov and the survey team</p><p class="panel-measures">How each country&#x27;s vote at its last national election before the October 2024 survey split between parties that country experts rate in favour of the EU (5 or more on a 7-point scale), mixed (above 3 and below 5) and opposed (3 or less). Parties not rated, independents and small parties make up the rest.</p><p class="panel-caveat">The expert ratings are the survey&#x27;s, not this site&#x27;s, and a party&#x27;s position can differ from its government&#x27;s. Each bar is the last election before the survey, and the year is in the hover text. Countries that have voted since include Ireland and Romania (late 2024), Germany, Portugal, Czechia and the Netherlands (2025), and Slovenia, Denmark, Hungary, Bulgaria, Cyprus, Malta, Sweden, Latvia and Spain (2026), so their bars show the parliament before those votes. The results list above has the 2026 outcomes.</p><p class="panel-cadence">Updates: each survey wave, about every five years</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="eu_stance_vs_defence"><!-- seo:start --><h3 class="panel-title">Pro-EU vote and military spending</h3><p class="panel-src">Source: Chapel Hill Expert Survey 2024; SIPRI Military Expenditure Database via Our World in Data (2025)</p><p class="panel-measures">Each dot is a country: the share of its last pre-2024 national vote that went to parties rated in favour of the EU, against its military spending as a share of GDP in 2025.</p><p class="panel-caveat">An association across about thirty countries, not a cause: spending also tracks proximity to Russia and wealth. The two measures come from different years, and the vote shares predate elections after late 2024.</p><p class="panel-cadence">Updates: each survey wave; spending annual</p><!-- seo:end --></div>
+      </div>
+    </section>
+
+    <section class="block" id="sources" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Sources</h2>
+        <p class="block-intro">
+          Every series here belongs to the organisation that publishes it. Their
+          terms govern reuse, and several require attribution.
+        </p>
+      </div>
+      <div class="sources-wrap">
+      <table class="sources">
+        <thead>
+          <tr><th>Source</th><th>Provides</th><th>Updates</th><th>Access</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GDELT Project</td><td>News coverage volume, article feeds</td><td>15 min</td><td>Open</td></tr>
+          <tr><td>Eurostat</td><td>Asylum, temporary protection, defence spending</td><td>Monthly, annual</td><td>Open</td></tr>
+          <tr><td>NATO</td><td>Defence expenditure by member: share of GDP, per person, equipment share</td><td>Annual</td><td>Open, from the June 2024 report</td></tr>
+          <tr><td>Energy-Charts (Fraunhofer ISE)</td><td>Day-ahead electricity prices by bidding zone, from Bundesnetzagentur | SMARD.de</td><td>Daily</td><td>Open, CC BY 4.0</td></tr>
+          <tr><td>ENTSOG Transparency Platform</td><td>Daily gas flow at the Kipoi, Strandzha and Melendugno border points</td><td>Daily</td><td>Open, no key</td></tr>
+          <tr><td>SIPRI (via Our World in Data)</td><td>Military spending as a share of GDP, 2000 to 2025</td><td>Annual</td><td>Open, CC BY</td></tr>
+          <tr><td>National election authorities, news agencies</td><td>Dates of upcoming national elections</td><td>As called</td><td>Hand-checked, source linked on each row</td></tr>
+          <tr><td>Chapel Hill Expert Survey</td><td>Party positions on the EU, applied to national vote shares, 31 countries</td><td>Each survey wave</td><td>Open, 2024 wave; cite Rovny et al. 2025</td></tr>
+          <tr><td>UN HRMMU</td><td>Verified civilian casualties in Ukraine</td><td>Monthly</td><td>Manual entry</td></tr>
+          <tr><td>GIE AGSI+</td><td>EU gas storage levels and flows</td><td>Daily</td><td>Free key</td></tr>
+          <tr><td>alerts.in.ua</td><td>Air raid alerts by oblast</td><td>Real time</td><td>Free token</td></tr>
+          <tr><td>ACLED</td><td>Georeferenced conflict events</td><td>Weekly</td><td>Free key, non-commercial</td></tr>
+          <tr><td>EuRepoC</td><td>European cyber incidents</td><td>Periodic</td><td>Manual export</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sources-note">
+        The OSCE Special Monitoring Mission to Ukraine, which recorded more than
+        1.5 million ceasefire violations between 2016 and 2021, closed on
+        31 March 2022 and publishes nothing further. No live replacement exists.
+      </p>
+
+      <h3 class="sources-sub">Independence</h3>
+      <p class="sources-note">
+        This is an independent project. It is not affiliated with, endorsed by,
+        funded by, or connected to the European Union, the European Commission,
+        Eurostat, or any other EU institution, body or agency. The name
+        describes the subject matter, not the publisher. Data is drawn from
+        those institutions&rsquo; public outputs under their own terms; that use
+        implies no relationship.
+      </p>
+
+      <h3 class="sources-sub">Privacy</h3>
+      <p class="sources-note">
+        Web server logs record the pages requested, the time, and a
+        <strong>truncated</strong> visitor address &mdash; the final octet of an
+        IPv4 address, or everything after the network prefix of an IPv6 one, is
+        discarded before the entry is written. What remains cannot identify an
+        individual connection. Logs stay on the server that runs this site and
+        are not shared.
+      </p>
+      <p class="sources-note">
+        Analytics, where enabled, load only after an explicit choice. Nothing
+        is requested from any analytics provider and no cookie is set until
+        then, declining is remembered, and a browser sending Do Not Track or
+        Global Privacy Control is treated as having declined without being
+        asked. A theme preference and that analytics choice are kept in local
+        storage on your own device; neither is transmitted.
+      </p>
+    </section>
+
+    <section class="block" id="about" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>About</h2>
+        <p class="block-intro">
+          The European Data Project is built and run independently by one
+          person. It is not affiliated with any government, EU institution or
+          funder.
+        </p>
+      </div>
+      <div class="grid grid-1">
+        <div class="author-card">
+          <p class="author-name">Stephen Stirling</p>
+          <p class="author-role">Product &amp; BI Leader | Founder, European Data Project | Peace Corps Ukraine Alum</p>
+          <p class="author-bio">
+            Stephen leads a product management and business intelligence team,
+            and built this project in his own time. He served with the Peace
+            Corps in Ukraine, working with community foundations to bring in
+            project management best practices. He holds a Master of Liberal Arts (ALM) in International
+            Relations from Harvard Extension School, an MBA from the University of Glasgow,
+            and a BA in Global Studies from the University of California, Santa Barbara.
+          </p>
+          <div class="author-links">
+            <a class="author-link" href="https://www.linkedin.com/in/stevestirling"
+               target="_blank" rel="noopener me">LinkedIn <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="author-link" href="https://github.com/stephenstirling"
+               target="_blank" rel="noopener me">GitHub <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="author-link" href="#support">Support the project</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="transparency" id="transparency">
+        <h3 class="sources-sub" id="contact">Contact</h3>
+        <p class="transparency-p">
+          Questions, corrections and complaints:
+          <a href="mailto:contact@eudataproject.com">contact@eudataproject.com</a>.
+          The project is run from the Baltimore area, Maryland, United States.
+          Every message gets a reply, normally within a week.
+        </p>
+
+        <h3 class="sources-sub">Ownership and money</h3>
+        <p class="transparency-p">
+          The European Data Project is owned and run by Stephen Stirling as an
+          individual. It has no company, board, shareholders or staff, and no
+          affiliation with any government, EU institution, political party or
+          funder. Its only income is reader donations through
+          <a href="https://buymeacoffee.com/stephenstirling" target="_blank" rel="noopener">Buy Me a Coffee</a>;
+          the rest of the cost is paid by its owner. There is no advertising,
+          sponsorship or grant funding.
+        </p>
+
+        <h3 class="sources-sub" id="editorial-guidelines">Editorial guidelines</h3>
+        <ul class="transparency-list">
+          <li>Every figure is published by someone else, named on its panel. The site collects figures; it does not estimate, model or adjust them.</li>
+          <li>Every panel says what its figure measures and what it does not, before any interpretation.</li>
+          <li>A panel flags itself when newer data should exist or its source stops updating; the strip at the top shows every source's state.</li>
+          <li>Figures entered by hand, such as UN casualty counts, NATO spending and election results, are checked against the publisher's own totals and linked to their source.</li>
+          <li>Downloads carry the same source and caveat notes as the chart they come from.</li>
+          <li>The site publishes data and context, not opinion, and carries no sponsored content.</li>
+          <li>Conflicts of interest: Stephen takes no payment, gift or favour from any organisation whose data appears here. If a personal or professional link to a subject ever arises, it is disclosed on the panel concerned, or the subject is left out.</li>
+          <li>Privacy: the site publishes aggregate statistics and does not name or identify private individuals.</li>
+          <li>These guidelines are reviewed at least once a year and whenever the site adds a new kind of content. The date of the last review is shown at the end of this section.</li>
+        </ul>
+
+        <h3 class="sources-sub">Automation and AI</h3>
+        <p class="transparency-p">
+          Most data is fetched automatically from each publisher. News headlines
+          are selected from the GDELT Project by published keyword rules, not by
+          hand. The site's code and much of its explanatory text were drafted
+          with an AI assistant and reviewed by Stephen before publication.
+          Figures are never generated by AI.
+        </p>
+
+        <h3 class="sources-sub" id="corrections">Corrections</h3>
+        <p class="transparency-p">
+          Errors are corrected as soon as they are found, and each correction is
+          listed here with its date. To report one, email
+          <a href="mailto:contact@eudataproject.com">contact@eudataproject.com</a>.
+          Routine data updates and revisions made by the publishers themselves
+          are not listed.
+        </p>
+        <table class="corrections">
+          <thead><tr><th>Date</th><th>Panel</th><th>Correction</th></tr></thead>
+          <tbody>
+            <tr><td>2026-12-16</td><td>Feeds and calendars</td><td>Dates shown a day early to visitors west of the UK (a vote on 29 November read as 28 November). Fixed.</td></tr>
+          </tbody>
+        </table>
+
+        <p class="transparency-note">
+          This page follows the Journalism Trust Initiative standard
+          (CWA&nbsp;17493). Last reviewed 21 December 2026.
+        </p>
+      </div>
+    </section>
+    <section class="block" id="support" data-accent="support" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Support</h2>
+        <p class="block-intro">
+          The European Data Project is built and run by one person, on a home
+          server. There are no ads, no paywall and no sponsors, and nothing here
+          is for sale. If it is useful to you, a coffee helps keep it running.
+        </p>
+      </div>
+      <div class="grid grid-1">
+        <div class="support-card">
+          <svg class="support-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.3a2.6 2.6 0 0 1 0 5.2H16.4"/><path d="M8.5 3.5c-.9 1 .9 2 0 3.2M12.5 3.5c-.9 1 .9 2 0 3.2"/><path d="M3 21.5h15"/></svg>
+          <div class="support-body">
+            <p class="support-lead">Buy me a coffee</p>
+            <p class="support-text">
+              A one-off contribution covers the domain, the electricity and disks
+              for the server, and the hours spent checking every figure against
+              the organisation that publishes it.
+            </p>
+            <a class="support-btn" href="https://buymeacoffee.com/stephenstirling"
+               target="_blank" rel="noopener">buymeacoffee.com/stephenstirling
+               <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <p class="support-fine">
+              Payment is handled by Buy Me a Coffee; this site never sees your
+              details. Support does not influence what is published here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- plotly-basic, not the full bundle. This dashboard draws only scatter and
+     bar traces, and the slim build covers both: 0.39 MB gzipped against
+     1.33 MB for the full build — 70% off the largest asset on the page, which
+     matters a great deal when the origin is a home upload link. Verified
+     rendering identically, dual y-axes and layout images included.
+     If you ever add a map, 3D, or statistical trace type, this is the line
+     that will make it silently fail to render — switch back to plotly.min.js.
+     Served locally, not from a CDN: cdnjs does not host plotly's partial
+     bundles, only the full plotly.min.js, so the CDN path 404s. Self-hosting
+     also removes a third-party dependency and survives ad blockers. -->
+
+<div class="consent" id="consent" role="dialog" aria-modal="false"
+     aria-labelledby="consent-title" hidden>
+  <div class="consent-body">
+    <p class="consent-text" id="consent-title">
+      This site can use Google Analytics to count visits. It sets cookies and
+      sends data to Google. Nothing is loaded until you choose, and declining
+      leaves the site fully working.
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="consent-decline">Decline</button>
+      <button type="button" class="consent-btn primary" id="consent-accept">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script src="plotly-basic.min.js"></script>
+<script src="app.js?v=20261216c"></script>
+</body>
+</html>

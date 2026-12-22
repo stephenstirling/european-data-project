@@ -1,0 +1,6 @@
+-r api/requirements.txt
+-r fetcher/requirements.txt
+bandit==1.8.6
+httpx==0.27.2
+pytest==8.4.2
+ruff==0.13.0

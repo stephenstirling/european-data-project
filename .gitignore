@@ -1,0 +1,5 @@
+.env
+*.pyc
+__pycache__/
+fetcher/data/gdelt_state.json
+*.orig

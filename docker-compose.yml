@@ -1,0 +1,297 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    # No read_only here: Postgres writes to its data directory, /var/run and
+    # /tmp during normal operation, and making all three tmpfs would put the
+    # WAL in RAM. The other hardening still applies.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-edp}
+      POSTGRES_USER: ${POSTGRES_USER:-edp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a password in .env}
+    # Postgres ships with a deliberately tiny default (shared_buffers 128MB)
+    # sized for machines that might have 256MB. Every /api/chart request runs
+    # a query, so giving it real memory is the cheapest performance win here.
+    # Sized against the 1g limit above: shared_buffers a quarter of it,
+    # effective_cache_size a rough estimate of what the OS will also cache.
+    command: >
+      postgres
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c work_mem=16MB
+      -c maintenance_work_mem=128MB
+      -c max_connections=40
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-edp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  fetcher:
+    build: ./fetcher
+    # Container Manager's Build only builds an image that does not exist yet.
+    # Change this date whenever a Dockerfile, requirements.txt or anything else
+    # baked into the image changes; the previous image stays as a fallback.
+    image: european-data-project-fetcher:2026-12-22
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 512m
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-edp}
+      POSTGRES_USER: ${POSTGRES_USER:-edp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a password in .env}
+      FETCH_INTERVAL_SECONDS: ${FETCH_INTERVAL_SECONDS:-1800}
+      AGSI_API_KEY: ${AGSI_API_KEY:-}
+      AGSI_EU_CODE: ${AGSI_EU_CODE:-eu}
+      AGSI_DAYS_BACK: ${AGSI_DAYS_BACK:-400}
+      ACLED_API_KEY: ${ACLED_API_KEY:-}
+      ACLED_EMAIL: ${ACLED_EMAIL:-}
+      # Air raid alerts (optional; free token from devs.alerts.in.ua).
+      ALERTS_IN_UA_TOKEN: ${ALERTS_IN_UA_TOKEN:-}
+      EUREPOC_CSV_PATH: /app/data/eurepoc_incidents.csv
+    volumes:
+      # Code is mounted from disk rather than baked into the image, so editing a
+      # .py file only needs a project Restart. Container Manager's Build does not
+      # rebuild images when source changes, which left the fetcher running its
+      # 1 October code through several "rebuilds".
+      - ./fetcher:/app:ro
+      - ./fetcher/data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./api
+    image: european-data-project-api:2026-12-22
+    # Same reasoning as the fetcher: mount the code so a Restart picks it up.
+    volumes:
+      - ./api:/app:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 512m
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-edp}
+      POSTGRES_USER: ${POSTGRES_USER:-edp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a password in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backup:
+    build: ./backup
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 256m
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-edp}
+      POSTGRES_USER: ${POSTGRES_USER:-edp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a password in .env}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+    volumes:
+      # Point this at a real NAS share, not a Docker volume — backups stored
+      # inside a volume are lost with the stack they were meant to protect.
+      - ${BACKUP_PATH:-./backups}:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    image: european-data-project-web:2026-12-22
+    restart: unless-stopped
+    ports:
+      # WEB_BIND controls WHO can reach this port, not just which port.
+      #
+      #   0.0.0.0   (default) any machine on the LAN — needed when DSM's
+      #             reverse proxy fronts the site, since DSM connects over the
+      #             host network.
+      #   127.0.0.1 loopback only. Correct with a Cloudflare Tunnel, because
+      #             cloudflared reaches the web container over the Docker
+      #             network and never touches the host port at all. Nothing
+      #             outside the NAS can connect, not even from the LAN.
+      #
+      # Either way, do NOT forward this port on the router.
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-8080}:80"
+      # Only used when TLS_MODE=selfsigned.
+      - "${WEB_TLS_PORT:-8443}:443"
+    environment:
+      # Absolute base URL. Required for canonical, Open Graph and structured
+      # data tags — link scrapers resolve these with no page context, so a
+      # relative path is useless there. Without it, shared links render as a
+      # bare URL with no preview card.
+      SITE_URL: ${SITE_URL:-}
+      # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave blank and no
+      # analytics load, no banner appears, and the CSP stays strict.
+      GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
+      TLS_MODE: ${TLS_MODE:-proxied}
+      # selfsigned mode only: every hostname/IP you will type must be listed,
+      # since browsers match Subject Alternative Names and ignore the CN.
+      TLS_HOSTNAMES: ${TLS_HOSTNAMES:-localhost synology.local}
+      TLS_IPS: ${TLS_IPS:-127.0.0.1}
+    volumes:
+      # Bind-mounted read-only so editing style.css, app.js, index.html or a
+      # flag takes effect on refresh instead of needing Container Manager ->
+      # Action -> Build. index.html here is the TEMPLATE; the entrypoint
+      # renders it with SITE_URL into the tmpfs below.
+      - ./web:/srv/static:ro
+      # Certificates persist here so the CA you trust on your devices
+      # survives container rebuilds. Named volume, not a bind mount: it holds
+      # private keys and shouldn't sit in a browsable shared folder.
+      - certs:/certs
+    # Generated files and nginx's scratch space live in RAM, which is what
+    # allows read_only below. /run also holds nginx.pid.
+    tmpfs:
+      - /run:mode=755
+      - /var/cache/nginx:mode=755
+      - /tmp:mode=1777
+      # The entrypoint writes the active nginx config here — it picks a
+      # template by TLS_MODE and then edits the CSP if analytics are on. With
+      # read_only: true and no tmpfs, that write fails and the container never
+      # starts. The base image's own default.conf is shadowed, which is fine
+      # because it is replaced anyway.
+      - /etc/nginx/conf.d:mode=755
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    # nginx needs these three and nothing else: bind 80/443, and drop the
+    # worker processes from root to the nginx user.
+    # NET_BIND_SERVICE to bind 80/443; SETUID/SETGID to drop the workers from
+    # root to the nginx user; CHOWN because the master chowns its cache
+    # directory to that user at startup.
+    #
+    # CHOWN was missing on the first deploy and nginx died immediately with
+    #   chown("/var/cache/nginx/api", 1:1) failed (1: Operation not permitted)
+    # A clean illustration that "drop ALL, add back what breaks" has to be
+    # verified against a real container start, not reasoned about.
+    cap_add: [NET_BIND_SERVICE, SETUID, SETGID, CHOWN]
+    mem_limit: 128m
+    depends_on:
+      - api
+
+  # One-step deploys. Watches GitHub for a new deploy-* tag, copies that
+  # version's api/, web/ and fetcher/ over the project folder and restarts
+  # those three containers. See updater/update.sh.
+  #
+  # Needs UPDATER_GITHUB_TOKEN in .env: a fine-grained personal access token
+  # limited to this one repository with read-only "Contents" permission. It
+  # can read code and nothing else.
+  updater:
+    build: ./updater
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [DAC_OVERRIDE, FOWNER]
+    mem_limit: 128m
+    environment:
+      REPO: stephenstirling/european-data-projects
+      BRANCH: seed-full
+      GITHUB_TOKEN: ${UPDATER_GITHUB_TOKEN:-}
+      POLL_SECONDS: ${UPDATER_POLL_SECONDS:-300}
+      DOCKER_HOST_URL: http://socket-proxy:2375
+    volumes:
+      - ./:/project
+    depends_on:
+      - socket-proxy
+
+  # The updater restarts containers through this proxy rather than the Docker
+  # socket itself. It only allows container restarts (and the read calls that
+  # needs); it cannot create, delete or exec into containers, pull images or
+  # touch volumes. It is not reachable from outside the project network.
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:0.3.0
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    environment:
+      CONTAINERS: 1
+      # This image checks POST before its ALLOW_RESTARTS rule, so with POST
+      # off every restart is refused (HTTP 403, seen on the first deploy).
+      # POST on with only CONTAINERS enabled lets the updater restart (and in
+      # principle create or remove) containers; images, volumes, networks,
+      # exec and builds stay blocked, and the proxy is reachable only from
+      # inside the project network.
+      POST: 1
+      ALLOW_RESTARTS: 1
+      ALLOW_START: 0
+      ALLOW_STOP: 0
+      IMAGES: 0
+      NETWORKS: 0
+      VOLUMES: 0
+      EXEC: 0
+      BUILD: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  # Cloudflare Tunnel. Optional and off by default — start it with:
+  #     docker compose --profile tunnel up -d
+  #
+  # Why this rather than forwarding port 443 on your router: the tunnel makes
+  # an OUTBOUND connection to Cloudflare, so nothing needs to be open on your
+  # network at all. On a NAS that also holds your personal files, publishing
+  # no ports and not exposing your residential IP is a materially different
+  # position from forwarding a port to it.
+  #
+  # It also puts Cloudflare's cache in front of the ~1.9 MB a first-time
+  # visitor downloads, which a home upload link struggles with, and brings its
+  # own TLS certificate — so you can leave TLS_MODE=proxied and skip the DSM
+  # certificate setup entirely.
+  #
+  # Setup: create a tunnel at one.dash.cloudflare.com (Zero Trust, Networks,
+  # Tunnels), point its public hostname at http://web:80, and put the token
+  # in CLOUDFLARE_TUNNEL_TOKEN in .env.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 256m
+    environment:
+      # NOT ${VAR:?...}. Compose interpolates the WHOLE file at parse time,
+      # before profiles are considered, so a required-variable marker here
+      # aborts every container when the token is empty — even though this
+      # service would never start.
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - web
+
+volumes:
+  db_data:
+  certs:
