@@ -552,7 +552,12 @@ body {
 .panel-chart .modebar-btn { min-width: 24px; min-height: 24px; text-align: center; }
 .panel-chart .modebar-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 0; }
 .panel-chart .modebar-btn:focus-visible path { fill: var(--amber) !important; }
-.panel-chart .legendtoggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+.panel-chart .legendtoggle:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+/* Plotly fades a switched-off series to half strength, which takes its label and
+   its focus outline below the contrast minimums. Strike the label out instead. */
+.panel-chart .legend .traces { opacity: 1 !important; }
+.panel-chart .legend .traces:has(.legendtoggle[aria-pressed="false"]) .legendtext { text-decoration: line-through; }
+.panel-chart .legend .traces:has(.legendtoggle[aria-pressed="false"]) .layers { opacity: 0.45; }
 
 /* The figures behind a chart. */
 .panel-table { padding: 0 14px 10px; }

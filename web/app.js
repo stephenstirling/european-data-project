@@ -859,7 +859,9 @@ const Router = {
       const on = a.getAttribute('aria-controls') === target.id;
       a.classList.toggle('active', on);
       a.setAttribute('aria-selected', String(on));
-      a.setAttribute('tabindex', on ? '0' : '-1');
+      // Every section is a Tab stop. The usual tablist pattern makes only the
+      // open one reachable that way, and readers took the rest for skipped.
+      a.setAttribute('tabindex', '0');
     });
 
     if (push && location.hash !== '#' + target.id) {
@@ -904,8 +906,11 @@ const Router = {
         e.preventDefault();
         this.activate(a.getAttribute('aria-controls'), { push: true });
       });
-      // Left/right arrow keys move between tabs, per the tablist pattern.
+      // On a phone the menu is a sideways strip: bring the whole item into view.
+      a.addEventListener('focus', () => a.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+      // Arrow keys also move between tabs, and Space opens one like Enter does.
       a.addEventListener('keydown', e => {
+        if (e.key === ' ') { e.preventDefault(); a.click(); return; }
         const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
         const list = this.tabs();
         const step = keys[e.key];
