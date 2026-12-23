@@ -9,6 +9,9 @@
   casualty figures for November. The accession panel flags itself after 45 days
   without a check.
 - New two-tone colour icons.
+- Updated nginx to 1.30 and Alpine to 3.24, because the old versions no longer
+  get security fixes, along with plotly.py 7.2, plotly.js 4.4, uvicorn 0.58 and
+  psycopg2 2.9.13. Rebuild the images to pick these up.
 - Long source names no longer push the page sideways on phones.
 
 ## 1.0.0 (2026-12-22)

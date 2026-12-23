@@ -1,4 +1,4 @@
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
 
 # openssl is only needed for TLS_MODE=selfsigned; the base image omits it.
 RUN apk add --no-cache openssl

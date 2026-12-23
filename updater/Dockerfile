@@ -1,4 +1,4 @@
-FROM alpine:3.20
+FROM alpine:3.24
 RUN apk add --no-cache git rsync curl ca-certificates
 COPY update.sh /usr/local/bin/update.sh
 RUN chmod 755 /usr/local/bin/update.sh

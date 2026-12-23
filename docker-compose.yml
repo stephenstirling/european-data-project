@@ -40,7 +40,7 @@ services:
     # Container Manager's Build only builds an image that does not exist yet.
     # Change this date whenever a Dockerfile, requirements.txt or anything else
     # baked into the image changes; the previous image stays as a fallback.
-    image: european-data-project-fetcher:2026-12-22
+    image: european-data-project-fetcher:2026-12-23
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -76,7 +76,7 @@ services:
 
   api:
     build: ./api
-    image: european-data-project-api:2026-12-22
+    image: european-data-project-api:2026-12-23
     # Same reasoning as the fetcher: mount the code so a Restart picks it up.
     volumes:
       - ./api:/app:ro
@@ -99,6 +99,7 @@ services:
 
   backup:
     build: ./backup
+    image: european-data-project-backup:2026-12-23
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -124,7 +125,7 @@ services:
 
   web:
     build: ./web
-    image: european-data-project-web:2026-12-22
+    image: european-data-project-web:2026-12-23
     restart: unless-stopped
     ports:
       # WEB_BIND controls WHO can reach this port, not just which port.
@@ -205,6 +206,7 @@ services:
   # can read code and nothing else.
   updater:
     build: ./updater
+    image: european-data-project-updater:2026-12-23
     restart: unless-stopped
     read_only: true
     tmpfs:
