@@ -1,19 +1,19 @@
 # EU accession progress, chapters out of 33.
 # Verified against Council of the EU accession-conference records, state as of
-# 22 December 2026 (last conferences: 15 December for Montenegro, 18 December
+# 23 December 2026 (last conferences: 15 December for Montenegro, 18 December
 # for Ukraine, Moldova and Albania).
 # as_of is the day a row was last checked against Council records. Update it at
 # every check, changed or not: the panel flags itself when it is 45 days old.
 #
 # stage: negotiating | candidate_no_framework | potential_candidate | frozen
 country_code,country,chapters_opened,chapters_closed,clusters_opened,stage,as_of
-ME,Montenegro,33,27,6,negotiating,2026-12-22
-AL,Albania,33,7,6,negotiating,2026-12-22
-RS,Serbia,22,2,,negotiating,2026-12-22
-UA,Ukraine,33,0,6,negotiating,2026-12-22
-MD,Moldova,33,0,6,negotiating,2026-12-22
-MK,North Macedonia,0,0,0,negotiating,2026-12-22
-BA,Bosnia and Herzegovina,0,0,0,candidate_no_framework,2026-12-22
-GE,Georgia,0,0,0,candidate_no_framework,2026-12-22
-TR,Türkiye,0,0,0,frozen,2026-12-22
-XK,Kosovo,0,0,0,potential_candidate,2026-12-22
+ME,Montenegro,33,27,6,negotiating,2026-12-23
+AL,Albania,33,7,6,negotiating,2026-12-23
+RS,Serbia,22,2,,negotiating,2026-12-23
+UA,Ukraine,33,0,6,negotiating,2026-12-23
+MD,Moldova,33,0,6,negotiating,2026-12-23
+MK,North Macedonia,0,0,0,negotiating,2026-12-23
+BA,Bosnia and Herzegovina,0,0,0,candidate_no_framework,2026-12-23
+GE,Georgia,0,0,0,candidate_no_framework,2026-12-23
+TR,Türkiye,16,1,,frozen,2026-12-23
+XK,Kosovo,0,0,0,potential_candidate,2026-12-23
