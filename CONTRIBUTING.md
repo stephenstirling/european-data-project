@@ -9,6 +9,8 @@ Open a GitHub issue. If you would rather not use GitHub, email
 contact@eudataproject.com. Security problems go to [SECURITY.md](SECURITY.md)
 instead, not to a public issue.
 
+English is the working language for issues, code comments and documentation.
+
 ## Sending a change
 
 1. Fork the repository and make a branch.

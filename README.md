@@ -13,6 +13,7 @@ Live site: <https://eudataproject.com>
   [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Security problems:** report them privately, see [SECURITY.md](SECURITY.md).
 - **Tests:** `pip install -r requirements-dev.txt && pytest`
+- **API:** [docs/API.md](docs/API.md)
 - **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
 ## How it's put together
