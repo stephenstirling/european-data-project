@@ -314,7 +314,8 @@ PANELS = {
                    "dates and Commission roadmaps (published 4 Nov 2026) are plans, not "
                    "stage changes: a country's own accession target is not a forecast, "
                    "and this chart moves only on Council decisions at an Accession "
-                   "Conference.",
+                   "Conference. Türkiye's talks have been at a standstill since June "
+                   "2018, so its opened chapters are not moving.",
         "days": 3650,
     },
     "accession_alignment": {
