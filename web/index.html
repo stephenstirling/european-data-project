@@ -319,6 +319,35 @@
   },
   {
    "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-eu_russian_lng",
+   "name": "Russian LNG into the EU",
+   "description": "Liquefied natural gas from Russia arriving in the EU each month. EU law ends these imports from 1 January 2027, and Russian pipeline gas from autumn 2027. Tanker cargoes only. Russian gas also arrives by the TurkStream pipeline, part of the Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat's own figures are lower because France reports no Russian LNG.",
+   "url": "__SITE_URL__/#energy",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/eu_russian_lng?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/eu_russian_lng?format=json"
+    }
+   ],
+   "isBasedOn": "Bruegel, European natural gas imports, based on Bloomberg"
+  },
+  {
+   "@type": "Dataset",
    "@id": "__SITE_URL__/#dataset-power_price_trend",
    "name": "Day-ahead electricity prices",
    "description": "The average day-ahead wholesale electricity price each day for six large markets, over the last 60 days. Wholesale auction prices, not what households pay, which adds network charges, taxes and supplier margins. Italy is its northern zone, Germany includes Luxembourg. A daily average hides the evening peaks that drive many of the costs.",
@@ -519,6 +548,35 @@
     }
    ],
    "isBasedOn": "Eurostat (migr_asytpsm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "__SITE_URL__/#dataset-ua_protection_rate",
+   "name": "Ukrainians hosted per 1,000 residents",
+   "description": "Ukrainians under temporary protection for every 1,000 people living in each country, at its latest month. It shows the weight on smaller countries that the totals hide. Covers the EU, Norway, Switzerland and Liechtenstein. Countries report at different speeds, so some bars can be a month behind. It counts where people registered, not necessarily where they now live.",
+   "url": "__SITE_URL__/#ukraine",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "__SITE_URL__/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "__SITE_URL__/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "__SITE_URL__/api/export/ua_protection_rate?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "__SITE_URL__/api/export/ua_protection_rate?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asytpspop)"
   },
   {
    "@type": "Dataset",
@@ -1472,6 +1530,9 @@
         <div class="panel" data-panel="ua_news"><!-- seo:start --><h3 class="panel-title">Strike and shelling coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that report strikes, shelling or drone and missile attacks in Ukraine.</p><p class="panel-caveat">Media attention, not events. A spike means coverage rose — which may reflect a major attack, or simply a news cycle. Never read this as a count of incidents.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
         <div class="feed" data-feed="ukraine"></div>
       </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="ua_protection_rate"><!-- seo:start --><h3 class="panel-title">Ukrainians hosted per 1,000 residents</h3><p class="panel-src">Source: Eurostat (migr_asytpspop)</p><p class="panel-measures">Ukrainians under temporary protection for every 1,000 people living in each country, at its latest month. It shows the weight on smaller countries that the totals hide.</p><p class="panel-caveat">Covers the EU, Norway, Switzerland and Liechtenstein. Countries report at different speeds, so some bars can be a month behind. It counts where people registered, not necessarily where they now live.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+      </div>
       <div class="grid grid-split">
         <div class="panel" data-panel="ua_refugees_europe"><!-- seo:start --><h3 class="panel-title">Refugees from Ukraine recorded in Europe</h3><p class="panel-src">Source: UNHCR Refugee Data Finder</p><p class="panel-measures">Refugees from Ukraine recorded by UNHCR across European host countries at the end of each year since the full-scale invasion, including non-EU hosts such as the UK, Moldova, Norway and Switzerland.</p><p class="panel-caveat">A recorded stock, not arrivals, and not a count of who is physically present: people who move on or go home can stay on the books for a time, and a few may be counted in two countries. Russia is left out because its figure stopped being comparable when the authorities stopped sharing data. Annual points only; the EU temporary protection panels above are monthly.</p><p class="panel-cadence">Updates: annual, end-year figures published each june</p><!-- seo:end --></div>
         <div class="panel" data-panel="ua_refugees_by_host"><!-- seo:start --><h3 class="panel-title">Refugees from Ukraine by host country</h3><p class="panel-src">Source: UNHCR Refugee Data Finder</p><p class="panel-measures">Where refugees from Ukraine were recorded at the end of the latest year UNHCR has published, across Europe.</p><p class="panel-caveat">Shows where people are registered, which can lag where they live now. UNHCR reports Serbia and Kosovo together, shown here as Serbia. Russia is omitted because its figure is not comparable with the rest.</p><p class="panel-cadence">Updates: annual, end-year figures published each june</p><!-- seo:end --></div>
@@ -1547,8 +1608,9 @@
           <div class="grid grid-1">
         <div class="panel" data-panel="gas_route_map" data-responsive-map><!-- seo:start --><h3 class="panel-title">Caspian gas into Europe</h3><p class="panel-src">Source: ENTSOG; imagery NASA Blue Marble; relief and outlines Natural Earth</p><p class="panel-measures">Where gas from Azerbaijan&#x27;s Shah Deniz field crosses into the EU along the Southern Gas Corridor (SCP, TANAP, TAP), and how much of each border pipe is in use. Dots are the three EU border points with live data: Kipoi (Türkiye to Greece), Strandzha (Türkiye to Bulgaria, where TurkStream gas arrives) and Melendugno (TAP into Italy). Tap or hover a dot for its latest reading. Thin dotted lines are other gas pipelines (Blue Stream, TurkStream, Greenstream, Transmed, the Greece-Bulgaria interconnector) and the dashed line is the BTC oil pipeline, drawn for context only. Drag the map to pan and use the buttons to zoom, or choose Balkans for a close-up of the crossings.</p><p class="panel-caveat">A border reading is gas passing a point, not who supplied a country: swaps and contracts can differ, and Kipoi gas is not all Azerbaijani. ENTSOG does not cover Azerbaijan, Georgia or Türkiye&#x27;s own pipelines, so the route there is drawn but carries no data. Pipeline routes are traced from published maps through their main waypoints and simplified, so they show roughly where each line runs, not its surveyed path. A hollow grey ring means no telemetry for that gas day, never zero. Capacity is the operator&#x27;s published technical capacity, which is updated irregularly.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
       </div>
-      <div class="grid grid-1">
+      <div class="grid grid-2">
         <div class="panel" data-panel="gas_route_flows"><!-- seo:start --><h3 class="panel-title">Daily flow at the border points</h3><p class="panel-src">Source: ENTSOG Transparency Platform</p><p class="panel-measures">Physical gas flow per gas day at the three EU border points on the Southern Gas Corridor and TurkStream routes, for the last 60 days.</p><p class="panel-caveat">Figures for the latest days are provisional and ENTSOG can revise them. Strandzha sums its two measurement points.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
+        <div class="panel" data-panel="eu_russian_lng"><!-- seo:start --><h3 class="panel-title">Russian LNG into the EU</h3><p class="panel-src">Source: Bruegel, European natural gas imports, based on Bloomberg</p><p class="panel-measures">Liquefied natural gas from Russia arriving in the EU each month. EU law ends these imports from 1 January 2027, and Russian pipeline gas from autumn 2027.</p><p class="panel-caveat">Tanker cargoes only. Russian gas also arrives by the TurkStream pipeline, part of the Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat&#x27;s own figures are lower because France reports no Russian LNG.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
       </div>
       <div class="grid grid-2">
         <div class="panel" data-panel="power_price_trend"><!-- seo:start --><h3 class="panel-title">Day-ahead electricity prices</h3><p class="panel-src">Source: Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0</p><p class="panel-measures">The average day-ahead wholesale electricity price each day for six large markets, over the last 60 days.</p><p class="panel-caveat">Wholesale auction prices, not what households pay, which adds network charges, taxes and supplier margins. Italy is its northern zone, Germany includes Luxembourg. A daily average hides the evening peaks that drive many of the costs.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
@@ -1762,6 +1824,7 @@
           <tr><td>NATO</td><td>Defence expenditure by member: share of GDP, per person, equipment share</td><td>Annual</td><td>Open, from the June 2024 report</td></tr>
           <tr><td>Energy-Charts (Fraunhofer ISE)</td><td>Day-ahead electricity prices by bidding zone, from Bundesnetzagentur | SMARD.de</td><td>Daily</td><td>Open, CC BY 4.0</td></tr>
           <tr><td>ENTSOG Transparency Platform</td><td>Daily gas flow at the Kipoi, Strandzha and Melendugno border points</td><td>Daily</td><td>Open, no key</td></tr>
+          <tr><td>Bruegel</td><td>Monthly LNG imports into the EU, from Russia and in total, based on Bloomberg</td><td>Monthly</td><td>Open with credit, manual entry</td></tr>
           <tr><td>SIPRI (via Our World in Data)</td><td>Military spending as a share of GDP, 2000 to 2025</td><td>Annual</td><td>Open, CC BY</td></tr>
           <tr><td>National election authorities, news agencies</td><td>Dates of upcoming national elections</td><td>As called</td><td>Hand-checked, source linked on each row</td></tr>
           <tr><td>Chapel Hill Expert Survey</td><td>Party positions on the EU, applied to national vote shares, 31 countries</td><td>Each survey wave</td><td>Open, 2024 wave; cite Rovny et al. 2025</td></tr>

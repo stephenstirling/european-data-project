@@ -10,6 +10,8 @@
 - Chart labels shown on hover stay while pointed at and close with Escape.
 - On phones the section menu has its own row.
 - Browsers now check for a new version of the page on every visit.
+- New charts: Russian LNG arriving in the EU each month, and Ukrainians hosted
+  per 1,000 residents.
 - EU accession chapters and milestones brought up to 22 December 2026, and UN
   casualty figures for November. The accession panel flags itself after 45 days
   without a check.

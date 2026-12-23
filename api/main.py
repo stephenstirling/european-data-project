@@ -224,6 +224,27 @@ PANELS = {
         "days": 60,
     },
 
+    "eu_russian_lng": {
+        "title": "Russian LNG into the EU",
+        "category": "energy",
+        "source_key": "bruegel-lng",
+        # Kept by hand; Bruegel posts a month early in the next one.
+        "stale_after_days": 80,
+        "kind": "timeseries",
+        "metric_name": "eu_lng_russia_mcm",
+        "country": "EU27_2020",
+        "aggregate": False,
+        "y_title": "million cubic metres",
+        "source": "Bruegel, European natural gas imports, based on Bloomberg",
+        "cadence": "Monthly",
+        "measures": "Liquefied natural gas from Russia arriving in the EU each month. EU law ends these "
+                     "imports from 1 January 2027, and Russian pipeline gas from autumn 2027.",
+        "caveat": "Tanker cargoes only. Russian gas also arrives by the TurkStream pipeline, part of the "
+                   "Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat's own "
+                   "figures are lower because France reports no Russian LNG.",
+        "days": 2200,
+    },
+
     # --- Accession --------------------------------------------------------
     # --- Day-ahead electricity prices (Energy-Charts, CC BY 4.0) ------------
     "power_price_trend": {
@@ -373,6 +394,27 @@ PANELS = {
         "measures": "Where Ukrainians under temporary protection are hosted, at the latest month.",
         "caveat": "Reflects where people registered, not necessarily where they now live — onward "
                    "movement within the EU is not fully captured.",
+        "days": 365,
+    },
+    "ua_protection_rate": {
+        "title": "Ukrainians hosted per 1,000 residents",
+        "source_key": "eurostat",
+        "stale_after_days": 100,
+        "category": "ukraine",
+        "kind": "country_bar",
+        "metric_name": "temporary_protection_per_1000",
+        "latest_only": True,
+        "top_n": 15,
+        "decimals": 1,
+        "y_title": "people per 1,000 residents",
+        "source": "Eurostat (migr_asytpspop)",
+        "cadence": "Monthly",
+        "measures": "Ukrainians under temporary protection for every 1,000 people living in each "
+                     "country, at its latest month. It shows the weight on smaller countries that "
+                     "the totals hide.",
+        "caveat": "Covers the EU, Norway, Switzerland and Liechtenstein. Countries report at different "
+                   "speeds, so some bars can be a month behind. It counts where people registered, "
+                   "not necessarily where they now live.",
         "days": 365,
     },
     "ua_refugees_europe": {
@@ -1144,6 +1186,7 @@ SOURCE_LABELS = {
     "eurostat": "Eurostat",
     "hrmmu": "UN HRMMU casualty reports",
     "unhcr": "UNHCR refugee statistics",
+    "bruegel-lng": "Bruegel LNG imports",
     "nato": "NATO defence expenditure",
     "sipri": "SIPRI military expenditure",
     "elections": "Election calendar",

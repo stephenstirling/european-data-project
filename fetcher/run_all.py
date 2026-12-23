@@ -18,6 +18,7 @@ import fetch_alerts      # no-op unless ALERTS_IN_UA_TOKEN is set
 import fetch_eurostat
 import fetch_gdelt
 import fetch_hrmmu
+import fetch_lng
 import fetch_nato
 import fetch_sipri
 import fetch_elections
@@ -38,6 +39,7 @@ FETCHERS = [
     ("eurostat", fetch_eurostat.run),
     ("hrmmu", fetch_hrmmu.run),
     ("unhcr", fetch_unhcr.run),
+    ("bruegel-lng", fetch_lng.run),
     ("nato", fetch_nato.run),
     ("sipri", fetch_sipri.run),
     ("elections", fetch_elections.run),

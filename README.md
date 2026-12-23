@@ -415,6 +415,7 @@ forget its caveat, because the caveat is part of the chart's definition.
 | [GDELT](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) | News coverage volume + article feeds, all five categories | No | Live every cycle |
 | [Eurostat](https://ec.europa.eu/eurostat/api/dissemination) | Asylum, border refusals, Ukraine temporary protection, defence spending | No | Live every cycle |
 | [UN HRMMU](https://ukraine.ohchr.org/en/reports/protection-of-civilians) | Verified civilian casualties in Ukraine | No | CSV, seeded — add a row monthly |
+| [Bruegel](https://www.bruegel.org/dataset/european-natural-gas-imports) | Monthly EU imports of Russian and total LNG | No | CSV, seeded — add a row monthly |
 | [alerts.in.ua](https://devs.alerts.in.ua) | Ukraine air raid alerts by oblast | Yes (free token) | Written, no-op until token set |
 | [ACLED](https://acleddata.com) | Georeferenced conflict events | Yes (free registration) | Written, disabled by default |
 | [EuRepoC](https://eurepoc.eu) | European cyber incidents | Only for live API | CSV loader, needs their export |
