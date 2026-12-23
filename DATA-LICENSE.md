@@ -13,3 +13,10 @@ the EU. Cite them as well, and check their terms before republishing.
 
 Data the software downloads while running is not part of this repository and
 stays under each publisher's own terms.
+
+## Citing the hand-compiled datasets
+
+Stirling, S. *European Data Project: hand-compiled reference datasets on
+European security*. Zenodo. https://doi.org/10.5281/zenodo.25548706
+
+That DOI always leads to the latest version.
