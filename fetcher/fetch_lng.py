@@ -8,9 +8,11 @@ asks automated programs to stay away (robots.txt), so this is a CSV you add a
 row to each month, not a scraper.
 
 WHY NOT EUROSTAT: nrg_ti_gasm has monthly imports by partner and is free to
-collect, but it misses most Russian LNG. France, one of the largest buyers,
-reports none from Russia. For July to September 2026 Eurostat adds up to about
-1.0 bcm against Bruegel's 3.0 bcm.
+collect, but its monthly split for France shows zero from Russia (and from the
+US) in every month since 2021, with far more from Algeria than the annual table
+does. The annual table, nrg_ti_gas, shows France buying 7.4 bcm of Russian LNG
+in 2024. The reason for the difference is not known. For July to September 2026
+the monthly EU total is about 1.0 bcm against Bruegel's 3.0 bcm.
 
 Bruegel revises recent months, so check the last few rows when adding one.
 

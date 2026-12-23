@@ -240,8 +240,9 @@ PANELS = {
         "measures": "Liquefied natural gas from Russia arriving in the EU each month. EU law ends these "
                      "imports from 1 January 2027, and Russian pipeline gas from autumn 2027.",
         "caveat": "Tanker cargoes only. Russian gas also arrives by the TurkStream pipeline, part of the "
-                   "Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat's own "
-                   "figures are lower because France reports no Russian LNG.",
+                   "Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat's "
+                   "monthly figures are lower: they show none for France, though Eurostat's annual "
+                   "figures show France among the largest buyers.",
         "days": 2200,
     },
 
