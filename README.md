@@ -428,13 +428,14 @@ forget its caveat, because the caveat is part of the chart's definition.
 Accession has no API, but it barely needs one — Accession Conferences happen a
 handful of times a year, so `data/accession_chapters.csv` and
 `data/accession_milestones.csv` are hand-maintained and ship current as of
-**22 December 2026**, verified against Council of the EU records. Add a row after
+**23 December 2026**, verified against Council of the EU records. Add a row after
 each conference.
 
-State at that date: Montenegro has opened all 33 chapters with 18
-provisionally closed; Albania all 33 with 3 closed; Serbia 22 opened, 2 closed;
-Ukraine and Moldova 7 chapters each (clusters 1 and 6). North Macedonia, Bosnia
-and Herzegovina, Georgia, Türkiye and Kosovo have none opened.
+State at that date: Montenegro has opened all 33 chapters with 27
+provisionally closed; Albania all 33 with 7 closed; Serbia 22 opened, 2 closed;
+Ukraine and Moldova all 33 opened, none closed; Türkiye 16 opened, 1 closed,
+with talks at a standstill since June 2018. North Macedonia, Bosnia and
+Herzegovina, Georgia and Kosovo have none opened.
 
 **Why chapter counts rather than a cluster matrix.** A cluster-by-cluster grid
 would look better, but Serbia's per-cluster status could not be verified to the

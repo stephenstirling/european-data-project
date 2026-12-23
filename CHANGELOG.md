@@ -12,9 +12,13 @@
 - Browsers now check for a new version of the page on every visit.
 - New charts: Russian LNG arriving in the EU each month, and Ukrainians hosted
   per 1,000 residents.
-- EU accession chapters and milestones brought up to 22 December 2026, and UN
-  casualty figures for November. The accession panel flags itself after 45 days
+- EU accession chapters brought up to 23 December 2026, with Türkiye corrected
+  to 16 opened and 1 closed, milestones up to date, and UN casualty figures for
+  November. The accession panel flags itself after 45 days
   without a check.
+- Added the Serbian presidential election of 27 December 2026, the Swiss votes
+  of 28 February 2027, the Slovak referendum of 4 July 2026, and the end of
+  Canada-EU Digital Trade Agreement negotiations.
 - New two-tone colour icons.
 - Updated nginx to 1.30 and Alpine to 3.24, because the old versions no longer
   get security fixes, along with plotly.py 7.2, plotly.js 4.4, uvicorn 0.58 and
