@@ -1110,6 +1110,12 @@ span.tag { cursor: default; margin-left: 0; }
   font-size: 14px; color: var(--text);
 }
 .corrections td:first-child { font-family: var(--mono); color: var(--amber); white-space: nowrap; }
+/* Badges the site holds. The files are self-hosted: no third party is contacted. */
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 14px 0 18px; }
+.badge-row a { display: inline-flex; align-items: center; }
+.badge-row img { display: block; max-width: 100%; height: auto; }
+.badge-odi { gap: 10px; font-size: 14px; line-height: 1.3; text-decoration: none; }
+.transparency .badge-odi { color: var(--text); }
 .transparency-note { font-size: 13px; color: var(--faint); margin: 18px 0 0; }
 @media (max-width: 760px) {
   .corrections td:nth-child(2) { display: none; }

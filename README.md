@@ -1,5 +1,9 @@
 # European Data Project
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18592/badge)](https://www.bestpractices.dev/projects/18592)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25548706.svg)](https://doi.org/10.5281/zenodo.25548706)
+[![CI](https://github.com/stephenstirling/european-data-project/actions/workflows/ci.yml/badge.svg)](https://github.com/stephenstirling/european-data-project/actions/workflows/ci.yml)
+
 A self-hosted dashboard tracking European security metrics — conflict &
 ceasefire monitoring, migration, cyber incidents, and defense spending —
 pulled periodically from open data sources into your own database.
