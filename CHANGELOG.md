@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Accessibility, aiming for WCAG 2.2 AA: a data table under every chart, chart
+  toolbars and legends that work from the keyboard, a pause button for moving
+  maps, a skip link, real headings on panels and stronger text contrast.
+- Long source names no longer push the page sideways on phones.
+
 ## 1.0.0 (2026-12-22)
 
 First public version of the code behind <https://eudataproject.com>.

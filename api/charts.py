@@ -108,7 +108,7 @@ THEMES = {
         # mid-tones, not darkened versions of the dark palette — darkening is
         # what made the first light attempt look muddy.
         "accents": {
-            "ukraine": "#c9402c",
+            "ukraine": "#b93a27",
             "accession": "#2079a8",
             "energy": "#177a6d",
             "conflict": "#a8552b",
@@ -118,7 +118,7 @@ THEMES = {
             "elections": "#8a6d12",
         },
         "marker": "#9a4508",
-        "second": "#8a6410",
+        "second": "#846010",
         "text": "#15181c",
         "dim": "#3a3f46",
         "grid": "#ddd7c9",

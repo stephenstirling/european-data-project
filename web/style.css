@@ -24,9 +24,10 @@
   --bright:  #eef2f7;   /* figures */
   --logo-ink: #ffffff;
   /* Raised 8 Oct 2026: dim was 3.9:1 and faint 2.1:1 on the panel, both
-     below AA, and both carry real text. Now 6.3:1 and 4.5:1. */
+     below AA, and both carry real text. Raised again 22 Dec 2026, because
+     faint fell to 4.3:1 on panel header strips. Now 6.3:1 and 5.1:1 there. */
   --dim:     #8b96a6;   /* labels, metadata */
-  --faint:   #727d8d;   /* sources, disabled, empty states */
+  --faint:   #7f8a9a;   /* sources, disabled, empty states */
 
   --rising:  #ff7a5c;   /* movement up — not "bad" */
   --falling: #56a0cf;   /* movement down — not "good" */
@@ -60,6 +61,8 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+/* Keep a focused control clear of the sticky header on phones. */
+@media (max-width: 760px) { html { scroll-padding-top: 104px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body, .panel, .tick, .rail { transition: none !important; }
@@ -80,6 +83,15 @@ body {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
+
+/* Hidden until it takes keyboard focus. */
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px;
+  background: var(--panel); color: var(--bright); border: 2px solid var(--amber); font-size: 14px;
+}
+.skip-link:focus { top: 12px; }
+.main:focus { outline: none; }
+.ticker:focus-visible { outline-offset: -2px; }
 
 .shell { display: flex; min-height: 100vh; }
 
@@ -133,7 +145,7 @@ body {
 
   /* Saturated mid-tones rather than darkened versions of the dark palette —
      darkening is what made these muddy. */
-  --ukraine:   #c9402c;
+  --ukraine:   #b93a27;
   --accession: #2079a8;
   --conflict:  #a8552b;
   --cyber:     #6d4fa8;
@@ -173,6 +185,7 @@ body {
 
 /* The track. Sized in ems so it scales with the label rather than drifting
    out of proportion when the type scale changes. */
+.theme-toggle { min-height: 26px; }
 .theme-track {
   position: relative;
   flex: 0 0 auto;
@@ -336,10 +349,6 @@ body {
   margin-top: 3px;
   font-size: 11.5px;
   color: var(--faint);
-  /* Wrapped to two lines once the rail got its final width; clip instead. */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ---------------------------------------------------------------- main --- */
@@ -489,8 +498,9 @@ body {
   background: var(--raise);
   border-bottom: 1px solid var(--rule);
 }
-.panel-title { font-size: 13.5px; font-weight: 500; color: var(--text); }
-.panel-src { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+.panel-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin: 0; }
+.panel-title-row { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; min-width: 0; }
+.panel-src { font-size: 11.5px; color: var(--faint); overflow-wrap: anywhere; min-width: 0; }
 
 /* Freshness badge. Amber for stale, hotter for a broken fetcher, muted for a
    source that simply isn't set up. Nothing at all when the data is current —
@@ -532,17 +542,41 @@ body {
 /* Plotly's hover toolbar. Sits flush top-right inside the chart area and only
    appears on hover, so it costs nothing visually until wanted. */
 .panel-chart .modebar {
-  top: 2px !important;
+  top: var(--modebar-top, 2px) !important;   /* app.js lowers it when a legend is in the way */
   right: 4px !important;
 }
 .panel-chart .modebar-btn svg { vertical-align: middle; }
+/* The toolbar appears on hover, and on keyboard focus too. */
+.panel-chart .modebar:focus-within { opacity: 1 !important; }
+.panel-chart .modebar-btn { min-width: 24px; min-height: 24px; text-align: center; }
+.panel-chart .modebar-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 0; }
+.panel-chart .modebar-btn:focus-visible path { fill: var(--amber) !important; }
+.panel-chart .legendtoggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+
+/* The figures behind a chart. */
+.panel-table { padding: 0 14px 10px; }
+.panel-table > summary {
+  font-size: 12px; color: var(--dim); cursor: pointer; width: fit-content; padding: 4px 0; min-height: 24px;
+}
+.panel-table > summary:hover { color: var(--amber); }
+.panel-table-scroll { max-height: 320px; overflow: auto; border: 1px solid var(--rule-lt); margin-top: 6px; }
+.panel-table table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.panel-table th, .panel-table td { padding: 5px 10px; text-align: left; border-bottom: 1px solid var(--rule); }
+.panel-table th { position: sticky; top: 0; background: var(--raise); color: var(--dim); font-weight: 500; }
+.panel-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.panel-table .date { white-space: nowrap; }
+.panel-table-body p { font-size: 12px; color: var(--dim); margin: 7px 0 0; }
 .panel-chart .modebar-group { background: transparent !important; }
 /* Static, hand-written status card (no chart behind it): same surface as a
    panel, but not picked up by the panel renderer. */
 .note-card { background: var(--panel); display: flex; flex-direction: column; min-width: 0; }
 
 /* Map view presets (Full corridor / Balkans), above the map. */
-.map-views { display: flex; gap: 6px; padding: 8px 12px 0; }
+.map-views { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
+.map-views button { min-height: 26px; }
+.map-views .map-move { padding: 4px 6px; min-width: 26px; line-height: 0; }
+.map-views .map-move svg { width: 11px; height: 11px; fill: currentColor; }
+.map-views .map-pause { margin-left: auto; }
 .map-views button {
   font: 500 11.5px var(--mono); letter-spacing: 0.02em; color: var(--dim);
   background: transparent; border: 1px solid var(--rule-lt); border-radius: 3px;
@@ -581,6 +615,7 @@ body {
 
 /* ---------------------------------------------------------------- feed --- */
 .feed { background: var(--panel); display: flex; flex-direction: column; min-width: 0; }
+.feed-head { margin: 0; }
 .feed-head {
   padding: 9px 14px;
   background: var(--raise);
@@ -804,6 +839,8 @@ body {
   border-top: 1px solid var(--rule-lt);
 }
 .consent[hidden] { display: none; }
+/* While the notice is open, keep a focused control from ending up behind it. */
+html:has(.consent:not([hidden])) { scroll-padding-bottom: 170px; }
 .consent-body {
   max-width: var(--content-max);
   margin: 0 auto;
@@ -1021,7 +1058,7 @@ body {
   all: unset; box-sizing: border-box; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px;
   font: 11px var(--mono); letter-spacing: 0.02em; color: var(--dim);
-  padding: 2px 6px; margin-left: 8px; white-space: nowrap;
+  padding: 2px 6px; margin-left: 8px; white-space: nowrap; min-height: 24px;
   border: 1px solid var(--rule-lt);
 }
 span.tag { cursor: default; margin-left: 0; }
@@ -1052,7 +1089,7 @@ span.tag { cursor: default; margin-left: 0; }
 .legend-grid dt { margin: 0 0 7px; }
 .legend-grid dd { margin: 0; font: 14px/1.5 var(--prose); color: var(--dim); }
 .legend-foot { font: 13px/1.5 var(--prose); color: var(--dim); margin: 8px 0 0; }
-.panel-head-r { display: inline-flex; align-items: baseline; gap: 12px; flex: none; }
+.panel-head-r { display: flex; align-items: baseline; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: 0; }
 .panel-head { position: relative; flex-wrap: wrap; }
 @media (max-width: 1020px) { .legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px)  { .legend { padding: 12px 14px 4px; } .legend-grid { grid-template-columns: 1fr; } }
@@ -1085,7 +1122,9 @@ span.tag { cursor: default; margin-left: 0; }
 @keyframes edp-flow { to { stroke-dashoffset: -18px; } }
 .edp-pulse path.point { animation: edp-pulse 2.4s ease-in-out infinite; }
 @keyframes edp-pulse { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.75; } }
+.motion-off .edp-flow path.js-line, .motion-off .edp-pulse path.point { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
+  .map-pause { display: none; }
   .edp-flow path.js-line, .edp-pulse path.point { animation: none; }
 }
 
@@ -1118,5 +1157,8 @@ span.tag { cursor: default; margin-left: 0; }
 .transparency .badge-odi { color: var(--text); }
 .transparency-note { font-size: 13px; color: var(--faint); margin: 18px 0 0; }
 @media (max-width: 760px) {
-  .corrections td:nth-child(2) { display: none; }
+  .corrections td:nth-child(2), .corrections th:nth-child(2) { display: none; }
+  .corrections td, .corrections th { padding-left: 6px; padding-right: 6px; }
+  .panel-head { flex-wrap: wrap; row-gap: 5px; }
+  .panel-head-r { flex: 1 1 100%; justify-content: space-between; }
 }

@@ -67,7 +67,7 @@
 <!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
      browser cache, so without it a returning visitor keeps the OLD stylesheet
      against NEW markup. Bump the value whenever style.css or app.js changes. -->
-<link rel="stylesheet" href="style.css?v=20261222a">
+<link rel="stylesheet" href="style.css?v=20261222b">
 <script>
   // Applied before first paint to avoid a flash of the wrong theme.
   // Dark is the default; the OS preference is not consulted. Light is opt-in
@@ -1339,6 +1339,7 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to the content</a>
 <div class="shell">
 
   <aside class="rail">
@@ -1357,7 +1358,7 @@
 <linearGradient id="lmdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
 </defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lmarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lmdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lmdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lmbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lmdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lmdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lmdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lmdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lmbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lmdotG)"/></g></svg>
     </a>
-    <nav class="rail-nav" role="tablist" aria-label="Categories">
+    <nav class="rail-nav" role="tablist" aria-label="Categories" aria-orientation="vertical">
       <a href="#ukraine" class="rail-link" data-accent="ukraine" role="tab"
          aria-controls="ukraine" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="7.5" height="12" rx="1"/><rect x="14" y="6" width="7.5" height="12" rx="1"/><path d="M12 3v3M12 9v2.5M12 14.5V17M12 20v1.5"/></svg>Ukraine &amp; Russia</a>
       <a href="#accession" class="rail-link" data-accent="accession" role="tab"
@@ -1398,10 +1399,10 @@
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main" id="main" tabindex="-1">
 
     <div class="ticker-wrap">
-    <div class="ticker" id="ticker">
+    <div class="ticker" id="ticker" role="region" aria-label="Headline figures" tabindex="0">
       <div class="ticker-empty">Connecting to data store&hellip;</div>
     </div>
     </div>
@@ -1748,7 +1749,7 @@
           terms govern reuse, and several require attribution.
         </p>
       </div>
-      <div class="sources-wrap">
+      <div class="sources-wrap" tabindex="0" role="region" aria-label="List of sources">
       <table class="sources">
         <thead>
           <tr><th>Source</th><th>Provides</th><th>Updates</th><th>Access</th></tr>
@@ -1894,6 +1895,16 @@
           </tbody>
         </table>
 
+        <h3 class="sources-sub" id="accessibility">Accessibility</h3>
+        <p class="transparency-p">
+          The site aims to meet WCAG 2.2 at level AA. Every chart has a
+          &ldquo;Show data as a table&rdquo; option, everything works from the
+          keyboard, and moving parts of the maps can be paused. If something is
+          hard to use, email
+          <a href="mailto:contact@eudataproject.com">contact@eudataproject.com</a>
+          and say what you were trying to do.
+        </p>
+
         <h3 class="sources-sub" id="open-source">Open source</h3>
         <p class="transparency-p">
           The code behind this site is
@@ -1985,6 +1996,6 @@
 </div>
 
 <script src="plotly-basic.min.js"></script>
-<script src="app.js?v=20261216c"></script>
+<script src="app.js?v=20261222a"></script>
 </body>
 </html>

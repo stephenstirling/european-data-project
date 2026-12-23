@@ -136,11 +136,19 @@ const Theme = {
 const HAS_HOVER = window.matchMedia
   && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+// Buttons that do what dragging does (see "charts by keyboard" below).
+const ARROWS = {
+  left: ['Move left', -1, 0, 'M700 150 300 500 700 850Z'],
+  right: ['Move right', 1, 0, 'M300 150 700 500 300 850Z'],
+  up: ['Move up', 0, 1, 'M150 700 500 300 850 700Z'],
+  down: ['Move down', 0, -1, 'M150 300 500 700 850 300Z'],
+};
+
 const PLOTLY_CONFIG = {
   responsive: true,
   displaylogo: false,
   displayModeBar: HAS_HOVER ? 'hover' : false,
-  modeBarButtons: [['zoom2d', 'pan2d', 'autoScale2d', 'toImage']],
+  modeBarButtons: [['zoomIn2d', 'zoomOut2d', moveButton('left'), moveButton('right'), 'autoScale2d', 'toImage']],
   scrollZoom: false,          // would hijack page scrolling over a chart
   doubleClick: 'reset',
   toImageButtonOptions: { format: 'png', scale: 2, filename: 'european-data-project' },
@@ -156,6 +164,149 @@ const MAP_CONFIG = {
   ...PLOTLY_CONFIG,
   modeBarButtons: [['zoomIn2d', 'zoomOut2d', 'resetScale2d', 'toImage']],
 };
+
+// ------------------------------------------------- charts by keyboard ---
+// Plotly draws its toolbar and legend for a mouse only. These helpers make
+// both work from the keyboard, give every drag a button that does the same
+// thing, and keep axis ticks and other loose text out of the reading order:
+// the chart's label and its data table say it better.
+
+// Shift an axis range by a quarter of its width. Dates are handled as times.
+function shiftRange(axis, by) {
+  const isDate = axis.type === 'date';
+  const [a, b] = axis.range.map(v => (isDate ? new Date(String(v).replace(' ', 'T') + (/T| /.test(v) ? 'Z' : '')).getTime() : Number(v)));
+  const d = (b - a) * by;
+  return [a + d, b + d].map(v => (isDate ? new Date(v).toISOString().replace('T', ' ').replace('Z', '') : v));
+}
+
+function moveChart(gd, dx, dy) {
+  const fl = gd._fullLayout;
+  const change = {};
+  if (dx && fl.xaxis) change['xaxis.range'] = shiftRange(fl.xaxis, dx * 0.25);
+  if (dy && fl.yaxis) change['yaxis.range'] = shiftRange(fl.yaxis, dy * 0.25);
+  return Plotly.relayout(gd, change);
+}
+
+function moveButton(dir) {
+  const [title, dx, dy, path] = ARROWS[dir];
+  return { name: title, title, icon: { width: 1000, height: 1000, path }, click: gd => moveChart(gd, dx, dy) };
+}
+
+function legendEntries(gd) {
+  return [...gd.querySelectorAll('.legend .legendtoggle')];
+}
+
+function toggleSeries(gd, index) {
+  const t = gd._fullData[index];
+  if (!t) return;
+  // Grouped traces (a line and its points, say) switch together, as on click.
+  const group = t.legendgroup;
+  const on = t.visible === true;
+  const which = gd._fullData.filter(d => (group ? d.legendgroup === group : d.index === index)).map(d => d.index);
+  Plotly.restyle(gd, { visible: on ? 'legendonly' : true }, which);
+}
+
+function makeChartAccessible(gd) {
+  gd.querySelectorAll('.main-svg > g:not(.infolayer), .infolayer > g:not(.legend), .hoverlayer')
+    .forEach(g => g.setAttribute('aria-hidden', 'true'));
+  gd.querySelectorAll('.modebar-btn').forEach(b => {
+    if (b.dataset.a11y) return;
+    b.dataset.a11y = '1';
+    b.setAttribute('role', 'button');
+    b.setAttribute('tabindex', '0');
+    b.setAttribute('aria-label', b.getAttribute('data-title') || 'Chart tool');
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    });
+  });
+  legendEntries(gd).forEach((r, i) => {
+    const d = r.__data__ && (Array.isArray(r.__data__) ? r.__data__[0] : r.__data__);
+    const trace = d && d.trace;
+    if (!trace) return;
+    const label = r.parentNode.querySelector('text');
+    if (label) label.setAttribute('aria-hidden', 'true');
+    r.setAttribute('role', 'button');
+    r.setAttribute('tabindex', '0');
+    r.setAttribute('aria-pressed', String(trace.visible === true));
+    r.setAttribute('aria-label', `Show ${label ? (label.getAttribute('data-unformatted') || label.textContent).replace(/<[^>]+>/g, ' ') : trace.name}`);
+    r.onkeydown = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      gd._refocusLegend = i;      // the legend is redrawn, so focus is put back
+      toggleSeries(gd, trace.index);
+    };
+  });
+  // Keep the toolbar off the legend: below it if the two would overlap.
+  gd.style.removeProperty('--modebar-top');
+  const tools = gd.querySelector('.modebar-group');
+  if (tools) {
+    const all = [...gd.querySelectorAll('.modebar-group')].map(m => m.getBoundingClientRect());
+    const left = Math.min(...all.map(m => m.left)), bottom = Math.max(...all.map(m => m.bottom));
+    const rows = legendEntries(gd).map(r => r.getBoundingClientRect()).filter(r => r.right > left);
+    const hit = rows.some(r => r.top < bottom) ? rows : [];
+    if (hit.length) {
+      const top = gd.getBoundingClientRect().top;
+      gd.style.setProperty('--modebar-top', `${Math.round(Math.max(...hit.map(r => r.bottom)) - top + 2)}px`);
+    }
+  }
+  if (gd._refocusLegend != null) {
+    const again = legendEntries(gd)[gd._refocusLegend];
+    gd._refocusLegend = null;
+    if (again) again.focus();
+  }
+}
+
+// The figures behind a chart, as a real table. It is the chart's text
+// alternative, so it is loaded into the page rather than left as a download.
+const TABLE_MAX_ROWS = 400;
+const COLUMN_NAMES = { period_start: 'Period', plotted_value: 'Plotted value', country_code: 'Code',
+                       x_value: 'x', y_value: 'y' };
+const esc = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+function setupDataTable(el, name, title) {
+  const box = el.querySelector('.panel-table');
+  if (!box) return;
+  box.addEventListener('toggle', async () => {
+    if (!box.open || box.dataset.loaded) return;
+    box.dataset.loaded = '1';
+    const out = box.querySelector('.panel-table-body');
+    out.innerHTML = '<p>Loading the figures&hellip;</p>';
+    try {
+      const d = await getJSON(`/api/export/${encodeURIComponent(name)}?format=json`);
+      const used = d.columns.filter(c => d.data.some(r => r[c] !== null && r[c] !== undefined && r[c] !== ''));
+      // A column that says the same on every row is said once, above the table.
+      const fixed = d.data.length < 2 ? [] : used.filter(c => ['series', 'country', 'unit'].includes(c)
+        && d.data.every(r => r[c] === d.data[0][c]));
+      const cols = used.filter(c => !fixed.includes(c));
+      const rows = d.data.slice().sort((a, b) =>
+        String(b.period_start || '').localeCompare(String(a.period_start || '')));
+      const shown = rows.slice(0, TABLE_MAX_ROWS);
+      const head = c => COLUMN_NAMES[c] || (c[0].toUpperCase() + c.slice(1).replace(/_/g, ' '));
+      const cell = (c, v) => (v === null || v === undefined ? ''
+        : c === 'period_start' ? String(v).slice(0, 10)
+        : typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 })
+        : c === 'series' ? esc(v).replace(/_/g, ' ') : esc(v));
+      out.innerHTML = !shown.length ? '<p>There are no figures for this period.</p>' : `
+        ${fixed.length ? `<p>${fixed.map(c => `${head(c)}: ${cell(c, d.data[0][c])}`).join('. ')}.</p>` : ''}
+        <div class="panel-table-scroll" tabindex="0" role="region" aria-label="${esc(title)}: figures">
+          <table><caption class="sr-only">${esc(title)}, newest first</caption>
+            <thead><tr>${cols.map(c => `<th scope="col">${head(c)}</th>`).join('')}</tr></thead>
+            <tbody>${shown.map(r => `<tr>${cols.map(c =>
+              `<td${typeof r[c] === 'number' ? ' class="num"' : c === 'period_start' ? ' class="date"' : ''}>${cell(c, r[c])}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <p>${rows.length > shown.length
+          ? `The newest ${shown.length.toLocaleString()} of ${rows.length.toLocaleString()} rows. The CSV download has them all.`
+          : `${rows.length.toLocaleString()} rows, newest first.`} ${(d.notes || []).map(esc).join(' ')}</p>`;
+    } catch (err) {
+      delete box.dataset.loaded;
+      out.innerHTML = '<p>The figures could not be loaded. Close this and open it again to retry.</p>';
+      console.error(err);
+    }
+  });
+}
 
 function setupMapViews(chartEl, views) {
   const bar = document.createElement('div');
@@ -181,6 +332,17 @@ function setupMapViews(chartEl, views) {
     b.textContent = label;
     b.addEventListener('click', () => show(id));
     buttons[id] = b;
+    bar.appendChild(b);
+  }
+  // Moving around a zoomed map without dragging it.
+  for (const dir of ['left', 'right', 'up', 'down']) {
+    const [title, dx, dy] = ARROWS[dir];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'map-move';
+    b.setAttribute('aria-label', title);
+    b.innerHTML = `<svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><path d="${ARROWS[dir][3]}"/></svg>`;
+    b.addEventListener('click', () => moveChart(chartEl, dx, dy));
     bar.appendChild(b);
   }
   chartEl.parentNode.insertBefore(bar, chartEl);
@@ -230,6 +392,28 @@ function setupMapMotion(chartEl) {
   };
   tagMotion();
   chartEl.on('plotly_afterplot', tagMotion);
+
+  // Anything that moves for more than five seconds needs a way to stop it.
+  let bar = chartEl.parentNode.querySelector('.map-views');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.className = 'map-views';
+    chartEl.parentNode.insertBefore(bar, chartEl);
+  }
+  const pause = document.createElement('button');
+  pause.type = 'button';
+  pause.className = 'map-pause';
+  const setPaused = on => {
+    chartEl.classList.toggle('motion-off', on);
+    pause.textContent = on ? 'Play animation' : 'Pause animation';
+  };
+  setPaused(document.documentElement.dataset.motion === 'off');
+  pause.addEventListener('click', () => {
+    const off = !chartEl.classList.contains('motion-off');
+    document.documentElement.dataset.motion = off ? 'off' : 'on';   // kept when the theme redraws the map
+    setPaused(off);
+  });
+  bar.appendChild(pause);
 
   // A border point on the map leads to its daily flow chart below.
   chartEl.on('plotly_click', (ev) => {
@@ -542,7 +726,7 @@ async function renderPanel(el) {
 
     el.innerHTML = `
       <div class="panel-head${flagged ? ' flagged' : ''}">
-        <span class="panel-title">${c.title || name}${flag}${tagsHTML(c.tags)}</span>
+        <div class="panel-title-row"><h3 class="panel-title">${c.title || name}</h3>${flag}${tagsHTML(c.tags)}</div>
         <span class="panel-head-r">
           <span class="panel-src">${c.source || ''}</span>
           ${c.downloadable ? downloadHTML(name, c.title || name) : ''}
@@ -550,6 +734,7 @@ async function renderPanel(el) {
       </div>
       <div class="panel-chart"></div>
       ${Array.isArray(c.readings) ? gasReadingsHTML(c.readings) : ''}
+      ${c.downloadable ? `<details class="panel-table"><summary>Show data as a table<span class="sr-only">: ${c.title || name}</span></summary><div class="panel-table-body" aria-live="polite"></div></details>` : ''}
       <div class="panel-context">
         ${freshnote}
         ${c.measures ? `<p class="panel-measures">${c.measures}</p>` : ''}
@@ -575,7 +760,9 @@ async function renderPanel(el) {
     const label = [ctx.title, ctx.measures, ctx.caveat && ('Caveat: ' + ctx.caveat)]
       .filter(Boolean).map(sentence).join('. ') + '.';
     if (label) {
-      chartEl.setAttribute('role', 'img');
+      // A group, not an image: an image would hide the toolbar and legend.
+      chartEl.setAttribute('role', 'group');
+      chartEl.setAttribute('aria-roledescription', 'chart');
       chartEl.setAttribute('aria-label', label);
     }
 
@@ -588,11 +775,17 @@ async function renderPanel(el) {
       setupMapViews(chartEl, ctx.views);
       setupMapMotion(chartEl);
     } else {
+      // Without a mouse there is no toolbar, so a drag would zoom with no
+      // button to undo it, and would catch page scrolling as well.
+      if (!HAS_HOVER) fig.layout.dragmode = false;
       await Plotly.newPlot(chartEl, fig.data, fig.layout, PLOTLY_CONFIG);
       if (fig.data.some((t) => t.meta === 'flowanim')) setupMapMotion(chartEl);
     }
+    makeChartAccessible(chartEl);
+    chartEl.on('plotly_afterplot', () => makeChartAccessible(chartEl));
+    setupDataTable(el, name, c.title || name);
   } catch (err) {
-    el.innerHTML = `<div class="panel-head"><span class="panel-title">${name}</span></div>
+    el.innerHTML = `<div class="panel-head"><h3 class="panel-title">${name}</h3></div>
                      <div class="panel-error">Chart unavailable.</div>`;
     console.error(`panel ${name}:`, err);
   }
@@ -601,7 +794,7 @@ async function renderPanel(el) {
 // ----------------------------------------------------------------- feed ---
 async function renderFeed(el) {
   const category = el.dataset.feed;
-  el.innerHTML = `<div class="feed-head">${FEED_TITLES[category] || 'Latest'}</div>
+  el.innerHTML = `<h3 class="feed-head">${FEED_TITLES[category] || 'Latest'}</h3>
                    <div class="feed-list"><div class="feed-empty">Loading&hellip;</div></div>`;
   const list = el.querySelector('.feed-list');
   try {
@@ -634,7 +827,7 @@ async function renderFeed(el) {
       const inner = `<div class="feed-time">${fmtDay(r.event_date)}${r.country ? ' ' + flagImg(r.country) + ' ' + r.country : ''}</div>
                       <div class="feed-title">${r.title || 'Untitled report'}</div>${desc}`;
       return r.url
-        ? `<a class="feed-item" href="${r.url}" target="_blank" rel="noopener">${inner}</a>`
+        ? `<a class="feed-item" href="${r.url}" target="_blank" rel="noopener">${inner}<span class="sr-only"> (opens in a new tab)</span></a>`
         : `<div class="feed-item">${inner}</div>`;
     }).join('');
   } catch (err) {
@@ -658,7 +851,7 @@ const Router = {
 
   activate(id, { push = false } = {}) {
     const panels = [...document.querySelectorAll('.block[role="tabpanel"]')];
-    const target = document.getElementById(id) || panels[0];
+    const target = panels.find(p => p.id === id) || panels[0];
     if (!target) return;
 
     panels.forEach(p => { p.hidden = p !== target; });
@@ -672,6 +865,8 @@ const Router = {
     if (push && location.hash !== '#' + target.id) {
       history.pushState(null, '', '#' + target.id);
     }
+    const heading = target.querySelector('h2');
+    if (heading) document.title = `${heading.textContent.trim()} | European Data Project`;
     this.renderTab(target);
     // Scroll the content back to the top; otherwise switching from a long tab
     // to a short one leaves the reader mid-page looking at nothing.
@@ -712,16 +907,22 @@ const Router = {
       // Left/right arrow keys move between tabs, per the tablist pattern.
       a.addEventListener('keydown', e => {
         const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-        const step = keys[e.key];
-        if (!step) return;
-        e.preventDefault();
         const list = this.tabs();
-        const next = list[(list.indexOf(a) + step + list.length) % list.length];
+        const step = keys[e.key];
+        if (!step && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const next = e.key === 'Home' ? list[0] : e.key === 'End' ? list[list.length - 1]
+          : list[(list.indexOf(a) + step + list.length) % list.length];
         next.focus();
         this.activate(next.getAttribute('aria-controls'), { push: true });
       });
     });
+    document.querySelectorAll('.block[role="tabpanel"]').forEach(p => {
+      const h = p.querySelector('h2');
+      if (h) p.setAttribute('aria-label', h.textContent.trim());
+    });
     window.addEventListener('hashchange', () => {
+      if (location.hash === '#main') return;      // the skip link, not a tab
       this.activate(location.hash.slice(1) || 'ukraine');
     });
     this.activate(location.hash.slice(1) || 'ukraine');
