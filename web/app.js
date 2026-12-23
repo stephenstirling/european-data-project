@@ -206,7 +206,38 @@ function toggleSeries(gd, index) {
   Plotly.restyle(gd, { visible: on ? 'legendonly' : true }, which);
 }
 
+// WCAG 1.4.13: a hover label must stay while the pointer is on it, and Escape
+// must close it. Plotly does neither, but it asks these handlers first.
+function keepHoverLabel(gd) {
+  if (gd._keepsHover) return;
+  gd._keepsHover = true;
+  const onLabel = e => !!e && e.clientX != null
+    && [...gd.querySelectorAll('.hoverlayer .hovertext, .hoverlayer .legend')].some(l => {
+      const r = l.getBoundingClientRect();
+      return r.width > 0 && e.clientX >= r.left - 6 && e.clientX <= r.right + 6
+        && e.clientY >= r.top - 6 && e.clientY <= r.bottom + 6;
+    });
+  gd.on('plotly_beforehover', e => !onLabel(e));
+  // A label can stick out past the plot. Leaving the plot over it is not leaving.
+  let held = false;
+  gd.addEventListener('mouseout', e => {
+    if (onLabel(e)) { held = true; e.stopPropagation(); }
+  }, true);
+  document.addEventListener('mousemove', e => {
+    if (!held || onLabel(e)) return;
+    held = false;
+    if (!gd.contains(e.target) || !e.target.closest('.draglayer')) Plotly.Fx.unhover(gd);
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.block:not([hidden]) .js-plotly-plot').forEach(gd => {
+    if (gd.querySelector('.hoverlayer *')) Plotly.Fx.unhover(gd);
+  });
+});
+
 function makeChartAccessible(gd) {
+  keepHoverLabel(gd);
   gd.querySelectorAll('.main-svg > g:not(.infolayer), .infolayer > g:not(.legend), .hoverlayer')
     .forEach(g => g.setAttribute('aria-hidden', 'true'));
   gd.querySelectorAll('.modebar-btn').forEach(b => {

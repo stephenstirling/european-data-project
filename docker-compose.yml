@@ -125,7 +125,7 @@ services:
 
   web:
     build: ./web
-    image: european-data-project-web:2026-12-23
+    image: european-data-project-web:2026-12-23b
     restart: unless-stopped
     ports:
       # WEB_BIND controls WHO can reach this port, not just which port.

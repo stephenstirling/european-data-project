@@ -67,7 +67,7 @@
 <!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
      browser cache, so without it a returning visitor keeps the OLD stylesheet
      against NEW markup. Bump the value whenever style.css or app.js changes. -->
-<link rel="stylesheet" href="style.css?v=20261223a">
+<link rel="stylesheet" href="style.css?v=20261223b">
 <script>
   // Applied before first paint to avoid a flash of the wrong theme.
   // Dark is the default; the OS preference is not consulted. Light is opt-in
@@ -1900,10 +1900,18 @@
 
         <h3 class="sources-sub" id="accessibility">Accessibility</h3>
         <p class="transparency-p">
-          The site aims to meet WCAG 2.2 at level AA. Every chart has a
-          &ldquo;Show data as a table&rdquo; option, everything works from the
-          keyboard, and moving parts of the maps can be paused. If something is
-          hard to use, email
+          As of 23 December 2026, all 11 sections of eudataproject.com conform to the
+          <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">Web Content Accessibility Guidelines 2.2</a>
+          at level AA. This is the project&rsquo;s own assessment, from automated
+          tests and a check by hand with a keyboard, the Windows Narrator
+          screen reader and 200% zoom. It has not been reviewed by W3C. The site
+          relies on HTML, CSS, SVG and JavaScript.
+        </p>
+        <p class="transparency-p">
+          Every chart has a &ldquo;Show data as a table&rdquo; option,
+          everything works from the keyboard, and moving parts of the maps can
+          be paused. Pages on other sites that this one links to are not
+          covered. If something is hard to use, email
           <a href="mailto:contact@eudataproject.com">contact@eudataproject.com</a>
           and say what you were trying to do.
         </p>
@@ -1925,12 +1933,14 @@
           <a class="badge-odi" href="https://certificates.theodi.org/datasets/6b2b337e9aa035664440d477/certificates/6b2b33889aa035664440d478" rel="noopener"><img src="badges/odi-silver.png" width="54" height="48" alt="Open Data Institute"><span>Open Data Certificate<br><strong>Silver</strong></span></a>
           <a href="https://www.bestpractices.dev/projects/18592" rel="noopener"><img src="badges/openssf.svg" width="221" height="24" alt="OpenSSF Best Practices: passing"></a>
           <a href="https://doi.org/10.5281/zenodo.25548706" rel="noopener"><img src="badges/zenodo-doi.svg" width="232" height="24" alt="DOI 10.5281/zenodo.25548706"></a>
+          <a href="https://www.w3.org/WAI/WCAG2AA-Conformance" title="Explanation of WCAG 2 Level AA conformance" rel="noopener"><img src="badges/wcag22aa.png" width="108" height="38" alt="Level AA conformance, W3C WAI Web Content Accessibility Guidelines 2.2"></a>
         </div>
         <ul class="transparency-list">
           <li><a href="https://internet.nl/site/eudataproject.com/4522977/" rel="noopener">Internet.nl website test: 100%</a>, 23 December 2026. An independent Dutch test of whether a site uses modern, secure internet standards. It checks the technology, not the content.</li>
           <li><a href="https://doi.org/10.5281/zenodo.25548706" rel="noopener">Open data archive: DOI 10.5281/zenodo.25548706</a>. The project's hand-compiled datasets are kept on Zenodo, the research archive run by CERN, under CC BY 4.0. Zenodo stores and numbers the files; it does not review them.</li>
           <li><a href="https://certificates.theodi.org/datasets/6b2b337e9aa035664440d477/certificates/6b2b33889aa035664440d478" rel="noopener">Open Data Certificate: Silver</a>, 23 December 2026. The Open Data Institute's scheme for how well data is published, covering the hand-compiled datasets. The level comes from the project's own answers to its questionnaire, not an outside audit.</li>
           <li><a href="https://www.bestpractices.dev/projects/18592" rel="noopener">OpenSSF Best Practices badge: passing</a>, 23 December 2026. The Open Source Security Foundation's checklist for how open source software is built, tested and secured. The project answers it itself, with public evidence for each answer.</li>
+          <li><a href="https://www.w3.org/WAI/WCAG2AA-Conformance" rel="noopener">WCAG 2.2, level AA</a>, 23 December 2026. W3C&rsquo;s standard for making websites usable by people with disabilities. The claim is the project&rsquo;s own; W3C does not check it. See Accessibility above for how it was tested.</li>
         </ul>
 
         <p class="transparency-note">
@@ -1999,6 +2009,6 @@
 </div>
 
 <script src="plotly-basic.min.js?v=4.4.0"></script>
-<script src="app.js?v=20261223a"></script>
+<script src="app.js?v=20261223b"></script>
 </body>
 </html>

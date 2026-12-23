@@ -770,12 +770,12 @@ body {
 @media (max-width: 760px) {
   .shell { flex-direction: column; }
 
-  /* Nav scrolls on one line instead of wrapping onto two. Seven tabs wrapped
-     cost ~103px of a 844px viewport before any content appeared. */
+  /* The menu has a row of its own that scrolls sideways. Beside the theme
+     switch and clock it had room for about one section. */
   .rail {
     width: 100%; flex: none; height: auto; position: sticky; top: 0; z-index: 20;
     border-right: none; border-bottom: 1px solid var(--rule-lt);
-    flex-direction: row; align-items: center; flex-wrap: nowrap;
+    flex-direction: row; align-items: center; flex-wrap: wrap;
     column-gap: 10px; row-gap: 0;
     padding: 7px 12px; overflow: visible;
     background: var(--void);
@@ -785,7 +785,7 @@ body {
   .rail-logo-mark { display: block; width: 34px; height: 34px; }
   .rail-nav {
     flex-direction: row; flex-wrap: nowrap; gap: 0;
-    order: 3; width: 100%;
+    order: 3; flex: 0 0 100%; min-width: 0;
     overflow-x: auto; scrollbar-width: none;
     scroll-snap-type: x proximity;
     margin-top: 5px;

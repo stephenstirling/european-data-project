@@ -2,11 +2,14 @@
 
 ## Unreleased
 
-- Accessibility, aiming for WCAG 2.2 AA: a data table under every chart, chart
+- Accessibility, meeting WCAG 2.2 AA by our own assessment: a data table under every chart, chart
   toolbars and legends that work from the keyboard, a pause button for moving
   maps, a skip link, real headings on panels and stronger text contrast.
 - Tab now reaches every section in the menu, and a series switched off in a
   chart's legend is struck out instead of faded.
+- Chart labels shown on hover stay while pointed at and close with Escape.
+- On phones the section menu has its own row.
+- Browsers now check for a new version of the page on every visit.
 - EU accession chapters and milestones brought up to 22 December 2026, and UN
   casualty figures for November. The accession panel flags itself after 45 days
   without a check.
