@@ -41,3 +41,10 @@ def test_nato_shares_are_plausible():
         for year, value in row.items():
             if year.isdigit() and value:
                 assert 0 <= float(value) < 15, f"{row['country']} {year}"
+
+
+@pytest.mark.parametrize("name", sorted(n for n in os.listdir(DATA) if n.endswith(".csv")))
+def test_no_row_has_missing_or_extra_columns(name):
+    """An unquoted comma shifts every later column, which breaks the row's link."""
+    for row in rows(name):
+        assert None not in row and None not in row.values(), row

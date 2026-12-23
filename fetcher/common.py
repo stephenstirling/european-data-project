@@ -77,6 +77,7 @@ def upsert_event(cur, *, source, category, external_id, event_date, title=None,
         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
         ON CONFLICT (source, external_id)
         DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
+                      url = EXCLUDED.url,
                       severity = EXCLUDED.severity, metadata = EXCLUDED.metadata,
                       fetched_at = now()
         """,
@@ -84,6 +85,20 @@ def upsert_event(cur, *, source, category, external_id, event_date, title=None,
          latitude, longitude, severity, url,
          json.dumps(metadata) if metadata is not None else None),
     )
+
+
+def drop_events_not_in(cur, *, source, category, keep):
+    """Remove events that a hand-kept CSV no longer contains.
+
+    An event's id includes its title, so correcting a title inserts a new row
+    and would leave the old one on the site. Only for sources whose complete
+    list is the CSV; never for a feed.
+    """
+    if keep:
+        cur.execute(
+            "DELETE FROM events WHERE source = %s AND category = %s AND NOT (external_id = ANY(%s))",
+            (source, category, list(keep)),
+        )
 
 
 def commit(conn):

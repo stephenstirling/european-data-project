@@ -33,7 +33,7 @@ import csv
 import datetime as dt
 import os
 
-from common import Skipped, commit, db_conn, get_logger, upsert_event, upsert_metric
+from common import Skipped, commit, db_conn, drop_events_not_in, get_logger, upsert_event, upsert_metric
 
 log = get_logger("fetch_accession")
 
@@ -117,7 +117,7 @@ def load_milestones(cur) -> int:
     if not os.path.exists(MILESTONES_CSV):
         log.info("no milestones CSV, skipping that part")
         return 0
-    count = 0
+    keep = []
     for row in _rows(MILESTONES_CSV):
         try:
             when = dt.date.fromisoformat(row["date"].strip())
@@ -126,18 +126,19 @@ def load_milestones(cur) -> int:
         title = (row.get("title") or "").strip()
         if not title:
             continue
+        keep.append(f"{row['date'].strip()}:{row.get('country_code','')}:{title[:60]}")
         upsert_event(
             cur, source="council-eu", category="accession",
             # Date + country + title is stable, so re-running upserts rather
             # than duplicating.
-            external_id=f"{row['date'].strip()}:{row.get('country_code','')}:{title[:60]}",
+            external_id=keep[-1],
             event_date=when, title=title,
             country=(row.get("country_code") or "").strip() or None,
             url=(row.get("url") or "").strip() or None,
         )
-        count += 1
-    log.info("upserted %d accession milestones", count)
-    return count
+    drop_events_not_in(cur, source="council-eu", category="accession", keep=keep)
+    log.info("upserted %d accession milestones", len(keep))
+    return len(keep)
 
 
 def load_canada(cur) -> int:
@@ -145,7 +146,7 @@ def load_canada(cur) -> int:
     accession feed stays about candidate countries."""
     if not os.path.exists(CANADA_CSV):
         return 0
-    count = 0
+    keep = []
     for row in _rows(CANADA_CSV):
         try:
             when = dt.date.fromisoformat(row["date"].strip())
@@ -154,15 +155,16 @@ def load_canada(cur) -> int:
         title = (row.get("title") or "").strip()
         if not title:
             continue
+        keep.append(f"{row['date'].strip()}:{title[:60]}")
         upsert_event(
             cur, source="canada-eu", category="canada_eu",
-            external_id=f"{row['date'].strip()}:{title[:60]}",
+            external_id=keep[-1],
             event_date=when, title=title, country="CA",
             url=(row.get("url") or "").strip() or None,
         )
-        count += 1
-    log.info("upserted %d Canada-EU milestones", count)
-    return count
+    drop_events_not_in(cur, source="canada-eu", category="canada_eu", keep=keep)
+    log.info("upserted %d Canada-EU milestones", len(keep))
+    return len(keep)
 
 
 def load_bruegel(cur) -> int:
