@@ -7,7 +7,7 @@ Three things, with quite different data situations:
    API; the authoritative record is Council of the EU accession-conference
    press releases. But this barely needs automating: an Accession Conference
    happens a handful of times a year, so `data/accession_chapters.csv` is
-   hand-maintained and ships current as of 14 July 2026.
+   hand-maintained. Its as_of column is the day it was last checked.
 
 2. MILESTONES (seeded, verified) — dated events, same source, loaded into the
    `events` table so the accession tab gets a timeline.

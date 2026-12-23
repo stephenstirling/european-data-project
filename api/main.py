@@ -274,7 +274,7 @@ PANELS = {
         "title": "Negotiating chapters, of 33",
         "category": "accession",
         "source_key": "council-eu",
-        "stale_after_days": 240,
+        "stale_after_days": 45,  # hand-kept: as_of is the last check, see the CSV
         "kind": "stacked_progress",
         "series": {"closed": "chapters_closed",
                     "opened": "chapters_in_progress",

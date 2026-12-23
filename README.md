@@ -418,7 +418,7 @@ forget its caveat, because the caveat is part of the chart's definition.
 | [alerts.in.ua](https://devs.alerts.in.ua) | Ukraine air raid alerts by oblast | Yes (free token) | Written, no-op until token set |
 | [ACLED](https://acleddata.com) | Georeferenced conflict events | Yes (free registration) | Written, disabled by default |
 | [EuRepoC](https://eurepoc.eu) | European cyber incidents | Only for live API | CSV loader, needs their export |
-| Council of the EU | Accession chapter progress + milestones | No | CSV, seeded to 14 July 2026 |
+| Council of the EU | Accession chapter progress + milestones | No | CSV, checked to 22 December 2026 |
 | [GIE AGSI+](https://agsi.gie.eu/account) | EU gas storage levels and daily flows | Yes (free) | Written, no-op until key set |
 | [Bruegel](https://www.bruegel.org/dataset/eu-candidate-countries-acquis-alignment-dataset-2020-2025) | Acquis alignment scores, 1–100 | No | CSV loader, needs their export |
 
@@ -427,7 +427,7 @@ forget its caveat, because the caveat is part of the chart's definition.
 Accession has no API, but it barely needs one — Accession Conferences happen a
 handful of times a year, so `data/accession_chapters.csv` and
 `data/accession_milestones.csv` are hand-maintained and ship current as of
-**14 July 2026**, verified against Council of the EU records. Add a row after
+**22 December 2026**, verified against Council of the EU records. Add a row after
 each conference.
 
 State at that date: Montenegro has opened all 33 chapters with 18

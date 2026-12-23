@@ -185,7 +185,7 @@ body {
 
 /* The track. Sized in ems so it scales with the label rather than drifting
    out of proportion when the type scale changes. */
-.theme-toggle { min-height: 26px; }
+.theme-toggle { min-height: 26px; margin-top: 12px; }
 .theme-track {
   position: relative;
   flex: 0 0 auto;
@@ -263,8 +263,9 @@ body {
 .rail-link {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 16px;
+  gap: 8px;
+  padding: 7px 6px 7px 16px;
+  white-space: nowrap;
   color: var(--dim);
   text-decoration: none;
   font-size: 14px;
@@ -272,41 +273,37 @@ body {
 }
 .rail-link:hover { color: var(--text); background: var(--panel); }
 
-/* Outline icons, stroked with currentColor so they inherit the link colour —
-   dim when inactive, the tab's own accent when active — with no per-state
-   fill rules and nothing to update if a palette changes. */
+/* Two-tone icons. Each takes its tab's own colour (--tab), the same accent that
+   tab's charts use, so colour marks the subject. Two are fixed: the war tab
+   carries the two countries' flag colours and accession the EU's. */
 .rail-icon {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 auto;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.75;
+  width: 20px; height: 20px; flex: 0 0 auto;
+  --tone: color-mix(in srgb, var(--tab) 58%, #fff);
+  --cut: var(--void);
+  opacity: 0.9;
 }
-/* Solid-filled icons (the star ring) need fill rather than stroke; everything
-   else in the set is stroked. Kept as a modifier so the default treatment
-   stays one rule. */
-.rail-icon-solid {
-  stroke: none;
-  fill: currentColor;
-}
+.rail-icon .a { fill: var(--tab); }
+.rail-icon .b { fill: var(--tone); }
+.rail-icon .c { fill: var(--cut); }
+.rail-icon .line { fill: none; stroke: var(--cut); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.rail-icon .thin { stroke-width: 1.4; }
+.rail-icon .steam { fill: none; stroke: var(--tone); stroke-width: 1.7; stroke-linecap: round; }
+.rail-icon .k-gap { fill: var(--void); }
+.rail-icon .k-ub { fill: #2f7de1; }
+.rail-icon .k-uy { fill: #ffd500; }
+.rail-icon .k-rw { fill: #f4f6f8; }
+.rail-icon .k-rb { fill: #2c56b8; }
+.rail-icon .k-rr { fill: #e0392f; }
+.rail-icon .k-eu { fill: #1f55c4; }
+.rail-icon .k-star { fill: #ffd21f; }
+.rail-icon .k-bolt { fill: #ffd84a; }
+.rail-icon .k-flash { fill: #ffd84a; }
+.rail-icon .k-paper { fill: #f4f6f8; }
+.rail-icon .tick { fill: none; stroke: #2f8f5b; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="light"] .rail-icon { --tone: color-mix(in srgb, var(--tab) 62%, #fff); --cut: #fff; opacity: 1; }
+:root[data-theme="light"] .rail-icon :is(.k-rw, .k-paper) { stroke: #5b6470; stroke-width: .8; }
 
-.rail-link:hover .rail-icon { opacity: 1; }
-
-/* Active icon takes the tab's own colour while the label stays high-contrast.
-   That way the colour carries information — which domain you are in — rather
-   than being decoration, and it matches the accent on that tab's charts. */
-.rail-link.active .rail-icon {
-  opacity: 1;
-  stroke: var(--tab, var(--amber));
-}
-.rail-link.active .rail-icon-solid {
-  stroke: none;
-  fill: var(--tab, var(--amber));
-}
+.rail-link:hover .rail-icon, .rail-link.active .rail-icon { opacity: 1; }
 .rail-link.active { color: var(--bright); background: var(--panel); }
 .rail-link.active { border-left-color: var(--tab, var(--amber)); }
 /* One variable per tab, so the border, the icon and anything added later all
@@ -320,6 +317,10 @@ body {
 .rail-link[data-accent="defense"]   { --tab: var(--defense); }
 .rail-link[data-accent="elections"] { --tab: var(--elections); }
 .rail-link[data-accent="support"]   { --tab: var(--support); }
+.rail-link[data-accent="sources"]   { --tab: #6f9fc9; }
+.rail-link[data-accent="about"]     { --tab: #b48ad0; }
+:root[data-theme="light"] .rail-link[data-accent="sources"] { --tab: #3f719c; }
+:root[data-theme="light"] .rail-link[data-accent="about"]   { --tab: #7f4fa3; }
 .rail-link:hover { border-left-color: var(--tab, transparent); }
 
 .rail-foot {
@@ -615,7 +616,7 @@ body {
 
 /* ---------------------------------------------------------------- feed --- */
 .feed { background: var(--panel); display: flex; flex-direction: column; min-width: 0; }
-.feed-head { margin: 0; }
+.feed-head { margin: 0; font-weight: 400; }
 .feed-head {
   padding: 9px 14px;
   background: var(--raise);
@@ -790,7 +791,7 @@ body {
     font-size: 13.5px; white-space: nowrap; scroll-snap-align: start;
     gap: 6px;
   }
-  .rail-icon { width: 13px; height: 13px; }
+  .rail-icon { width: 17px; height: 17px; }
   .rail-link.active { background: transparent; border-bottom-color: var(--tab, var(--amber)); }
   .rail-foot { margin: 0 0 0 auto; padding: 0; border-top: none; text-align: right; order: 2; }
   .rail-clock { font-size: 12.5px; }
