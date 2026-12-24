@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Security: a source's access key can no longer appear in the error text at
+  `/api/health/sources`.
+- One country that times out no longer stops the electricity price update.
 - Security: text from outside sources, such as news headlines, is now escaped
   before it goes into the page, and only `http` and `https` links are followed.
   A crafted headline could have added markup to the page. The content security

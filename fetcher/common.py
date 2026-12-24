@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 from contextlib import contextmanager
 
@@ -105,6 +106,16 @@ def commit(conn):
     conn.commit()
 
 
+# Request errors quote the address that failed, and some sources take their key
+# in the address. Error text is shown publicly at /api/health/sources.
+_SECRET_IN_URL = re.compile(r"((?:token|key|api_?key|secret|password|email)=)[^&\s'\")]+", re.I)
+
+
+def redact(text):
+    """Error text with any key or token taken out."""
+    return _SECRET_IN_URL.sub(r"\1[removed]", text) if text else text
+
+
 def record_fetch(source: str, status: str, started_at, rows_written=None, error=None):
     """Write one fetch_log row. Uses its own connection so it still works when
     the caller's transaction has already failed and rolled back — which is
@@ -122,7 +133,7 @@ def record_fetch(source: str, status: str, started_at, rows_written=None, error=
                 VALUES (%s, %s, %s, %s, %s)
                 """,
                 (source, status, rows_written,
-                 (str(error)[:2000] if error else None), started_at),
+                 (redact(str(error))[:2000] if error else None), started_at),
             )
             conn.commit()
     except Exception:

@@ -22,7 +22,9 @@ today are not stored, so "latest" always means a day that has happened.
 
 Zone codes were checked against the live API on 2026-10-31 (one, North
 Macedonia's, does not exist and is not listed). A zone the API rejects later is
-skipped with a log line rather than failing the run.
+skipped with a log line rather than failing the run. So is a zone whose request
+times out or errors; after three of those in a row the run stops, since the
+service is probably down, and the next run picks up the countries still missing.
 """
 from __future__ import annotations
 
@@ -42,6 +44,7 @@ BASE = "https://api.energy-charts.info/price"
 DAYS = 60
 GAP_S = 12          # pause between zones
 RETRY_WAIT_S = 70   # after a 429
+MAX_FAILURES = 3    # in a row, before treating the service as down
 TZ = ZoneInfo("Europe/Brussels")
 
 # country -> bidding zone code
@@ -94,7 +97,7 @@ def _newest_by_country(cur) -> dict:
 
 def run():
     today = dt.date.today()
-    written = 0
+    written, failures, last_error = 0, 0, None
     with db_conn() as conn:
         cur = conn.cursor()
         # Day-ahead prices for a day are all published the day before, so a
@@ -107,7 +110,17 @@ def run():
             log.info("no new day-ahead prices due yet")
             return
         for country, zone in todo:
-            js = _get(zone, today - dt.timedelta(days=DAYS), today)
+            try:
+                js = _get(zone, today - dt.timedelta(days=DAYS), today)
+            except (requests.RequestException, ValueError) as err:
+                failures, last_error = failures + 1, err
+                log.warning("zone %s failed (%s)", zone, err)
+                if failures >= MAX_FAILURES:
+                    log.warning("%d failures in a row, leaving the rest for the next run", failures)
+                    break
+                time.sleep(GAP_S)
+                continue
+            failures = 0
             if js:
                 for day, mean in _daily_means(js).items():
                     if day > today:
@@ -119,6 +132,8 @@ def run():
                     written += 1
                 commit(conn)
             time.sleep(GAP_S)
+    if not written and last_error:
+        raise last_error    # nothing worked, so report the source as failing
     if not written:
         raise Skipped("Energy-Charts returned no prices (rate-limited or changed)")
     log.info("upserted %d day-ahead price values", written)

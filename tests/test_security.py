@@ -2,6 +2,7 @@
 import os
 import re
 
+import common
 import main
 import pytest
 from conftest import ROOT
@@ -65,3 +66,13 @@ def test_feed_and_panel_text_is_escaped():
     for raw in ("r.title", "r.description", "r.country", "r.url", "c.title", "c.source", "c.caveat",
                 "c.measures", "f.note", "s.label", "s.note"):
         assert not re.search(r"\$\{" + re.escape(raw) + r"\s*(\}|\|\|)", APP_JS), f"{raw} goes into the page unescaped"
+
+
+@pytest.mark.parametrize("clean", [common.redact, main._redact])
+def test_keys_never_show_in_error_text(clean):
+    for text in ("401 Client Error for url: https://api.example.org/v1?token=abc123SECRET&x=1",
+                 "Max retries exceeded with url: /v1?x=1&token=abc123SECRET (Caused by timeout)",
+                 "for url: https://example.org/read?key=abc123SECRET&email=abc123SECRET"):
+        assert "SECRET" not in clean(text) and "[removed]" in clean(text)
+    assert clean("Read timed out. (read timeout=60)") == "Read timed out. (read timeout=60)"
+    assert clean(None) is None

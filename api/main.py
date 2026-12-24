@@ -14,6 +14,7 @@ import csv
 import io
 import json
 import os
+import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Annotated, Optional
 
@@ -1082,6 +1083,17 @@ def _fetch_metric(cur, category, metric_name, since, country=None):
 # series would train the reader to ignore the indicator entirely.
 # ---------------------------------------------------------------------------
 
+# Request errors quote the address that failed, and some sources take their key
+# in the address. The fetcher removes it before saving; this
+# also covers rows saved before it did.
+_SECRET_IN_URL = re.compile(r"((?:token|key|api_?key|secret|password|email)=)[^&\s'\")]+", re.I)
+
+
+def _redact(text):
+    """Error text with any key or token taken out."""
+    return _SECRET_IN_URL.sub(r"\1[removed]", text) if text else text
+
+
 def _source_health(cur) -> dict:
     """Latest outcome per source, plus when it last actually succeeded."""
     cur.execute(
@@ -1105,7 +1117,7 @@ def _source_health(cur) -> dict:
     for src, row in latest.items():
         out[src] = {
             "status": row["status"],
-            "error": row["error"],
+            "error": _redact(row["error"]),
             "last_attempt": row["finished_at"].isoformat() if row["finished_at"] else None,
             "last_success": last_ok[src].isoformat() if last_ok.get(src) else None,
         }
