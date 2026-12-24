@@ -750,6 +750,10 @@ What's in place:
 - **robots.txt and sitemap.xml**, generated at start. `/api/` is disallowed:
   crawling it produces figure renders that are useless to index and expensive
   to generate.
+- **Topic pages.** `/energy/`, `/accession/` and the rest are static files in
+  `web/<topic>/`, cut from `web/index.html` by `tools/build_seo.py`. Edit titles
+  and descriptions in `tools/topics.py`. For another domain, run the script with
+  `SITE_URL=https://yourdomain.org`.
 - **Static panel content.** Run `python3 tools/build_seo.py` after editing
   `PANELS` in `api/main.py`. It bakes every panel's title, source, description
   and caveat into `web/index.html` as real markup, taking the static body from

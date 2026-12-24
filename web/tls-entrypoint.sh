@@ -187,12 +187,16 @@ log "rendered index.html with SITE_URL='${SITE_URL:-(unset)}'"
   fi
 
   echo "Sitemap: ${SITE_URL}/sitemap.xml"
+  # Static, written by tools/build_seo.py.
+  [ -s "$STATIC_DIR/sitemap-topics.xml" ] && echo "Sitemap: ${SITE_URL}/sitemap-topics.xml"
+  true
 } > "$HTML_DIR/robots.txt"
 log "robots.txt written (BLOCK_AI_CRAWLERS=${BLOCK_AI_CRAWLERS:-false})"
 
 # One URL. The tab router is hash-based (/#accession), and search engines
 # ignore fragments, so listing per-tab URLs here would list URLs that do not
-# exist as distinct pages.
+# exist as distinct pages. The topic pages (/energy/ and so on) are real, and
+# are listed in sitemap-topics.xml.
 cat > "$HTML_DIR/sitemap.xml" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

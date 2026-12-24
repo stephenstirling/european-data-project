@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ukraine war data: casualties, refugees, air alerts</title>
+<meta name="description" content="Verified civilian casualties, Ukrainian refugees by host country and air raid alerts, charted from UN and Eurostat data with the limits of each figure.">
+
+<!-- https://eudataproject.com is substituted at container start from the SITE_URL variable
+     in .env. Absolute URLs are required here: Open Graph and canonical tags
+     are resolved by crawlers and scrapers that have no page context to
+     resolve a relative path against. -->
+<link rel="canonical" href="https://eudataproject.com/ukraine/">
+
+<meta name="author" content="Stephen Stirling">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="European Data Project">
+<meta property="og:title" content="Ukraine war data: casualties, refugees, air alerts">
+<meta property="og:description" content="Verified civilian casualties, Ukrainian refugees by host country and air raid alerts, charted from UN and Eurostat data with the limits of each figure.">
+<meta property="og:url" content="https://eudataproject.com/ukraine/">
+<meta property="og:image" content="https://eudataproject.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="European Data Project — an independent monitor of European security, assembled from open data.">
+<meta property="og:locale" content="en_GB">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ukraine war data: casualties, refugees, air alerts">
+<meta name="twitter:description" content="Verified civilian casualties, Ukrainian refugees by host country and air raid alerts, charted from UN and Eurostat data with the limits of each figure.">
+<meta name="twitter:image" content="https://eudataproject.com/og-image.png">
+
+<link rel="icon" href="/favicon.svg?v=20261022a" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png?v=20261223c" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon-48.png?v=20261223c" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon-32.png?v=20261022a" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=20261022a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261022a">
+<meta name="theme-color" content="#06204f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
+     browser cache, so without it a returning visitor keeps the OLD stylesheet
+     against NEW markup. Bump the value whenever style.css or app.js changes. -->
+<link rel="stylesheet" href="/style.css?v=20261223c">
+<script>
+  // Applied before first paint to avoid a flash of the wrong theme.
+  // Dark is the default; the OS preference is not consulted. Light is opt-in
+  // via the toggle, and that choice persists.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('edp-theme'); } catch (e) { /* storage blocked */ }
+    document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://eudataproject.com/ukraine/",
+   "url": "https://eudataproject.com/ukraine/",
+   "name": "Ukraine war data: casualties, refugees, air alerts",
+   "description": "Verified civilian casualties, Ukrainian refugees by host country and air raid alerts, charted from UN and Eurostat data with the limits of each figure.",
+   "inLanguage": "en-GB",
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "European Data Project",
+     "item": "https://eudataproject.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Ukraine war: casualties, refugees and air raid alerts",
+     "item": "https://eudataproject.com/ukraine/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- dataset-ld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_casualties",
+   "name": "Civilian casualties",
+   "description": "Civilians killed and injured in Ukraine, verified by UN human rights monitors. These are verified minimums, not estimates of the true toll. HRMMU states actual figures are likely considerably higher — verification lags, and access to occupied areas is limited. HRMMU also revises earlier months as verification continues: July 2026 was first published as 437 killed and later reported as 448, so a month's figure can rise after it first appears.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_casualties?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_casualties?format=json"
+    }
+   ],
+   "isBasedOn": "UN HRMMU"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_protection_stock",
+   "name": "Under temporary protection in the EU",
+   "description": "People from Ukraine holding active temporary protection status across EU states at month end. A stock, not arrivals. It falls when status is withdrawn or people return, so a decline does not by itself mean fewer people are leaving Ukraine.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_protection_stock?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_protection_stock?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asytpsm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_protection_by_country",
+   "name": "Host countries",
+   "description": "Where Ukrainians under temporary protection are hosted, at the latest month. Reflects where people registered, not necessarily where they now live — onward movement within the EU is not fully captured.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_protection_by_country?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_protection_by_country?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asytpsm)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_protection_rate",
+   "name": "Ukrainians hosted per 1,000 residents",
+   "description": "Ukrainians under temporary protection for every 1,000 people living in each country, at its latest month. It shows the weight on smaller countries that the totals hide. Covers the EU, Norway, Switzerland and Liechtenstein. Countries report at different speeds, so some bars can be a month behind. It counts where people registered, not necessarily where they now live.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_protection_rate?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_protection_rate?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (migr_asytpspop)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_refugees_europe",
+   "name": "Refugees from Ukraine recorded in Europe",
+   "description": "Refugees from Ukraine recorded by UNHCR across European host countries at the end of each year since the full-scale invasion, including non-EU hosts such as the UK, Moldova, Norway and Switzerland. A recorded stock, not arrivals, and not a count of who is physically present: people who move on or go home can stay on the books for a time, and a few may be counted in two countries. Russia is left out because its figure stopped being comparable when the authorities stopped sharing data. Annual points only; the EU temporary protection panels above are monthly.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_refugees_europe?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_refugees_europe?format=json"
+    }
+   ],
+   "isBasedOn": "UNHCR Refugee Data Finder"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_refugees_by_host",
+   "name": "Refugees from Ukraine by host country",
+   "description": "Where refugees from Ukraine were recorded at the end of the latest year UNHCR has published, across Europe. Shows where people are registered, which can lag where they live now. UNHCR reports Serbia and Kosovo together, shown here as Serbia. Russia is omitted because its figure is not comparable with the rest.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_refugees_by_host?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_refugees_by_host?format=json"
+    }
+   ],
+   "isBasedOn": "UNHCR Refugee Data Finder"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_alerts",
+   "name": "Oblasts under air raid alert",
+   "description": "How many Ukrainian oblasts had an active air raid alert at the moment of the last fetch. A snapshot, not a daily total. Alerts start and end within minutes, so this undercounts unless fetched frequently. Requires an API token; blank until set.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_alerts?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_alerts?format=json"
+    }
+   ],
+   "isBasedOn": "alerts.in.ua"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/ukraine/#dataset-ua_news",
+   "name": "Strike and shelling coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that report strikes, shelling or drone and missile attacks in Ukraine. Media attention, not events. A spike means coverage rose — which may reflect a major attack, or simply a news cycle. Never read this as a count of incidents.",
+   "url": "https://eudataproject.com/ukraine/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/ua_news?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/ua_news?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  }
+ ]
+}
+</script>
+<!-- dataset-ld:end -->
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="shell">
+
+  <aside class="rail">
+    <a class="rail-mark" href="/" aria-label="European Data Project — home">
+      <svg class="rail-logo-full" aria-hidden="true" focusable="false" viewBox="70 262 770 306"><defs>
+<linearGradient id="lfarcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#1a5cff"/><stop offset="1" stop-color="#19b8ff"/></linearGradient>
+<linearGradient id="lfdotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8cff"/></linearGradient>
+<linearGradient id="lfbarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lfbarF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff" stop-opacity="0"/><stop offset=".22" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lfdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
+</defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lfarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lfdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lfdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lfbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lfdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lfdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lfdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lfdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lfbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lfdotG)"/></g><path d="M420.64 357.0V315.0H451.3V321.54H428.44V350.46H452.14V357.0ZM427.84 338.88V332.46H448.72V338.88ZM486.86857142857144 357.6Q478.22857142857146 357.6 473.3385714285714 352.74Q468.4485714285714 347.88 468.4485714285714 338.7V315.0H476.24857142857144V338.4Q476.24857142857144 344.88 479.03857142857146 347.82Q481.8285714285715 350.76 486.92857142857144 350.76Q492.02857142857147 350.76 494.78857142857146 347.82Q497.54857142857145 344.88 497.54857142857145 338.4V315.0H505.22857142857146V338.7Q505.22857142857146 347.88 500.3385714285714 352.74Q495.4485714285714 357.6 486.86857142857144 357.6ZM524.1171428571429 357.0V315.0H541.3371428571429Q549.7371428571429 315.0 554.5071428571429 318.96000000000004Q559.2771428571428 322.92 559.2771428571428 329.94Q559.2771428571428 334.56 557.1171428571429 337.89Q554.9571428571429 341.22 550.9671428571429 342.99Q546.9771428571429 344.76 541.3971428571429 344.76H528.4371428571429L531.917142857143 341.22V357.0ZM551.5971428571429 357.0 540.9771428571429 341.76H549.3171428571429L559.9971428571429 357.0ZM531.917142857143 342.06 528.4371428571429 338.34H541.0371428571428Q546.1971428571429 338.34 548.8071428571429 336.12Q551.4171428571428 333.9 551.4171428571428 329.94Q551.4171428571428 325.92 548.8071428571429 323.76Q546.1971428571429 321.6 541.0371428571428 321.6H528.4371428571429L531.917142857143 317.76ZM595.6257142857144 357.6Q590.7057142857143 357.6 586.5657142857143 355.98Q582.4257142857143 354.36 579.3657142857144 351.45000000000005Q576.3057142857143 348.54 574.6257142857144 344.61Q572.9457142857143 340.68 572.9457142857143 336.0Q572.9457142857143 331.32 574.6257142857144 327.39Q576.3057142857143 323.46 579.3657142857144 320.54999999999995Q582.4257142857143 317.64 586.5657142857143 316.02Q590.7057142857143 314.4 595.5657142857143 314.4Q600.4857142857143 314.4 604.5957142857143 316.02Q608.7057142857143 317.64 611.7657142857142 320.54999999999995Q614.8257142857143 323.46 616.5057142857142 327.39Q618.1857142857143 331.32 618.1857142857143 336.0Q618.1857142857143 340.68 616.5057142857142 344.64Q614.8257142857143 348.6 611.7657142857142 351.48Q608.7057142857143 354.36 604.5957142857143 355.98Q600.4857142857143 357.6 595.6257142857144 357.6ZM595.5657142857143 350.76Q598.7457142857143 350.76 601.4457142857143 349.68Q604.1457142857143 348.6 606.1257142857144 346.59000000000003Q608.1057142857143 344.58 609.2157142857143 341.90999999999997Q610.3257142857143 339.24 610.3257142857143 336.0Q610.3257142857143 332.76 609.2157142857143 330.09000000000003Q608.1057142857143 327.42 606.1257142857144 325.40999999999997Q604.1457142857143 323.4 601.4457142857143 322.32Q598.7457142857143 321.24 595.5657142857143 321.24Q592.3857142857144 321.24 589.7157142857143 322.32Q587.0457142857143 323.4 585.0357142857143 325.40999999999997Q583.0257142857143 327.42 581.9157142857143 330.09000000000003Q580.8057142857143 332.76 580.8057142857143 336.0Q580.8057142857143 339.18 581.9157142857143 341.88Q583.0257142857143 344.58 585.0057142857142 346.59000000000003Q586.9857142857143 348.6 589.6857142857143 349.68Q592.3857142857144 350.76 595.5657142857143 350.76ZM634.4342857142857 357.0V315.0H651.7142857142857Q657.2942857142857 315.0 661.2842857142857 316.8Q665.2742857142857 318.6 667.4342857142857 321.96000000000004Q669.5942857142857 325.32 669.5942857142857 329.94Q669.5942857142857 334.56 667.4342857142857 337.91999999999996Q665.2742857142857 341.28 661.2842857142857 343.08Q657.2942857142857 344.88 651.7142857142857 344.88H638.7542857142857L642.2342857142858 341.22V357.0ZM642.2342857142858 342.06 638.7542857142857 338.28H651.3542857142857Q656.5142857142857 338.28 659.1242857142857 336.09Q661.7342857142858 333.9 661.7342857142858 329.94Q661.7342857142858 325.92 659.1242857142857 323.76Q656.5142857142857 321.6 651.3542857142857 321.6H638.7542857142857L642.2342857142858 317.76ZM685.9628571428572 357.0V315.0H716.6228571428571V321.54H693.7628571428572V350.46H717.4628571428572V357.0ZM693.1628571428572 338.88V332.46H714.0428571428572V338.88ZM728.1914285714287 357.0 747.0914285714287 315.0H754.7714285714286L773.7314285714286 357.0H765.5714285714287L749.3114285714287 319.14H752.4314285714286L736.2314285714286 357.0ZM736.8914285714286 347.28 738.9914285714286 341.16H761.6714285714286L763.7714285714286 347.28ZM787.0400000000001 357.0V315.0H793.46L819.8000000000001 347.34H816.6200000000001V315.0H824.3600000000001V357.0H817.94L791.6000000000001 324.66H794.7800000000001V357.0Z" fill="currentColor"/><path d="M422.6542857142857 446.0V389.0H447.57142857142856Q456.8542857142857 389.0 463.8571428571429 392.58285714285716Q470.86 396.1657142857143 474.7685714285715 402.51714285714286Q478.6771428571429 408.86857142857144 478.6771428571429 417.5Q478.6771428571429 426.05 474.7685714285715 432.44214285714287Q470.86 438.8342857142857 463.8571428571429 442.41714285714284Q456.8542857142857 446.0 447.57142857142856 446.0ZM433.24 437.04285714285714H447.08285714285716Q453.4342857142857 437.04285714285714 458.15714285714284 434.6Q462.88 432.15714285714284 465.445 427.76Q468.01 423.36285714285714 468.01 417.5Q468.01 411.55571428571426 465.445 407.1992857142857Q462.88 402.84285714285716 458.15714285714284 400.4Q453.4342857142857 397.95714285714286 447.08285714285716 397.95714285714286H433.24ZM490.0995238095238 446.0 515.7495238095238 389.0H526.172380952381L551.9038095238095 446.0H540.8295238095238L518.7623809523809 394.61857142857144H522.9966666666667L501.0109523809524 446.0ZM501.90666666666664 432.80857142857144 504.75666666666666 424.5028571428571H535.5366666666666L538.3866666666667 432.80857142857144ZM578.9604761904762 446.0V397.95714285714286H560.0690476190476V389.0H608.437619047619V397.95714285714286H589.5461904761905V446.0ZM616.6028571428571 446.0 642.2528571428571 389.0H652.6757142857143L678.4071428571428 446.0H667.3328571428572L645.2657142857142 394.61857142857144H649.5L627.5142857142857 446.0ZM628.41 432.80857142857144 631.26 424.5028571428571H662.04L664.89 432.80857142857144Z" fill="url(#lfdataG)"/><path d="M420.64 522.0V480.0H437.92Q443.5 480.0 447.49 481.8Q451.48 483.6 453.64 486.96000000000004Q455.8 490.32 455.8 494.94Q455.8 499.56 453.64 502.91999999999996Q451.48 506.28 447.49 508.08Q443.5 509.88 437.92 509.88H424.96L428.44 506.22V522.0ZM428.44 507.06 424.96 503.28H437.56Q442.72 503.28 445.33000000000004 501.09Q447.94 498.9 447.94 494.94Q447.94 490.92 445.33000000000004 488.76Q442.72 486.6 437.56 486.6H424.96L428.44 482.76ZM479.37333333333333 522.0V480.0H496.59333333333336Q504.99333333333334 480.0 509.7633333333333 483.96000000000004Q514.5333333333333 487.92 514.5333333333333 494.94Q514.5333333333333 499.56 512.3733333333333 502.89Q510.21333333333337 506.22 506.22333333333336 507.99Q502.23333333333335 509.76 496.65333333333336 509.76H483.6933333333333L487.17333333333335 506.22V522.0ZM506.85333333333335 522.0 496.23333333333335 506.76H504.5733333333333L515.2533333333333 522.0ZM487.17333333333335 507.06 483.6933333333333 503.34H496.29333333333335Q501.4533333333334 503.34 504.0633333333334 501.12Q506.67333333333335 498.9 506.67333333333335 494.94Q506.67333333333335 490.92 504.0633333333334 488.76Q501.4533333333334 486.6 496.29333333333335 486.6H483.6933333333333L487.17333333333335 482.76ZM558.0866666666667 522.6Q553.1666666666666 522.6 549.0266666666666 520.98Q544.8866666666667 519.36 541.8266666666666 516.45Q538.7666666666667 513.54 537.0866666666666 509.61Q535.4066666666666 505.68 535.4066666666666 501.0Q535.4066666666666 496.32 537.0866666666666 492.39Q538.7666666666667 488.46 541.8266666666666 485.54999999999995Q544.8866666666667 482.64 549.0266666666666 481.02Q553.1666666666666 479.4 558.0266666666666 479.4Q562.9466666666666 479.4 567.0566666666666 481.02Q571.1666666666666 482.64 574.2266666666667 485.54999999999995Q577.2866666666666 488.46 578.9666666666667 492.39Q580.6466666666666 496.32 580.6466666666666 501.0Q580.6466666666666 505.68 578.9666666666667 509.64Q577.2866666666666 513.6 574.2266666666667 516.48Q571.1666666666666 519.36 567.0566666666666 520.98Q562.9466666666666 522.6 558.0866666666667 522.6ZM558.0266666666666 515.76Q561.2066666666667 515.76 563.9066666666668 514.6800000000001Q566.6066666666667 513.6 568.5866666666666 511.59000000000003Q570.5666666666666 509.58 571.6766666666666 506.90999999999997Q572.7866666666666 504.24 572.7866666666666 501.0Q572.7866666666666 497.76 571.6766666666666 495.09000000000003Q570.5666666666666 492.42 568.5866666666666 490.40999999999997Q566.6066666666667 488.4 563.9066666666668 487.32Q561.2066666666667 486.24 558.0266666666666 486.24Q554.8466666666667 486.24 552.1766666666667 487.32Q549.5066666666667 488.4 547.4966666666667 490.40999999999997Q545.4866666666667 492.42 544.3766666666667 495.09000000000003Q543.2666666666667 497.76 543.2666666666667 501.0Q543.2666666666667 504.18 544.3766666666667 506.88Q545.4866666666667 509.58 547.4666666666667 511.59000000000003Q549.4466666666666 513.6 552.1466666666666 514.6800000000001Q554.8466666666667 515.76 558.0266666666666 515.76ZM610.64 522.6Q606.62 522.6 603.23 521.04Q599.84 519.48 597.6800000000001 516.54L602.12 511.2Q603.86 513.6 605.9300000000001 514.8Q608.0 516.0 610.46 516.0Q617.0 516.0 617.0 508.26V486.54H602.0600000000001V480.0H624.8000000000001V507.84Q624.8000000000001 515.28 621.1700000000001 518.94Q617.5400000000001 522.6 610.64 522.6ZM650.8933333333333 522.0V480.0H681.5533333333333V486.54H658.6933333333334V515.46H682.3933333333333V522.0ZM658.0933333333334 503.88V497.46H678.9733333333334V503.88ZM725.7066666666667 522.6Q720.9066666666666 522.6 716.7966666666666 521.01Q712.6866666666666 519.42 709.6566666666666 516.51Q706.6266666666667 513.6 704.9466666666667 509.64Q703.2666666666667 505.68 703.2666666666667 501.0Q703.2666666666667 496.32 704.9466666666667 492.36Q706.6266666666667 488.4 709.6866666666667 485.49Q712.7466666666667 482.58 716.8266666666666 480.99Q720.9066666666666 479.4 725.7666666666667 479.4Q730.9266666666666 479.4 735.1866666666667 481.16999999999996Q739.4466666666667 482.94 742.3866666666667 486.42L737.3466666666667 491.16Q735.0666666666666 488.7 732.2466666666667 487.47Q729.4266666666666 486.24 726.1266666666667 486.24Q722.8266666666667 486.24 720.0966666666667 487.32Q717.3666666666667 488.4 715.3566666666667 490.38Q713.3466666666667 492.36 712.2366666666667 495.06Q711.1266666666667 497.76 711.1266666666667 501.0Q711.1266666666667 504.24 712.2366666666667 506.94Q713.3466666666667 509.64 715.3566666666667 511.62Q717.3666666666667 513.6 720.0966666666667 514.6800000000001Q722.8266666666667 515.76 726.1266666666667 515.76Q729.4266666666666 515.76 732.2466666666667 514.53Q735.0666666666666 513.3 737.3466666666667 510.78L742.3866666666667 515.58Q739.4466666666667 519.0 735.1866666666667 520.8Q730.9266666666666 522.6 725.7066666666667 522.6ZM773.04 522.0V486.6H759.12V480.0H794.76V486.6H780.84V522.0Z" fill="currentColor"/></svg><svg class="rail-logo-mark" aria-hidden="true" focusable="false" viewBox="72 262 320 320"><defs>
+<linearGradient id="lmarcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#1a5cff"/><stop offset="1" stop-color="#19b8ff"/></linearGradient>
+<linearGradient id="lmdotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8cff"/></linearGradient>
+<linearGradient id="lmbarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lmbarF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff" stop-opacity="0"/><stop offset=".22" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lmdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
+</defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lmarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lmdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lmdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lmbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lmdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lmdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lmdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lmdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lmbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lmdotG)"/></g></svg>
+    </a>
+    <nav class="rail-nav" aria-label="Categories">
+      <a href="/ukraine/" class="rail-link active" data-accent="ukraine" aria-current="page"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8.6" cy="9.4" r="7.1" class="k-ub"/><path d="M1.5 9.4a7.1 7.1 0 0 0 14.2 0z" class="k-uy"/><circle cx="15.4" cy="14.6" r="8.1" class="k-gap"/><circle cx="15.4" cy="14.6" r="7.1" class="k-rb"/><path d="M8.7 12.25a7.1 7.1 0 0 1 13.4 0z" class="k-rw"/><path d="M8.7 16.95a7.1 7.1 0 0 0 13.4 0z" class="k-rr"/></svg>Ukraine &amp; Russia</a>
+      <a href="/accession/" class="rail-link" data-accent="accession"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" class="k-eu"/><circle cx="12.00" cy="5.10" r="1.25" class="k-star"/><circle cx="15.45" cy="6.02" r="1.25" class="k-star"/><circle cx="17.98" cy="8.55" r="1.25" class="k-star"/><circle cx="18.90" cy="12.00" r="1.25" class="k-star"/><circle cx="17.98" cy="15.45" r="1.25" class="k-star"/><circle cx="15.45" cy="17.98" r="1.25" class="k-star"/><circle cx="12.00" cy="18.90" r="1.25" class="k-star"/><circle cx="8.55" cy="17.98" r="1.25" class="k-star"/><circle cx="6.02" cy="15.45" r="1.25" class="k-star"/><circle cx="5.10" cy="12.00" r="1.25" class="k-star"/><circle cx="6.02" cy="8.55" r="1.25" class="k-star"/><circle cx="8.55" cy="6.02" r="1.25" class="k-star"/></svg>EU accession</a>
+      <a href="/energy/" class="rail-link" data-accent="energy"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" class="a"/><path d="M13.6 3.6 6.4 13.4h4.7l-1 7 7.5-10.1h-4.9z" class="k-bolt"/></svg>Energy</a>
+      <a href="/conflict/" class="rail-link" data-accent="conflict"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .9l2.5 5.1 5-2.7-1 5.6 5.4 1.2-4.6 3.3 3.2 4.6-5.6-.4-.6 5.6L12 19.3l-4.3 3.9-.6-5.6-5.6.4 3.2-4.6L.1 10.1l5.4-1.2-1-5.6 5 2.7z" class="a"/><path d="M12 7.2l1.3 2.6 2.8-.8-.8 2.8 2.4 1.5-2.7 1 .3 2.9-2.3-1.7L11 17.700l-.4-2.900-2.800-.500 2-2.100-1.300-2.600 2.800.500z" class="k-flash"/></svg>Conflict</a>
+      <a href="/migration/" class="rail-link" data-accent="migration"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="7.6" cy="5.4" r="3.7" class="a"/><path d="M1 20.500c0-5.600 2.600-9.700 6.600-9.700s6.600 4.100 6.600 9.700z" class="a"/><path d="M15.200 11.300h3.700V8.200L23.600 13l-4.700 4.800v-3.100h-3.700z" class="b"/></svg>Migration</a>
+      <a href="/cyber/" class="rail-link" data-accent="cyber"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.300 10.500V7.300a5.700 5.700 0 0 1 11.400 0v3.200h-3V7.300a2.700 2.700 0 0 0-5.400 0v3.200z" class="b"/><rect x="3.400" y="9.800" width="17.200" height="13" rx="2.800" class="a"/><circle cx="12" cy="15" r="2" class="c"/><path d="M11 15.500h2l.5 4.200h-3z" class="c"/></svg>Cyber</a>
+      <a href="/defence/" class="rail-link" data-accent="defense"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l9 3.300v6.900c0 5.700-3.700 9.800-9 11.800-5.300-2-9-6.100-9-11.800V4.300z" class="a"/><path d="M12 1l9 3.300v6.900c0 5.700-3.700 9.800-9 11.800z" class="b"/><path d="M7.700 11.700l3 3 5.600-5.800" class="line"/></svg>Defence</a>
+      <a href="/elections/" class="rail-link" data-accent="elections"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.200 1.500h9.600v11H7.200z" class="k-paper"/><path d="M9.500 6l1.800 1.800L14.700 4.300" class="tick"/><path d="M3.700 10.500h16.600l2 4.200H1.700z" class="b"/><rect x="1.700" y="13.200" width="20.600" height="9.500" rx="1.600" class="a"/><rect x="7" y="15.200" width="10" height="1.900" rx=".95" class="c"/></svg>Elections</a>
+      <a href="/#sources" class="rail-link" data-accent="sources"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5v14c0 2.200 4 3.900 9 3.900s9-1.700 9-3.900V5z" class="a"/><path d="M3 9.700c0 2.200 4 3.900 9 3.900s9-1.700 9-3.900M3 14.600c0 2.200 4 3.900 9 3.900s9-1.700 9-3.900" class="line thin"/><ellipse cx="12" cy="5" rx="9" ry="3.900" class="b"/></svg>Sources</a>
+      <a href="/#about" class="rail-link" data-accent="about"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.500" class="a"/><circle cx="12" cy="6.900" r="1.700" class="c"/><rect x="10.500" y="10.200" width="3" height="8" rx="1.300" class="c"/></svg>About</a>
+      <a href="/#support" class="rail-link" data-accent="support"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.500 10.300h1.700a4 4 0 0 1 0 8h-2.700v-2.400h2.500a1.600 1.600 0 0 0 0-3.200h-1.500z" class="b"/><path d="M2.300 8.700h15.200v7.100a5 5 0 0 1-5 5H7.300a5 5 0 0 1-5-5z" class="a"/><path d="M9.900 18l-3.200-3.100a1.950 1.950 0 0 1 2.800-2.700l.4.400.4-.4a1.950 1.950 0 0 1 2.800 2.700z" class="c"/><path d="M7 1.500c-1.200 1.400 1.200 2.700 0 4.500M12 1.500c-1.200 1.400 1.200 2.700 0 4.500" class="steam"/></svg>Support</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span>Theme</span>
+      <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+      <span class="theme-toggle-state" id="theme-state">dark</span>
+    </button>
+
+    <div class="rail-foot">
+      <div class="rail-clock" id="clock">--:--:--</div>
+      <div class="rail-fetch" id="last-fetch">awaiting data</div>
+      <p class="rail-disclaimer">
+        An independent project by
+        <a href="/#about">Stephen Stirling</a>. Not affiliated with, endorsed
+        by, or connected to any European Union institution.
+      </p>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+
+    <div class="ticker-wrap">
+    <div class="ticker" id="ticker" role="region" aria-label="Headline figures" tabindex="0">
+      <div class="ticker-empty">Connecting to data store&hellip;</div>
+    </div>
+    </div>
+
+    <div class="health" id="health" data-state="loading">
+      <button type="button" class="health-bar" id="health-toggle" aria-expanded="false" aria-controls="health-list">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span class="health-main" id="health-main">Checking data health&hellip;</span>
+        <span class="health-sub" id="health-sub"></span>
+        <span class="health-more" aria-hidden="true">Sources <span class="health-caret">&#9662;</span></span>
+      </button>
+      <div class="health-list" id="health-list" hidden></div>
+    </div>
+
+    <header class="masthead">
+      <p class="topic-home"><a href="/">European Data Project</a></p>
+      <h1 id="topic-title">Ukraine war: casualties, refugees and air raid alerts</h1>
+      <p class="standfirst">
+        The war produces very little verified data in real time. Casualty
+          figures are verified minimums published a month in arrears. Displacement
+          figures are administrative records. Only air raid alerts are live. Read
+          each panel with its own caveat rather than as one picture.
+      </p>
+      <p class="byline">By <a href="/#about">Stephen Stirling</a></p>
+    </header>
+
+    <details class="legend" id="how-to-read">
+      <summary><h2 id="legend-title">How to read this site</h2> <span class="legend-hint">what the badges on panels mean</span></summary>
+      <p class="legend-key"><span class="legend-key-label">Key</span> What each badge means when it appears on a panel. These are examples, not alerts.</p>
+      <dl class="legend-grid">
+        <div data-tag="minimum">
+          <dt><span class="tag tag-minimum">verified minimum</span></dt>
+          <dd>A count confirmed case by case. The real total is at least this, and usually higher.</dd>
+        </div>
+        <div data-tag="estimate">
+          <dt><span class="tag tag-estimate">estimate</span></dt>
+          <dd>A figure its source calls an estimate or projection. Later editions may revise it.</dd>
+        </div>
+        <div data-tag="stale">
+          <dt><span class="panel-flag stale">stale</span></dt>
+          <dd>Newer data should exist by now, or its fetcher is failing. The panel says which, and when it last updated.</dd>
+        </div>
+        <div data-tag="media">
+          <dt><span class="tag tag-media">media attention</span></dt>
+          <dd>How much news coverage a topic got, not how many events happened. A spike means more reporting.</dd>
+        </div>
+      </dl>
+      <p class="legend-foot">Under every chart, the panel says what it measures and what it does not. Downloaded files carry the same notes.</p>
+    </details>
+
+    <section class="block" id="ukraine" data-accent="ukraine" data-topic-page aria-labelledby="topic-title">
+      
+      <div class="grid grid-quad">
+        <div class="panel" data-panel="ua_casualties"><!-- seo:start --><h3 class="panel-title">Civilian casualties</h3><p class="panel-src">Source: UN HRMMU</p><p class="panel-measures">Civilians killed and injured in Ukraine, verified by UN human rights monitors.</p><p class="panel-caveat">These are verified minimums, not estimates of the true toll. HRMMU states actual figures are likely considerably higher — verification lags, and access to occupied areas is limited. HRMMU also revises earlier months as verification continues: July 2026 was first published as 437 killed and later reported as 448, so a month&#x27;s figure can rise after it first appears.</p><p class="panel-cadence">Updates: monthly, published mid-following-month</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_protection_stock"><!-- seo:start --><h3 class="panel-title">Under temporary protection in the EU</h3><p class="panel-src">Source: Eurostat (migr_asytpsm)</p><p class="panel-measures">People from Ukraine holding active temporary protection status across EU states at month end.</p><p class="panel-caveat">A stock, not arrivals. It falls when status is withdrawn or people return, so a decline does not by itself mean fewer people are leaving Ukraine.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_alerts"><!-- seo:start --><h3 class="panel-title">Oblasts under air raid alert</h3><p class="panel-src">Source: alerts.in.ua</p><p class="panel-measures">How many Ukrainian oblasts had an active air raid alert at the moment of the last fetch.</p><p class="panel-caveat">A snapshot, not a daily total. Alerts start and end within minutes, so this undercounts unless fetched frequently. Requires an API token; blank until set.</p><p class="panel-cadence">Updates: real time</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_protection_by_country"><!-- seo:start --><h3 class="panel-title">Host countries</h3><p class="panel-src">Source: Eurostat (migr_asytpsm)</p><p class="panel-measures">Where Ukrainians under temporary protection are hosted, at the latest month.</p><p class="panel-caveat">Reflects where people registered, not necessarily where they now live — onward movement within the EU is not fully captured.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="ua_news"><!-- seo:start --><h3 class="panel-title">Strike and shelling coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that report strikes, shelling or drone and missile attacks in Ukraine.</p><p class="panel-caveat">Media attention, not events. A spike means coverage rose — which may reflect a major attack, or simply a news cycle. Never read this as a count of incidents.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <div class="feed" data-feed="ukraine"></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="ua_protection_rate"><!-- seo:start --><h3 class="panel-title">Ukrainians hosted per 1,000 residents</h3><p class="panel-src">Source: Eurostat (migr_asytpspop)</p><p class="panel-measures">Ukrainians under temporary protection for every 1,000 people living in each country, at its latest month. It shows the weight on smaller countries that the totals hide.</p><p class="panel-caveat">Covers the EU, Norway, Switzerland and Liechtenstein. Countries report at different speeds, so some bars can be a month behind. It counts where people registered, not necessarily where they now live.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="ua_refugees_europe"><!-- seo:start --><h3 class="panel-title">Refugees from Ukraine recorded in Europe</h3><p class="panel-src">Source: UNHCR Refugee Data Finder</p><p class="panel-measures">Refugees from Ukraine recorded by UNHCR across European host countries at the end of each year since the full-scale invasion, including non-EU hosts such as the UK, Moldova, Norway and Switzerland.</p><p class="panel-caveat">A recorded stock, not arrivals, and not a count of who is physically present: people who move on or go home can stay on the books for a time, and a few may be counted in two countries. Russia is left out because its figure stopped being comparable when the authorities stopped sharing data. Annual points only; the EU temporary protection panels above are monthly.</p><p class="panel-cadence">Updates: annual, end-year figures published each june</p><!-- seo:end --></div>
+        <div class="panel" data-panel="ua_refugees_by_host"><!-- seo:start --><h3 class="panel-title">Refugees from Ukraine by host country</h3><p class="panel-src">Source: UNHCR Refugee Data Finder</p><p class="panel-measures">Where refugees from Ukraine were recorded at the end of the latest year UNHCR has published, across Europe.</p><p class="panel-caveat">Shows where people are registered, which can lag where they live now. UNHCR reports Serbia and Kosovo together, shown here as Serbia. Russia is omitted because its figure is not comparable with the rest.</p><p class="panel-cadence">Updates: annual, end-year figures published each june</p><!-- seo:end --></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- plotly-basic, not the full bundle. This dashboard draws only scatter and
+     bar traces, and the slim build covers both: 0.39 MB gzipped against
+     1.33 MB for the full build — 70% off the largest asset on the page, which
+     matters a great deal when the origin is a home upload link. Verified
+     rendering identically, dual y-axes and layout images included.
+     If you ever add a map, 3D, or statistical trace type, this is the line
+     that will make it silently fail to render — switch back to plotly.min.js.
+     Served locally, not from a CDN: cdnjs does not host plotly's partial
+     bundles, only the full plotly.min.js, so the CDN path 404s. Self-hosting
+     also removes a third-party dependency and survives ad blockers. -->
+
+<div class="consent" id="consent" role="dialog" aria-modal="false"
+     aria-labelledby="consent-title" hidden>
+  <div class="consent-body">
+    <p class="consent-text" id="consent-title">
+      This site can use Google Analytics to count visits. It sets cookies and
+      sends data to Google. Nothing is loaded until you choose, and declining
+      leaves the site fully working.
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="consent-decline">Decline</button>
+      <button type="button" class="consent-btn primary" id="consent-accept">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script src="/plotly-basic.min.js?v=4.4.0"></script>
+<script src="/app.js?v=20261223c"></script>
+</body>
+</html>

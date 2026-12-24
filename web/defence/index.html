@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NATO and EU defence spending by country</title>
+<meta name="description" content="Defence spending as a share of GDP and per person for NATO and EU countries, compared across NATO, Eurostat and SIPRI figures.">
+
+<!-- https://eudataproject.com is substituted at container start from the SITE_URL variable
+     in .env. Absolute URLs are required here: Open Graph and canonical tags
+     are resolved by crawlers and scrapers that have no page context to
+     resolve a relative path against. -->
+<link rel="canonical" href="https://eudataproject.com/defence/">
+
+<meta name="author" content="Stephen Stirling">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="European Data Project">
+<meta property="og:title" content="NATO and EU defence spending by country">
+<meta property="og:description" content="Defence spending as a share of GDP and per person for NATO and EU countries, compared across NATO, Eurostat and SIPRI figures.">
+<meta property="og:url" content="https://eudataproject.com/defence/">
+<meta property="og:image" content="https://eudataproject.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="European Data Project — an independent monitor of European security, assembled from open data.">
+<meta property="og:locale" content="en_GB">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NATO and EU defence spending by country">
+<meta name="twitter:description" content="Defence spending as a share of GDP and per person for NATO and EU countries, compared across NATO, Eurostat and SIPRI figures.">
+<meta name="twitter:image" content="https://eudataproject.com/og-image.png">
+
+<link rel="icon" href="/favicon.svg?v=20261022a" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png?v=20261223c" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon-48.png?v=20261223c" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon-32.png?v=20261022a" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=20261022a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261022a">
+<meta name="theme-color" content="#06204f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
+     browser cache, so without it a returning visitor keeps the OLD stylesheet
+     against NEW markup. Bump the value whenever style.css or app.js changes. -->
+<link rel="stylesheet" href="/style.css?v=20261223c">
+<script>
+  // Applied before first paint to avoid a flash of the wrong theme.
+  // Dark is the default; the OS preference is not consulted. Light is opt-in
+  // via the toggle, and that choice persists.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('edp-theme'); } catch (e) { /* storage blocked */ }
+    document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://eudataproject.com/defence/",
+   "url": "https://eudataproject.com/defence/",
+   "name": "NATO and EU defence spending by country",
+   "description": "Defence spending as a share of GDP and per person for NATO and EU countries, compared across NATO, Eurostat and SIPRI figures.",
+   "inLanguage": "en-GB",
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "European Data Project",
+     "item": "https://eudataproject.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "NATO and European defence spending by country",
+     "item": "https://eudataproject.com/defence/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- dataset-ld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-nato_spend",
+   "name": "NATO members' defence spending",
+   "description": "Each ally's core defence spending as a share of GDP in 2026, on NATO's own definition. Dotted lines mark the long-standing 2% guideline and the 3.5% core-defence share of the 5% by 2035 commitment made in 2025. 2025 and 2026 are NATO's estimates from July 2026, and the next edition will revise them. This is core defence spending only: the extra 1.5% of GDP for defence- and security-related investment in the 5% pledge is not included. The 3.5% target is a 2035 goal, not a current threshold. NATO definitions differ from Eurostat's, so these will not match the EU series.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/nato_spend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/nato_spend?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-nato_trend",
+   "name": "Defence spending since 2014",
+   "description": "Core defence spending as a share of GDP, 2014 to 2026, for the European and Canadian allies together, the United States, Germany and Poland. 2025 and 2026 are estimates. Aggregates include members from the year they joined (Finland 2023, Sweden 2024). A share of GDP can rise because spending grew or because the economy shrank.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/nato_trend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/nato_trend?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-nato_equipment",
+   "name": "Equipment share of defence spending",
+   "description": "The share of each ally's defence budget spent on major equipment and the research and development tied to it. NATO's guideline is at least 20%. Single-year shares swing with large purchases, so one high year does not show a lasting shift. Estimates for 2026, from NATO's July 2026 report.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/nato_equipment?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/nato_equipment?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-nato_per_capita",
+   "name": "Defence spending per person",
+   "description": "Core defence spending divided by population, in constant 2021 US dollars, for 2026. Constant dollars at 2021 prices and exchange rates, so the figures are lower than today's money and compare countries fairly rather than showing current budgets. 2026 values are estimates.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/nato_per_capita?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/nato_per_capita?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-nato_movers",
+   "name": "Biggest increases since 2014",
+   "description": "How many percentage points of GDP each ally's defence spending rose between 2014 and 2026. A change in share, not in money. Countries that started from a low base show large jumps for modest budgets, and the 2026 end point is an estimate.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/nato_movers?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/nato_movers?format=json"
+    }
+   ],
+   "isBasedOn": "NATO, Defence Investment of NATO Countries (July 2026)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-sipri_spend",
+   "name": "Military spending, latest year (SIPRI)",
+   "description": "Military spending as a share of GDP in 2025 for European countries, the United States, Canada and Russia, on SIPRI's definition. Ukraine, at about 40% of GDP, is left out so the scale stays readable. SIPRI counts more than NATO does, such as paramilitary forces, and uses its own GDP figures, so allies' shares will differ from the NATO charts above. Russia's figure is SIPRI's estimate.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/sipri_spend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/sipri_spend?format=json"
+    }
+   ],
+   "isBasedOn": "SIPRI Military Expenditure Database, via Our World in Data"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-sipri_gap",
+   "name": "Distance to the 3.5% target",
+   "description": "How many percentage points of GDP each NATO member would have to add to reach the 3.5% core-defence target agreed in 2025, from SIPRI's 2025 spending. The twenty biggest gaps are shown; members already at 3.5% have none. The target is for 2035, and NATO counts spending on its own definition, not SIPRI's, so a member can sit nearer or further than shown. A gap in points of GDP is not a gap in money: the same points are a far larger sum for a big economy than for a small one.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/sipri_gap?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/sipri_gap?format=json"
+    }
+   ],
+   "isBasedOn": "SIPRI Military Expenditure Database, via Our World in Data"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-sipri_trend",
+   "name": "Military spending since 2000 (SIPRI)",
+   "description": "Military spending as a share of GDP since 2000 for Russia, the United States, Poland, the United Kingdom, France and Germany. A share of GDP can rise because spending grew or because the economy shrank. SIPRI revises earlier years when new data arrives.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/sipri_trend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/sipri_trend?format=json"
+    }
+   ],
+   "isBasedOn": "SIPRI Military Expenditure Database, via Our World in Data"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-defense_spend",
+   "name": "Defence expenditure",
+   "description": "General government spending on defence as a share of GDP. Annual and lagging — typically a year or more behind. Uses the COFOG definition, which differs from NATO's, so figures will not match NATO published numbers. Shows the EU27 aggregate; if Eurostat stops publishing that geo code this panel goes empty rather than silently averaging countries.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/defense_spend?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/defense_spend?format=json"
+    }
+   ],
+   "isBasedOn": "Eurostat (gov_10a_exp, COFOG GF02)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-defense_news",
+   "name": "Defence spending coverage",
+   "description": "Share of English-language news headlines GDELT saw each day about European or NATO defence spending. Media attention, not budget movement. Leads the official figures above by a year or more, which is the point of showing both.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/defense_news?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/defense_news?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://eudataproject.com/defence/#dataset-defense_plant_blasts",
+   "name": "Arms and explosives plant blast coverage",
+   "description": "Share of English-language news headlines GDELT saw each day that report an explosion at a factory, munitions plant or depot, in stories GDELT places in Europe. Media attention, not incidents. The match is broad, so a blast at a chemical or other factory in Europe also counts. The casualty figures beside it come from Serbian authorities, not from this series.",
+   "url": "https://eudataproject.com/defence/",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@id": "https://eudataproject.com/#dataset"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Stephen Stirling",
+    "url": "https://eudataproject.com/#about"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://eudataproject.com/api/export/defense_plant_blasts?format=csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://eudataproject.com/api/export/defense_plant_blasts?format=json"
+    }
+   ],
+   "isBasedOn": "GDELT (GKG)"
+  }
+ ]
+}
+</script>
+<!-- dataset-ld:end -->
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="shell">
+
+  <aside class="rail">
+    <a class="rail-mark" href="/" aria-label="European Data Project — home">
+      <svg class="rail-logo-full" aria-hidden="true" focusable="false" viewBox="70 262 770 306"><defs>
+<linearGradient id="lfarcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#1a5cff"/><stop offset="1" stop-color="#19b8ff"/></linearGradient>
+<linearGradient id="lfdotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8cff"/></linearGradient>
+<linearGradient id="lfbarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lfbarF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff" stop-opacity="0"/><stop offset=".22" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lfdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
+</defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lfarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lfdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lfdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lfbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lfdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lfdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lfdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lfbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lfdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lfbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lfdotG)"/></g><path d="M420.64 357.0V315.0H451.3V321.54H428.44V350.46H452.14V357.0ZM427.84 338.88V332.46H448.72V338.88ZM486.86857142857144 357.6Q478.22857142857146 357.6 473.3385714285714 352.74Q468.4485714285714 347.88 468.4485714285714 338.7V315.0H476.24857142857144V338.4Q476.24857142857144 344.88 479.03857142857146 347.82Q481.8285714285715 350.76 486.92857142857144 350.76Q492.02857142857147 350.76 494.78857142857146 347.82Q497.54857142857145 344.88 497.54857142857145 338.4V315.0H505.22857142857146V338.7Q505.22857142857146 347.88 500.3385714285714 352.74Q495.4485714285714 357.6 486.86857142857144 357.6ZM524.1171428571429 357.0V315.0H541.3371428571429Q549.7371428571429 315.0 554.5071428571429 318.96000000000004Q559.2771428571428 322.92 559.2771428571428 329.94Q559.2771428571428 334.56 557.1171428571429 337.89Q554.9571428571429 341.22 550.9671428571429 342.99Q546.9771428571429 344.76 541.3971428571429 344.76H528.4371428571429L531.917142857143 341.22V357.0ZM551.5971428571429 357.0 540.9771428571429 341.76H549.3171428571429L559.9971428571429 357.0ZM531.917142857143 342.06 528.4371428571429 338.34H541.0371428571428Q546.1971428571429 338.34 548.8071428571429 336.12Q551.4171428571428 333.9 551.4171428571428 329.94Q551.4171428571428 325.92 548.8071428571429 323.76Q546.1971428571429 321.6 541.0371428571428 321.6H528.4371428571429L531.917142857143 317.76ZM595.6257142857144 357.6Q590.7057142857143 357.6 586.5657142857143 355.98Q582.4257142857143 354.36 579.3657142857144 351.45000000000005Q576.3057142857143 348.54 574.6257142857144 344.61Q572.9457142857143 340.68 572.9457142857143 336.0Q572.9457142857143 331.32 574.6257142857144 327.39Q576.3057142857143 323.46 579.3657142857144 320.54999999999995Q582.4257142857143 317.64 586.5657142857143 316.02Q590.7057142857143 314.4 595.5657142857143 314.4Q600.4857142857143 314.4 604.5957142857143 316.02Q608.7057142857143 317.64 611.7657142857142 320.54999999999995Q614.8257142857143 323.46 616.5057142857142 327.39Q618.1857142857143 331.32 618.1857142857143 336.0Q618.1857142857143 340.68 616.5057142857142 344.64Q614.8257142857143 348.6 611.7657142857142 351.48Q608.7057142857143 354.36 604.5957142857143 355.98Q600.4857142857143 357.6 595.6257142857144 357.6ZM595.5657142857143 350.76Q598.7457142857143 350.76 601.4457142857143 349.68Q604.1457142857143 348.6 606.1257142857144 346.59000000000003Q608.1057142857143 344.58 609.2157142857143 341.90999999999997Q610.3257142857143 339.24 610.3257142857143 336.0Q610.3257142857143 332.76 609.2157142857143 330.09000000000003Q608.1057142857143 327.42 606.1257142857144 325.40999999999997Q604.1457142857143 323.4 601.4457142857143 322.32Q598.7457142857143 321.24 595.5657142857143 321.24Q592.3857142857144 321.24 589.7157142857143 322.32Q587.0457142857143 323.4 585.0357142857143 325.40999999999997Q583.0257142857143 327.42 581.9157142857143 330.09000000000003Q580.8057142857143 332.76 580.8057142857143 336.0Q580.8057142857143 339.18 581.9157142857143 341.88Q583.0257142857143 344.58 585.0057142857142 346.59000000000003Q586.9857142857143 348.6 589.6857142857143 349.68Q592.3857142857144 350.76 595.5657142857143 350.76ZM634.4342857142857 357.0V315.0H651.7142857142857Q657.2942857142857 315.0 661.2842857142857 316.8Q665.2742857142857 318.6 667.4342857142857 321.96000000000004Q669.5942857142857 325.32 669.5942857142857 329.94Q669.5942857142857 334.56 667.4342857142857 337.91999999999996Q665.2742857142857 341.28 661.2842857142857 343.08Q657.2942857142857 344.88 651.7142857142857 344.88H638.7542857142857L642.2342857142858 341.22V357.0ZM642.2342857142858 342.06 638.7542857142857 338.28H651.3542857142857Q656.5142857142857 338.28 659.1242857142857 336.09Q661.7342857142858 333.9 661.7342857142858 329.94Q661.7342857142858 325.92 659.1242857142857 323.76Q656.5142857142857 321.6 651.3542857142857 321.6H638.7542857142857L642.2342857142858 317.76ZM685.9628571428572 357.0V315.0H716.6228571428571V321.54H693.7628571428572V350.46H717.4628571428572V357.0ZM693.1628571428572 338.88V332.46H714.0428571428572V338.88ZM728.1914285714287 357.0 747.0914285714287 315.0H754.7714285714286L773.7314285714286 357.0H765.5714285714287L749.3114285714287 319.14H752.4314285714286L736.2314285714286 357.0ZM736.8914285714286 347.28 738.9914285714286 341.16H761.6714285714286L763.7714285714286 347.28ZM787.0400000000001 357.0V315.0H793.46L819.8000000000001 347.34H816.6200000000001V315.0H824.3600000000001V357.0H817.94L791.6000000000001 324.66H794.7800000000001V357.0Z" fill="currentColor"/><path d="M422.6542857142857 446.0V389.0H447.57142857142856Q456.8542857142857 389.0 463.8571428571429 392.58285714285716Q470.86 396.1657142857143 474.7685714285715 402.51714285714286Q478.6771428571429 408.86857142857144 478.6771428571429 417.5Q478.6771428571429 426.05 474.7685714285715 432.44214285714287Q470.86 438.8342857142857 463.8571428571429 442.41714285714284Q456.8542857142857 446.0 447.57142857142856 446.0ZM433.24 437.04285714285714H447.08285714285716Q453.4342857142857 437.04285714285714 458.15714285714284 434.6Q462.88 432.15714285714284 465.445 427.76Q468.01 423.36285714285714 468.01 417.5Q468.01 411.55571428571426 465.445 407.1992857142857Q462.88 402.84285714285716 458.15714285714284 400.4Q453.4342857142857 397.95714285714286 447.08285714285716 397.95714285714286H433.24ZM490.0995238095238 446.0 515.7495238095238 389.0H526.172380952381L551.9038095238095 446.0H540.8295238095238L518.7623809523809 394.61857142857144H522.9966666666667L501.0109523809524 446.0ZM501.90666666666664 432.80857142857144 504.75666666666666 424.5028571428571H535.5366666666666L538.3866666666667 432.80857142857144ZM578.9604761904762 446.0V397.95714285714286H560.0690476190476V389.0H608.437619047619V397.95714285714286H589.5461904761905V446.0ZM616.6028571428571 446.0 642.2528571428571 389.0H652.6757142857143L678.4071428571428 446.0H667.3328571428572L645.2657142857142 394.61857142857144H649.5L627.5142857142857 446.0ZM628.41 432.80857142857144 631.26 424.5028571428571H662.04L664.89 432.80857142857144Z" fill="url(#lfdataG)"/><path d="M420.64 522.0V480.0H437.92Q443.5 480.0 447.49 481.8Q451.48 483.6 453.64 486.96000000000004Q455.8 490.32 455.8 494.94Q455.8 499.56 453.64 502.91999999999996Q451.48 506.28 447.49 508.08Q443.5 509.88 437.92 509.88H424.96L428.44 506.22V522.0ZM428.44 507.06 424.96 503.28H437.56Q442.72 503.28 445.33000000000004 501.09Q447.94 498.9 447.94 494.94Q447.94 490.92 445.33000000000004 488.76Q442.72 486.6 437.56 486.6H424.96L428.44 482.76ZM479.37333333333333 522.0V480.0H496.59333333333336Q504.99333333333334 480.0 509.7633333333333 483.96000000000004Q514.5333333333333 487.92 514.5333333333333 494.94Q514.5333333333333 499.56 512.3733333333333 502.89Q510.21333333333337 506.22 506.22333333333336 507.99Q502.23333333333335 509.76 496.65333333333336 509.76H483.6933333333333L487.17333333333335 506.22V522.0ZM506.85333333333335 522.0 496.23333333333335 506.76H504.5733333333333L515.2533333333333 522.0ZM487.17333333333335 507.06 483.6933333333333 503.34H496.29333333333335Q501.4533333333334 503.34 504.0633333333334 501.12Q506.67333333333335 498.9 506.67333333333335 494.94Q506.67333333333335 490.92 504.0633333333334 488.76Q501.4533333333334 486.6 496.29333333333335 486.6H483.6933333333333L487.17333333333335 482.76ZM558.0866666666667 522.6Q553.1666666666666 522.6 549.0266666666666 520.98Q544.8866666666667 519.36 541.8266666666666 516.45Q538.7666666666667 513.54 537.0866666666666 509.61Q535.4066666666666 505.68 535.4066666666666 501.0Q535.4066666666666 496.32 537.0866666666666 492.39Q538.7666666666667 488.46 541.8266666666666 485.54999999999995Q544.8866666666667 482.64 549.0266666666666 481.02Q553.1666666666666 479.4 558.0266666666666 479.4Q562.9466666666666 479.4 567.0566666666666 481.02Q571.1666666666666 482.64 574.2266666666667 485.54999999999995Q577.2866666666666 488.46 578.9666666666667 492.39Q580.6466666666666 496.32 580.6466666666666 501.0Q580.6466666666666 505.68 578.9666666666667 509.64Q577.2866666666666 513.6 574.2266666666667 516.48Q571.1666666666666 519.36 567.0566666666666 520.98Q562.9466666666666 522.6 558.0866666666667 522.6ZM558.0266666666666 515.76Q561.2066666666667 515.76 563.9066666666668 514.6800000000001Q566.6066666666667 513.6 568.5866666666666 511.59000000000003Q570.5666666666666 509.58 571.6766666666666 506.90999999999997Q572.7866666666666 504.24 572.7866666666666 501.0Q572.7866666666666 497.76 571.6766666666666 495.09000000000003Q570.5666666666666 492.42 568.5866666666666 490.40999999999997Q566.6066666666667 488.4 563.9066666666668 487.32Q561.2066666666667 486.24 558.0266666666666 486.24Q554.8466666666667 486.24 552.1766666666667 487.32Q549.5066666666667 488.4 547.4966666666667 490.40999999999997Q545.4866666666667 492.42 544.3766666666667 495.09000000000003Q543.2666666666667 497.76 543.2666666666667 501.0Q543.2666666666667 504.18 544.3766666666667 506.88Q545.4866666666667 509.58 547.4666666666667 511.59000000000003Q549.4466666666666 513.6 552.1466666666666 514.6800000000001Q554.8466666666667 515.76 558.0266666666666 515.76ZM610.64 522.6Q606.62 522.6 603.23 521.04Q599.84 519.48 597.6800000000001 516.54L602.12 511.2Q603.86 513.6 605.9300000000001 514.8Q608.0 516.0 610.46 516.0Q617.0 516.0 617.0 508.26V486.54H602.0600000000001V480.0H624.8000000000001V507.84Q624.8000000000001 515.28 621.1700000000001 518.94Q617.5400000000001 522.6 610.64 522.6ZM650.8933333333333 522.0V480.0H681.5533333333333V486.54H658.6933333333334V515.46H682.3933333333333V522.0ZM658.0933333333334 503.88V497.46H678.9733333333334V503.88ZM725.7066666666667 522.6Q720.9066666666666 522.6 716.7966666666666 521.01Q712.6866666666666 519.42 709.6566666666666 516.51Q706.6266666666667 513.6 704.9466666666667 509.64Q703.2666666666667 505.68 703.2666666666667 501.0Q703.2666666666667 496.32 704.9466666666667 492.36Q706.6266666666667 488.4 709.6866666666667 485.49Q712.7466666666667 482.58 716.8266666666666 480.99Q720.9066666666666 479.4 725.7666666666667 479.4Q730.9266666666666 479.4 735.1866666666667 481.16999999999996Q739.4466666666667 482.94 742.3866666666667 486.42L737.3466666666667 491.16Q735.0666666666666 488.7 732.2466666666667 487.47Q729.4266666666666 486.24 726.1266666666667 486.24Q722.8266666666667 486.24 720.0966666666667 487.32Q717.3666666666667 488.4 715.3566666666667 490.38Q713.3466666666667 492.36 712.2366666666667 495.06Q711.1266666666667 497.76 711.1266666666667 501.0Q711.1266666666667 504.24 712.2366666666667 506.94Q713.3466666666667 509.64 715.3566666666667 511.62Q717.3666666666667 513.6 720.0966666666667 514.6800000000001Q722.8266666666667 515.76 726.1266666666667 515.76Q729.4266666666666 515.76 732.2466666666667 514.53Q735.0666666666666 513.3 737.3466666666667 510.78L742.3866666666667 515.58Q739.4466666666667 519.0 735.1866666666667 520.8Q730.9266666666666 522.6 725.7066666666667 522.6ZM773.04 522.0V486.6H759.12V480.0H794.76V486.6H780.84V522.0Z" fill="currentColor"/></svg><svg class="rail-logo-mark" aria-hidden="true" focusable="false" viewBox="72 262 320 320"><defs>
+<linearGradient id="lmarcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#1a5cff"/><stop offset="1" stop-color="#19b8ff"/></linearGradient>
+<linearGradient id="lmdotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8cff"/></linearGradient>
+<linearGradient id="lmbarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lmbarF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1650ff" stop-opacity="0"/><stop offset=".22" stop-color="#1650ff"/><stop offset="1" stop-color="#1fb6ff"/></linearGradient>
+<linearGradient id="lmdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
+</defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lmarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lmdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lmdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lmbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lmdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lmdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lmdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lmdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lmbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lmdotG)"/></g></svg>
+    </a>
+    <nav class="rail-nav" aria-label="Categories">
+      <a href="/ukraine/" class="rail-link" data-accent="ukraine"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8.6" cy="9.4" r="7.1" class="k-ub"/><path d="M1.5 9.4a7.1 7.1 0 0 0 14.2 0z" class="k-uy"/><circle cx="15.4" cy="14.6" r="8.1" class="k-gap"/><circle cx="15.4" cy="14.6" r="7.1" class="k-rb"/><path d="M8.7 12.25a7.1 7.1 0 0 1 13.4 0z" class="k-rw"/><path d="M8.7 16.95a7.1 7.1 0 0 0 13.4 0z" class="k-rr"/></svg>Ukraine &amp; Russia</a>
+      <a href="/accession/" class="rail-link" data-accent="accession"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" class="k-eu"/><circle cx="12.00" cy="5.10" r="1.25" class="k-star"/><circle cx="15.45" cy="6.02" r="1.25" class="k-star"/><circle cx="17.98" cy="8.55" r="1.25" class="k-star"/><circle cx="18.90" cy="12.00" r="1.25" class="k-star"/><circle cx="17.98" cy="15.45" r="1.25" class="k-star"/><circle cx="15.45" cy="17.98" r="1.25" class="k-star"/><circle cx="12.00" cy="18.90" r="1.25" class="k-star"/><circle cx="8.55" cy="17.98" r="1.25" class="k-star"/><circle cx="6.02" cy="15.45" r="1.25" class="k-star"/><circle cx="5.10" cy="12.00" r="1.25" class="k-star"/><circle cx="6.02" cy="8.55" r="1.25" class="k-star"/><circle cx="8.55" cy="6.02" r="1.25" class="k-star"/></svg>EU accession</a>
+      <a href="/energy/" class="rail-link" data-accent="energy"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" class="a"/><path d="M13.6 3.6 6.4 13.4h4.7l-1 7 7.5-10.1h-4.9z" class="k-bolt"/></svg>Energy</a>
+      <a href="/conflict/" class="rail-link" data-accent="conflict"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .9l2.5 5.1 5-2.7-1 5.6 5.4 1.2-4.6 3.3 3.2 4.6-5.6-.4-.6 5.6L12 19.3l-4.3 3.9-.6-5.6-5.6.4 3.2-4.6L.1 10.1l5.4-1.2-1-5.6 5 2.7z" class="a"/><path d="M12 7.2l1.3 2.6 2.8-.8-.8 2.8 2.4 1.5-2.7 1 .3 2.9-2.3-1.7L11 17.700l-.4-2.900-2.800-.500 2-2.100-1.300-2.600 2.800.500z" class="k-flash"/></svg>Conflict</a>
+      <a href="/migration/" class="rail-link" data-accent="migration"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="7.6" cy="5.4" r="3.7" class="a"/><path d="M1 20.500c0-5.600 2.600-9.700 6.600-9.700s6.600 4.100 6.600 9.700z" class="a"/><path d="M15.200 11.300h3.700V8.200L23.600 13l-4.700 4.800v-3.100h-3.700z" class="b"/></svg>Migration</a>
+      <a href="/cyber/" class="rail-link" data-accent="cyber"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.300 10.500V7.300a5.700 5.700 0 0 1 11.400 0v3.200h-3V7.300a2.700 2.700 0 0 0-5.400 0v3.200z" class="b"/><rect x="3.400" y="9.800" width="17.200" height="13" rx="2.800" class="a"/><circle cx="12" cy="15" r="2" class="c"/><path d="M11 15.500h2l.5 4.200h-3z" class="c"/></svg>Cyber</a>
+      <a href="/defence/" class="rail-link active" data-accent="defense" aria-current="page"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l9 3.300v6.900c0 5.700-3.700 9.800-9 11.800-5.300-2-9-6.100-9-11.800V4.300z" class="a"/><path d="M12 1l9 3.300v6.900c0 5.700-3.700 9.800-9 11.800z" class="b"/><path d="M7.700 11.700l3 3 5.600-5.800" class="line"/></svg>Defence</a>
+      <a href="/elections/" class="rail-link" data-accent="elections"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.200 1.500h9.600v11H7.200z" class="k-paper"/><path d="M9.500 6l1.800 1.800L14.700 4.300" class="tick"/><path d="M3.700 10.500h16.600l2 4.200H1.700z" class="b"/><rect x="1.700" y="13.200" width="20.600" height="9.500" rx="1.600" class="a"/><rect x="7" y="15.200" width="10" height="1.900" rx=".95" class="c"/></svg>Elections</a>
+      <a href="/#sources" class="rail-link" data-accent="sources"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5v14c0 2.200 4 3.900 9 3.900s9-1.700 9-3.900V5z" class="a"/><path d="M3 9.700c0 2.200 4 3.900 9 3.900s9-1.700 9-3.900M3 14.600c0 2.200 4 3.900 9 3.900s9-1.700 9-3.900" class="line thin"/><ellipse cx="12" cy="5" rx="9" ry="3.900" class="b"/></svg>Sources</a>
+      <a href="/#about" class="rail-link" data-accent="about"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.500" class="a"/><circle cx="12" cy="6.900" r="1.700" class="c"/><rect x="10.500" y="10.200" width="3" height="8" rx="1.300" class="c"/></svg>About</a>
+      <a href="/#support" class="rail-link" data-accent="support"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.500 10.300h1.700a4 4 0 0 1 0 8h-2.700v-2.400h2.500a1.600 1.600 0 0 0 0-3.200h-1.500z" class="b"/><path d="M2.300 8.700h15.200v7.100a5 5 0 0 1-5 5H7.300a5 5 0 0 1-5-5z" class="a"/><path d="M9.900 18l-3.200-3.100a1.950 1.950 0 0 1 2.800-2.700l.4.400.4-.4a1.950 1.950 0 0 1 2.800 2.700z" class="c"/><path d="M7 1.500c-1.200 1.400 1.200 2.700 0 4.500M12 1.500c-1.200 1.400 1.200 2.700 0 4.500" class="steam"/></svg>Support</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span>Theme</span>
+      <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+      <span class="theme-toggle-state" id="theme-state">dark</span>
+    </button>
+
+    <div class="rail-foot">
+      <div class="rail-clock" id="clock">--:--:--</div>
+      <div class="rail-fetch" id="last-fetch">awaiting data</div>
+      <p class="rail-disclaimer">
+        An independent project by
+        <a href="/#about">Stephen Stirling</a>. Not affiliated with, endorsed
+        by, or connected to any European Union institution.
+      </p>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+
+    <div class="ticker-wrap">
+    <div class="ticker" id="ticker" role="region" aria-label="Headline figures" tabindex="0">
+      <div class="ticker-empty">Connecting to data store&hellip;</div>
+    </div>
+    </div>
+
+    <div class="health" id="health" data-state="loading">
+      <button type="button" class="health-bar" id="health-toggle" aria-expanded="false" aria-controls="health-list">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span class="health-main" id="health-main">Checking data health&hellip;</span>
+        <span class="health-sub" id="health-sub"></span>
+        <span class="health-more" aria-hidden="true">Sources <span class="health-caret">&#9662;</span></span>
+      </button>
+      <div class="health-list" id="health-list" hidden></div>
+    </div>
+
+    <header class="masthead">
+      <p class="topic-home"><a href="/">European Data Project</a></p>
+      <h1 id="topic-title">NATO and European defence spending by country</h1>
+      <p class="standfirst">
+        Two clocks on the same subject. Official expenditure is accurate and
+          roughly a year late. News coverage moves immediately but proves nothing.
+          Shown together, the gap between them is the story.
+      </p>
+      <p class="byline">By <a href="/#about">Stephen Stirling</a></p>
+    </header>
+
+    <details class="legend" id="how-to-read">
+      <summary><h2 id="legend-title">How to read this site</h2> <span class="legend-hint">what the badges on panels mean</span></summary>
+      <p class="legend-key"><span class="legend-key-label">Key</span> What each badge means when it appears on a panel. These are examples, not alerts.</p>
+      <dl class="legend-grid">
+        <div data-tag="minimum">
+          <dt><span class="tag tag-minimum">verified minimum</span></dt>
+          <dd>A count confirmed case by case. The real total is at least this, and usually higher.</dd>
+        </div>
+        <div data-tag="estimate">
+          <dt><span class="tag tag-estimate">estimate</span></dt>
+          <dd>A figure its source calls an estimate or projection. Later editions may revise it.</dd>
+        </div>
+        <div data-tag="stale">
+          <dt><span class="panel-flag stale">stale</span></dt>
+          <dd>Newer data should exist by now, or its fetcher is failing. The panel says which, and when it last updated.</dd>
+        </div>
+        <div data-tag="media">
+          <dt><span class="tag tag-media">media attention</span></dt>
+          <dd>How much news coverage a topic got, not how many events happened. A spike means more reporting.</dd>
+        </div>
+      </dl>
+      <p class="legend-foot">Under every chart, the panel says what it measures and what it does not. Downloaded files carry the same notes.</p>
+    </details>
+
+    <section class="block" id="defense" data-accent="defense" data-topic-page aria-labelledby="topic-title">
+      
+      <div class="cx-head" id="baric">
+        <h3>Explosions at the Prva Iskra plant, Bari&#269;, Serbia</h3>
+        <p>Before dawn on 12 December 2026, a series of explosions destroyed the Prva Iskra explosives plant in Bari&#269;, about 30&nbsp;km south-west of Belgrade. The first blast was in a building used to dry explosives, and Serbia&rsquo;s seismological survey recorded more than ten detonations in about 15 minutes. The plant mainly recycled high explosives taken from old munitions. Bari&#269; was evacuated and Serbia declared three days of national mourning.</p>
+      </div>
+      <div class="grid grid-split">
+        <div class="panel" data-panel="defense_plant_blasts"><!-- seo:start --><h3 class="panel-title">Arms and explosives plant blast coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day that report an explosion at a factory, munitions plant or depot, in stories GDELT places in Europe.</p><p class="panel-caveat">Media attention, not incidents. The match is broad, so a blast at a chemical or other factory in Europe also counts. The casualty figures beside it come from Serbian authorities, not from this series.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+        <figure class="cx-chart" aria-labelledby="baric-title">
+          <h3 class="panel-title" id="baric-title">Deaths reported, by date</h3>
+          <p class="panel-src">Source: Serbian authorities, as reported on each date (Emergency Situations Sector via AP; Reuters; Government of Serbia)</p>
+          <ol class="cx-list">
+            <li><span class="cx-name">12 December<small>first official count</small></span><span class="cx-bar"><i style="width:69%"></i></span><span class="cx-val">11</span></li>
+            <li><span class="cx-name">13 December<small>two more bodies found</small></span><span class="cx-bar"><i style="width:81%"></i></span><span class="cx-val">13</span></li>
+            <li><span class="cx-name">18 December<small>state Emergency Response Team</small></span><span class="cx-bar"><i style="width:100%"></i></span><span class="cx-val">16</span></li>
+          </ol>
+          <p class="panel-caveat">A hand-compiled snapshot, not a data feed. The 16 dead are one firefighter and 15 others, among them a member of the Gendarmerie. Four further deaths were under investigation on 20 December and are not counted until autopsies link them to the blast. Reports between these dates gave 14.</p>
+        </figure>
+      </div>
+      <div class="cx-context">
+        <h3 class="panel-title">What is and is not known</h3>
+        <ul>
+          <li><strong>Injuries.</strong> The prime minister said 1,772 people had sought medical help. About 240 were still in hospital on 13 December, 43 of them children. On 18 December the government said 48 people had been pulled from the rubble. Other early counts were lower, from about 1,300 upward.</li>
+          <li><strong>Cause.</strong> Not established. The defence minister said sabotage was not ruled out. Serbia&rsquo;s organised-crime prosecutors lead the investigation and say all options remain open. A Eurojust team is helping compare the blast with suspected sabotage elsewhere in Europe, and the EU, the UK and the US are assisting with forensics.</li>
+          <li><strong>Attribution.</strong> The New York Times reported, citing unnamed US officials, that US intelligence believes Russian military intelligence (the GRU) was responsible. Russia denies any role and Serbian officials have not commented. No investigating authority has named a culprit.</li>
+          <li><strong>Context.</strong> Days later an explosion hit a factory of the defence manufacturer KNDS in Colleferro, Italy. Prva Iskra had an earlier explosion in 2006 that killed three workers.</li>
+          <li><strong>Reading the coverage chart.</strong> The series is new and is rebuilt from GDELT&rsquo;s 15-minute files, so it can take a day to fill back to 12 December and may look sparse at first.</li>
+        </ul>
+        <p class="panel-caveat">Figures as reported up to 20 December 2026; they may be revised. Sources: <a href="https://www.srbija.gov.rs/vest/en/292305/death-toll-at-16-in-prva-iskra-factory-explosion-in-baric.php" rel="noopener">Government of Serbia</a>, <a href="https://www.euronews.com/2026/12/12/major-explosion-in-serbia-hundreds-injured-village-evacuated" rel="noopener">Euronews</a>, <a href="https://brusselssignal.eu/2026/12/serbia-weighs-sabotage-after-deadly-blasts-at-explosives-plant-near-belgrade/" rel="noopener">Brussels Signal</a>, <a href="https://www.dailymaverick.co.za/article/2026-12-13-corrected-update-6-death-toll-from-serbian-blasts-rises-to-13-government-seeks-cause/" rel="noopener">Reuters via Daily Maverick</a>, <a href="https://b92.net/english/society/295235/four-more-people-die-authorities-investigating-whether-they-were-victims-of-the-baric-tragedy/vest" rel="noopener">B92</a>, <a href="https://eualive.net/baric-factory-explosion-aftermath-eurojust-team-arrives-in-serbia/" rel="noopener">EU Alive</a>, <a href="https://www.aljazeera.com/news/2026/12/14/serbia-blast-is-latest-at-a-european-arms-factory-whats-going-on" rel="noopener">Al Jazeera</a>, <a href="https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions" rel="noopener">Wikipedia</a>.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="defense_spend"><!-- seo:start --><h3 class="panel-title">Defence expenditure</h3><p class="panel-src">Source: Eurostat (gov_10a_exp, COFOG GF02)</p><p class="panel-measures">General government spending on defence as a share of GDP.</p><p class="panel-caveat">Annual and lagging — typically a year or more behind. Uses the COFOG definition, which differs from NATO&#x27;s, so figures will not match NATO published numbers. Shows the EU27 aggregate; if Eurostat stops publishing that geo code this panel goes empty rather than silently averaging countries.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="defense_news"><!-- seo:start --><h3 class="panel-title">Defence spending coverage</h3><p class="panel-src">Source: GDELT (GKG)</p><p class="panel-measures">Share of English-language news headlines GDELT saw each day about European or NATO defence spending.</p><p class="panel-caveat">Media attention, not budget movement. Leads the official figures above by a year or more, which is the point of showing both.</p><p class="panel-cadence">Updates: every 15 minutes</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="nato_spend"><!-- seo:start --><h3 class="panel-title">NATO members&#x27; defence spending</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">Each ally&#x27;s core defence spending as a share of GDP in 2026, on NATO&#x27;s own definition. Dotted lines mark the long-standing 2% guideline and the 3.5% core-defence share of the 5% by 2035 commitment made in 2025.</p><p class="panel-caveat">2025 and 2026 are NATO&#x27;s estimates from July 2026, and the next edition will revise them. This is core defence spending only: the extra 1.5% of GDP for defence- and security-related investment in the 5% pledge is not included. The 3.5% target is a 2035 goal, not a current threshold. NATO definitions differ from Eurostat&#x27;s, so these will not match the EU series.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="nato_trend"><!-- seo:start --><h3 class="panel-title">Defence spending since 2014</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">Core defence spending as a share of GDP, 2014 to 2026, for the European and Canadian allies together, the United States, Germany and Poland.</p><p class="panel-caveat">2025 and 2026 are estimates. Aggregates include members from the year they joined (Finland 2023, Sweden 2024). A share of GDP can rise because spending grew or because the economy shrank.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="nato_equipment"><!-- seo:start --><h3 class="panel-title">Equipment share of defence spending</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">The share of each ally&#x27;s defence budget spent on major equipment and the research and development tied to it. NATO&#x27;s guideline is at least 20%.</p><p class="panel-caveat">Single-year shares swing with large purchases, so one high year does not show a lasting shift. Estimates for 2026, from NATO&#x27;s July 2026 report.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="nato_per_capita"><!-- seo:start --><h3 class="panel-title">Defence spending per person</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">Core defence spending divided by population, in constant 2021 US dollars, for 2026.</p><p class="panel-caveat">Constant dollars at 2021 prices and exchange rates, so the figures are lower than today&#x27;s money and compare countries fairly rather than showing current budgets. 2026 values are estimates.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="nato_movers"><!-- seo:start --><h3 class="panel-title">Biggest increases since 2014</h3><p class="panel-src">Source: NATO, Defence Investment of NATO Countries (July 2026)</p><p class="panel-measures">How many percentage points of GDP each ally&#x27;s defence spending rose between 2014 and 2026.</p><p class="panel-caveat">A change in share, not in money. Countries that started from a low base show large jumps for modest budgets, and the 2026 end point is an estimate.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel" data-panel="sipri_spend"><!-- seo:start --><h3 class="panel-title">Military spending, latest year (SIPRI)</h3><p class="panel-src">Source: SIPRI Military Expenditure Database, via Our World in Data</p><p class="panel-measures">Military spending as a share of GDP in 2025 for European countries, the United States, Canada and Russia, on SIPRI&#x27;s definition. Ukraine, at about 40% of GDP, is left out so the scale stays readable.</p><p class="panel-caveat">SIPRI counts more than NATO does, such as paramilitary forces, and uses its own GDP figures, so allies&#x27; shares will differ from the NATO charts above. Russia&#x27;s figure is SIPRI&#x27;s estimate.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+        <div class="panel" data-panel="sipri_trend"><!-- seo:start --><h3 class="panel-title">Military spending since 2000 (SIPRI)</h3><p class="panel-src">Source: SIPRI Military Expenditure Database, via Our World in Data</p><p class="panel-measures">Military spending as a share of GDP since 2000 for Russia, the United States, Poland, the United Kingdom, France and Germany.</p><p class="panel-caveat">A share of GDP can rise because spending grew or because the economy shrank. SIPRI revises earlier years when new data arrives.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="panel" data-panel="sipri_gap"><!-- seo:start --><h3 class="panel-title">Distance to the 3.5% target</h3><p class="panel-src">Source: SIPRI Military Expenditure Database, via Our World in Data</p><p class="panel-measures">How many percentage points of GDP each NATO member would have to add to reach the 3.5% core-defence target agreed in 2025, from SIPRI&#x27;s 2025 spending. The twenty biggest gaps are shown; members already at 3.5% have none.</p><p class="panel-caveat">The target is for 2035, and NATO counts spending on its own definition, not SIPRI&#x27;s, so a member can sit nearer or further than shown. A gap in points of GDP is not a gap in money: the same points are a far larger sum for a big economy than for a small one.</p><p class="panel-cadence">Updates: annual</p><!-- seo:end --></div>
+      </div>
+      <div class="grid grid-1">
+        <div class="feed" data-feed="defense"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- plotly-basic, not the full bundle. This dashboard draws only scatter and
+     bar traces, and the slim build covers both: 0.39 MB gzipped against
+     1.33 MB for the full build — 70% off the largest asset on the page, which
+     matters a great deal when the origin is a home upload link. Verified
+     rendering identically, dual y-axes and layout images included.
+     If you ever add a map, 3D, or statistical trace type, this is the line
+     that will make it silently fail to render — switch back to plotly.min.js.
+     Served locally, not from a CDN: cdnjs does not host plotly's partial
+     bundles, only the full plotly.min.js, so the CDN path 404s. Self-hosting
+     also removes a third-party dependency and survives ad blockers. -->
+
+<div class="consent" id="consent" role="dialog" aria-modal="false"
+     aria-labelledby="consent-title" hidden>
+  <div class="consent-body">
+    <p class="consent-text" id="consent-title">
+      This site can use Google Analytics to count visits. It sets cookies and
+      sends data to Google. Nothing is loaded until you choose, and declining
+      leaves the site fully working.
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="consent-decline">Decline</button>
+      <button type="button" class="consent-btn primary" id="consent-accept">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script src="/plotly-basic.min.js?v=4.4.0"></script>
+<script src="/app.js?v=20261223c"></script>
+</body>
+</html>

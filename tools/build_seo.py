@@ -31,9 +31,14 @@ import re
 import sys
 import types
 
+from topics import TOPICS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API_DIR = os.path.join(ROOT, "api")
 INDEX = os.path.join(ROOT, "web", "index.html")
+# Topic pages are plain static files, so unlike index.html their address is
+# written in here. Set SITE_URL when building them for another domain.
+SITE_URL = os.environ.get("SITE_URL", "https://eudataproject.com").rstrip("/")
 
 MARK_START = "<!-- seo:start -->"
 MARK_END = "<!-- seo:end -->"
@@ -89,8 +94,8 @@ def _section_of(src: str, name: str) -> str | None:
     return m.group(1) if m else None
 
 
-def dataset_ld(panels: dict, src: str) -> str:
-    """One schema.org Dataset per downloadable panel, so each can be found on
+def dataset_ld(panels: dict, src: str, section: str) -> tuple[str, int]:
+    """For one topic page: one schema.org Dataset per downloadable panel, so each can be found on
     its own in Google Dataset Search. Every entry points at the panel's own
     CSV and JSON export, which carry the same source and caveat notes."""
     import json
@@ -103,13 +108,15 @@ def dataset_ld(panels: dict, src: str) -> str:
         desc = " ".join(x for x in (spec.get("measures"), spec.get("caveat")) if x)
         if len(desc) < 50:
             continue    # Google ignores Dataset entries with a thinner description
-        tab = _section_of(src, name)
+        if _section_of(src, name) != section:
+            continue
+        page = f"__SITE_URL__/{TOPICS[section]['slug']}/"
         entry = {
             "@type": "Dataset",
-            "@id": f"__SITE_URL__/#dataset-{name}",
+            "@id": f"{page}#dataset-{name}",
             "name": title,
             "description": " ".join(desc.split()),
-            "url": f"__SITE_URL__/#{tab}" if tab else "__SITE_URL__/",
+            "url": page,
             "isAccessibleForFree": True,
             "isPartOf": {"@id": "__SITE_URL__/#dataset"},
             "creator": {"@type": "Person", "name": "Stephen Stirling",
@@ -129,16 +136,104 @@ def dataset_ld(panels: dict, src: str) -> str:
     return f'{LD_START}\n<script type="application/ld+json">\n{body}\n</script>\n{LD_END}', len(graph)
 
 
+def _sub(pattern: str, repl: str, text: str, count: int = 1) -> str:
+    """re.sub that fails loudly, so a change to index.html cannot quietly
+    produce a broken topic page."""
+    out, n = re.subn(pattern, lambda _: repl, text, count=count, flags=re.S)
+    if not n:
+        raise SystemExit(f"build_seo: nothing in index.html matches {pattern!r}")
+    return out
+
+
+def topic_page(src: str, panels: dict, section: str) -> str:
+    """A page of its own for one tab, cut from index.html so the two share
+    their markup, styles and script."""
+    import json
+    t = TOPICS[section]
+    e = html.escape
+    url = f"__SITE_URL__/{t['slug']}/"
+
+    body = re.search(r'<section class="block" id="' + section + r'"(.*?)</section>', src, re.S).group(0)
+    intro = re.search(r'<p class="block-intro">(.*?)</p>', body, re.S).group(1).strip()
+    body = _sub(r'<div class="block-head">.*?</div>', "", body)
+    body = _sub(r' role="tabpanel" hidden', ' data-topic-page aria-labelledby="topic-title"', body)
+
+    # Drop every section, then put this one back where the first was.
+    first = src.index('<section class="block"')
+    last = src.rindex("</section>") + len("</section>")
+    page = src[:first] + body + src[last:]
+
+    page = _sub(r"<title>.*?</title>", f"<title>{e(t['title'])}</title>", page)
+    page = _sub(r'<meta name="description" content="[^"]*">',
+                f'<meta name="description" content="{e(t["description"])}">', page)
+    page = _sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', page)
+    page = _sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', page)
+    for tag in ('property="og:title"', 'name="twitter:title"'):
+        page = _sub(rf'<meta {tag} content="[^"]*">', f'<meta {tag} content="{e(t["title"])}">', page)
+    for tag in ('property="og:description"', 'name="twitter:description"'):
+        page = _sub(rf'<meta {tag} content="[^"]*">', f'<meta {tag} content="{e(t["description"])}">', page)
+
+    # Site-wide structured data stays on the home page; this page describes
+    # itself, its place in the site and its own datasets.
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "url": url, "name": t["title"], "description": t["description"],
+         "inLanguage": "en-GB", "isPartOf": {"@id": "__SITE_URL__/#website"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "European Data Project", "item": "__SITE_URL__/"},
+            {"@type": "ListItem", "position": 2, "name": t["h1"], "item": url}]}]}
+    datasets, _ = dataset_ld(panels, src, section)
+    page = _sub(r'<script type="application/ld\+json">.*?</script>',
+                '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=1)
+                + "\n</script>\n" + datasets, page)
+
+    # Analytics need an ID that only the entrypoint knows, and the page's
+    # security policy allows inline scripts by the home page's hashes. So the
+    # consent block goes, and app.js then leaves analytics off.
+    page = _sub(r"<script>\s*// Google Consent Mode.*?</script>\n", "", page)
+
+    page = _sub(r'<header class="masthead">.*?</header>', f"""<header class="masthead">
+      <p class="topic-home"><a href="/">European Data Project</a></p>
+      <h1 id="topic-title">{e(t['h1'])}</h1>
+      <p class="standfirst">
+        {intro}
+      </p>
+      <p class="byline">By <a href="/#about">Stephen Stirling</a></p>
+    </header>""", page)
+
+    # The menu is a set of tabs on the home page and plain links here.
+    page = _sub(r' role="tablist" aria-label="Categories" aria-orientation="vertical"', ' aria-label="Categories"', page)
+    page = re.sub(r' role="tab"\s+aria-controls="([^"]+)" aria-selected="false"',
+                  lambda m: ' aria-current="page"' if m.group(1) == section else "", page)
+    page = page.replace(f'class="rail-link" data-accent="{section}"',
+                        f'class="rail-link active" data-accent="{section}"', 1)
+    page = page.replace('<a class="rail-mark" href="#ukraine"', '<a class="rail-mark" href="/"')
+    page = re.sub(r'href="#(?!main")', 'href="/#', page)
+    page = re.sub(r'(href|src)="(?!https?:|/|#|__SITE_URL__|mailto:)', r'\1="/', page)
+    return page.replace("__SITE_URL__", SITE_URL)
+
+
+def write_topics(src: str, panels: dict) -> None:
+    urls = []
+    for section, t in TOPICS.items():
+        folder = os.path.join(ROOT, "web", t["slug"])
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(topic_page(src, panels, section))
+        urls.append(f"  <url><loc>{SITE_URL}/{t['slug']}/</loc></url>")
+    with open(os.path.join(ROOT, "web", "sitemap-topics.xml"), "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                 + "\n".join(urls) + "\n</urlset>\n")
+    print(f"wrote {len(TOPICS)} topic pages and web/sitemap-topics.xml")
+
+
 def main() -> int:
     panels = load_panels()
     src = open(INDEX, encoding="utf-8").read()
 
-    block, n_ld = dataset_ld(panels, src)
-    if LD_START in src:
-        src = re.sub(re.escape(LD_START) + r".*?" + re.escape(LD_END), lambda m: block, src, flags=re.S)
-    else:
-        src = src.replace("</head>", block + "\n</head>", 1)
-    print(f"wrote {n_ld} per-panel Dataset entries")
+    # Per-chart Dataset entries live on the topic pages. The home page keeps the
+    # one entry that describes the whole collection.
+    src = re.sub(re.escape(LD_START) + r".*?" + re.escape(LD_END) + r"\n?", "", src, flags=re.S)
 
     written = 0
     for name, spec in panels.items():
@@ -155,6 +250,7 @@ def main() -> int:
         written += 1
 
     open(INDEX, "w", encoding="utf-8").write(src)
+    write_topics(src, panels)
     print(f"injected static content for {written}/{len(panels)} panels into web/index.html")
     return 0
 

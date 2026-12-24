@@ -14,8 +14,16 @@ RUN chmod +x /usr/local/bin/tls-entrypoint.sh /usr/local/bin/csp-hashes.sh
 # rebuild. index.html here is the TEMPLATE — the entrypoint renders it with
 # SITE_URL substituted into /run/generated/index.html.
 COPY index.html style.css app.js /srv/static/
-COPY favicon.svg favicon-16.png favicon-32.png apple-touch-icon.png og-image.png gasmap-sat.jpg gasmap-inset.jpg gasmap-sat-hi.jpg /srv/static/
+COPY favicon.svg favicon-16.png favicon-32.png favicon-48.png favicon-192.png sitemap-topics.xml apple-touch-icon.png og-image.png gasmap-sat.jpg gasmap-inset.jpg gasmap-sat-hi.jpg /srv/static/
 COPY flags/ /srv/static/flags/
 COPY badges/ /srv/static/badges/
+COPY ukraine/ /srv/static/ukraine/
+COPY accession/ /srv/static/accession/
+COPY energy/ /srv/static/energy/
+COPY conflict/ /srv/static/conflict/
+COPY migration/ /srv/static/migration/
+COPY cyber/ /srv/static/cyber/
+COPY defence/ /srv/static/defence/
+COPY elections/ /srv/static/elections/
 
 ENTRYPOINT ["/usr/local/bin/tls-entrypoint.sh"]

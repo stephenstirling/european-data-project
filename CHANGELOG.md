@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Each topic now has its own page, such as `/energy/` and `/accession/`, with
+  the same live charts, so search engines can list them separately. They are
+  built from `web/index.html` by `tools/build_seo.py` and listed in
+  `sitemap-topics.xml`.
+- Clearer home page title and description, and larger icons.
+- A flag image that fails to load is hidden again; the security policy had been
+  blocking the handler.
+- Newer test tools: pytest 9.2, ruff 0.17, bandit 1.9 and httpx 0.29, and the
+  current GitHub Actions.
 - Accessibility, meeting WCAG 2.2 AA by our own assessment: a data table under every chart, chart
   toolbars and legends that work from the keyboard, a pause button for moving
   maps, a skip link, real headings on panels and stronger text contrast.

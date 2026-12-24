@@ -486,10 +486,14 @@ function flagImg(code, label) {
   if (stem.length !== 2) return '';
   // alt is empty and aria-hidden set: the country code sits next to it as
   // text, so announcing the flag twice would just be noise.
-  return `<img class="flag" src="flags/${stem}.png?v=2" alt="" aria-hidden="true"
-                width="18" height="13" loading="lazy"
-                onerror="this.style.display='none'">`;
+  return `<img class="flag" src="/flags/${stem}.png?v=2" alt="" aria-hidden="true"
+                width="18" height="13" loading="lazy">`;
 }
+// Hide a flag that fails to load. A listener, because the security policy
+// blocks inline handlers. Image errors don't bubble, hence the capture.
+document.addEventListener('error', e => {
+  if (e.target instanceof HTMLImageElement && e.target.classList.contains('flag')) e.target.style.display = 'none';
+}, true);
 
 const nf = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
 
@@ -899,7 +903,8 @@ const Router = {
       history.pushState(null, '', '#' + target.id);
     }
     const heading = target.querySelector('h2');
-    if (heading) document.title = `${heading.textContent.trim()} | European Data Project`;
+    // With no hash the page keeps its own title, which is what search engines read.
+    if (heading && location.hash) document.title = `${heading.textContent.trim()} | European Data Project`;
     this.renderTab(target);
     // Scroll the content back to the top; otherwise switching from a long tab
     // to a short one leaves the reader mid-page looking at nothing.
@@ -919,7 +924,7 @@ const Router = {
   // On a theme change only already-rendered panels need redrawing; the rest
   // will pick up the new theme when their tab is first opened.
   rerenderVisible() {
-    const open = document.querySelector('.block[role="tabpanel"]:not([hidden])');
+    const open = document.querySelector('.block:not([hidden])');
     if (open) open.querySelectorAll('.panel').forEach(renderPanel);
     // Panels in other tabs are dropped from the rendered set so they rebuild
     // in the new theme when next shown.
@@ -932,8 +937,20 @@ const Router = {
   },
 
   init() {
+    // A topic page (/energy/) holds one section and plain links, so no tabs.
+    const topic = document.querySelector('[data-topic-page]');
+    if (topic) {
+      const here = document.querySelector('.rail-link.active');
+      const nav = here && here.closest('.rail-nav');
+      // On a phone the menu is a sideways strip, so bring this topic into view.
+      if (nav) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
+      this.renderTab(topic);
+      return;
+    }
     this.tabs().forEach(a => {
       a.addEventListener('click', e => {
+        // The link is the topic's own page, so opening it in a new tab works.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         this.activate(a.getAttribute('aria-controls'), { push: true });
       });

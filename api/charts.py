@@ -79,7 +79,7 @@ def flag_src(code: str | None) -> str | None:
         return None
     code = code.strip()
     stem = FLAG_ALIASES.get(code.upper(), code.lower())
-    return f"flags/{stem}.png?v=2" if len(stem) == 2 else None
+    return f"/flags/{stem}.png?v=2" if len(stem) == 2 else None
 
 
 THEMES = {

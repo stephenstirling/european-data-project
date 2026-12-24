@@ -939,6 +939,9 @@ html:has(.consent:not([hidden])) { scroll-padding-bottom: 170px; }
 
 
 /* --------------------------------------------------------------- about --- */
+.topic-home { margin: 0 0 8px; font-size: 13px; }
+.topic-home a { color: var(--dim); }
+.topic-home a:hover { color: var(--amber); }
 .byline {
   margin: 14px 0 0; font-size: 13px; color: var(--dim); letter-spacing: 0.02em;
 }
