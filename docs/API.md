@@ -25,8 +25,8 @@ skips with `comment="#"`.
 
 | Route | Parameters | Returns |
 |---|---|---|
-| `/api/metrics` | `category`, `metric_name`, `country`, `since`, `limit` (default 1000) | Values over a period, oldest first |
-| `/api/events` | `category`, `country`, `since` (default 30 days ago), `limit` (default 200), `upcoming` (default `false`) | Dated events, newest first; with `upcoming=true`, future ones, soonest first |
+| `/api/metrics` | `category`, `metric_name`, `country`, `since`, `limit` (default 1000, at most 5000) | Values over a period, oldest first |
+| `/api/events` | `category`, `country`, `since` (default 30 days ago), `limit` (default 200, at most 500), `upcoming` (default `false`) | Dated events, newest first; with `upcoming=true`, future ones, soonest first |
 | `/api/stats` | none | Headline figures and their change from the period before |
 | `/api/summary` | none | Events per category in the last 7 days, and the last fetch time |
 

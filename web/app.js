@@ -294,7 +294,11 @@ function makeChartAccessible(gd) {
 const TABLE_MAX_ROWS = 400;
 const COLUMN_NAMES = { period_start: 'Period', plotted_value: 'Plotted value', country_code: 'Code',
                        x_value: 'x', y_value: 'y' };
+// Text from the API goes through this before it is put into the page. Some of
+// it, such as news headlines, was written by other sites.
 const esc = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+// Only ordinary web links are followed.
+const safeUrl = u => (/^https?:\/\//i.test(u || '') ? esc(u) : '');
 
 function setupDataTable(el, name, title) {
   const box = el.querySelector('.panel-table');
@@ -483,7 +487,7 @@ const FLAG_ALIASES = { EL: 'gr', UK: 'gb', EU: 'eu', EU27_2020: 'eu',
 function flagImg(code, label) {
   if (!code) return '';
   const stem = FLAG_ALIASES[code.toUpperCase()] || code.toLowerCase();
-  if (stem.length !== 2) return '';
+  if (!/^[a-z]{2}$/.test(stem)) return '';
   // alt is empty and aria-hidden set: the country code sits next to it as
   // text, so announcing the flag twice would just be noise.
   return `<img class="flag" src="/flags/${stem}.png?v=2" alt="" aria-hidden="true"
@@ -553,15 +557,15 @@ async function renderTicker() {
       const hasValue = s.value !== null && s.value !== undefined;
       const delta = s.change_pct === null || s.change_pct === undefined
         ? ''
-        : `<span class="tick-delta ${s.direction}">${s.change_pct >= 0 ? '+' : ''}${s.change_pct.toFixed(1)}%</span>`;
+        : `<span class="tick-delta ${esc(s.direction)}">${s.change_pct >= 0 ? '+' : ''}${s.change_pct.toFixed(1)}%</span>`;
       return `
         <div class="tick">
-          <div class="tick-label">${s.label}</div>
+          <div class="tick-label">${esc(s.label)}</div>
           <div class="tick-row">
             <span class="tick-value${hasValue ? '' : ' na'}">${hasValue ? fmtValue(s.value) : 'no data'}</span>
             ${delta}
           </div>
-          <div class="tick-meta">${s.source}${s.period ? ' · ' + fmtPeriod(s.period) : ''}</div>
+          <div class="tick-meta">${esc(s.source)}${s.period ? ' · ' + fmtPeriod(s.period) : ''}</div>
         </div>`;
     }).join('');
 
@@ -591,19 +595,19 @@ function gasReadingsHTML(rows) {
   };
   const cards = rows.map(r => {
     if (r.flow == null) {
-      return `<div class="gas-card none"><div class="gas-card-name">${r.label}</div>
+      return `<div class="gas-card none"><div class="gas-card-name">${esc(r.label)}</div>
         <div class="gas-card-val">&mdash;<span> GWh/day</span></div>
         <div class="gas-card-meta">No telemetry</div></div>`;
     }
     const pct = r.cap ? Math.min(100, Math.round(r.flow / r.cap * 100)) : null;
     return `<div class="gas-card">
-      <div class="gas-card-name">${r.label}</div>
-      <div class="gas-card-route">${r.route}</div>
+      <div class="gas-card-name">${esc(r.label)}</div>
+      <div class="gas-card-route">${esc(r.route)}</div>
       <div class="gas-card-val">${Math.round(r.flow)}<span> GWh/day</span></div>
       ${pct == null ? '' : `<div class="gas-card-meta">Capacity ${Math.round(r.cap)} GWh/day &middot; ${pct}% in use</div>
         <div class="gas-bar" role="img" aria-label="${pct}% of capacity in use"><i style="width:${pct}%"></i></div>`}
       ${spark(r.series)}
-      <div class="gas-card-meta">Gas day ${r.date}${r.series && r.series.length > 1 ? ' &middot; last 30 days' : ''}</div>
+      <div class="gas-card-meta">Gas day ${esc(r.date)}${r.series && r.series.length > 1 ? ' &middot; last 30 days' : ''}</div>
     </div>`;
   }).join('');
   return `<div class="gas-readings">${cards}</div>`;
@@ -626,7 +630,7 @@ function tagsHTML(tags) {
 function downloadHTML(panel, title) {
   const base = `${API}/api/export/${encodeURIComponent(panel)}`;
   return `<details class="panel-dl">
-    <summary aria-label="Download the data behind ${title.replace(/"/g, '&quot;')}">Download</summary>
+    <summary aria-label="Download the data behind ${esc(title)}">Download</summary>
     <div class="panel-dl-menu">
       <a href="${base}?format=csv" download>CSV</a>
       <a href="${base}?format=json" download>JSON</a>
@@ -700,13 +704,13 @@ async function renderHealth() {
           <th scope="col">Last successful fetch</th><th scope="col">Newest data</th></tr></thead>
         <tbody>${h.sources.map(s => `
           <tr class="${s.state}">
-            <th scope="row">${s.label}</th>
-            <td><span class="panel-flag ${s.state === 'ok' ? 'ok' : (s.state === 'stale' || s.state === 'idle' ? 'stale' : s.state === 'error' ? 'error' : 'inactive')}">${HEALTH_LABELS[s.state] || s.state}</span></td>
+            <th scope="row">${esc(s.label)}</th>
+            <td><span class="panel-flag ${s.state === 'ok' ? 'ok' : (s.state === 'stale' || s.state === 'idle' ? 'stale' : s.state === 'error' ? 'error' : 'inactive')}">${HEALTH_LABELS[s.state] || esc(s.state)}</span></td>
             <td>${s.last_success ? `${ago(s.last_success)}<span class="health-abs"> · ${new Date(s.last_success).toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })}</span>` : '&mdash;'}</td>
             <td>${s.newest_data ? fmtDay(s.newest_data) : '&mdash;'}</td>
           </tr>
-          ${s.note && s.state !== 'inactive' ? `<tr class="health-note ${s.state}"><td colspan="4">${s.note}${
-            s.affected_panels.length ? ' Affects: ' + s.affected_panels.join('; ') + '.' : ''}</td></tr>` : ''}`).join('')}
+          ${s.note && s.state !== 'inactive' ? `<tr class="health-note ${s.state}"><td colspan="4">${esc(s.note)}${
+            s.affected_panels.length ? ' Affects: ' + esc(s.affected_panels.join('; ')) + '.' : ''}</td></tr>` : ''}`).join('')}
         </tbody>
       </table>
       <p class="health-foot">A source is stale when its fetcher is failing or idle, or when its newest data is older than that series&rsquo;s own schedule allows. Annual series are not flagged for being a few months old. Sources that are not set up are listed but not counted. Updated ${ago(h.generated_at)}; the fetcher runs about every 30 minutes.</p>`;
@@ -755,26 +759,26 @@ async function renderPanel(el) {
           : ''}">${FLAG_LABELS[f.state] || f.state}</span>`
       : '';
     const freshnote = flagged && f.note
-      ? `<p class="panel-freshnote ${f.state}">${f.note}${
+      ? `<p class="panel-freshnote ${esc(f.state)}">${esc(f.note)}${
             f.last_success ? ` Last successful fetch ${fmtDay(f.last_success)}.` : ''}</p>`
       : '';
 
     el.innerHTML = `
       <div class="panel-head${flagged ? ' flagged' : ''}">
-        <div class="panel-title-row"><h3 class="panel-title">${c.title || name}</h3>${flag}${tagsHTML(c.tags)}</div>
+        <div class="panel-title-row"><h3 class="panel-title">${esc(c.title || name)}</h3>${flag}${tagsHTML(c.tags)}</div>
         <span class="panel-head-r">
-          <span class="panel-src">${c.source || ''}</span>
+          <span class="panel-src">${esc(c.source || '')}</span>
           ${c.downloadable ? downloadHTML(name, c.title || name) : ''}
         </span>
       </div>
       <div class="panel-chart"></div>
       ${Array.isArray(c.readings) ? gasReadingsHTML(c.readings) : ''}
-      ${c.downloadable ? `<details class="panel-table"><summary>Show data as a table<span class="sr-only">: ${c.title || name}</span></summary><div class="panel-table-body" aria-live="polite"></div></details>` : ''}
+      ${c.downloadable ? `<details class="panel-table"><summary>Show data as a table<span class="sr-only">: ${esc(c.title || name)}</span></summary><div class="panel-table-body" aria-live="polite"></div></details>` : ''}
       <div class="panel-context">
         ${freshnote}
-        ${c.measures ? `<p class="panel-measures">${c.measures}</p>` : ''}
-        ${c.caveat ? `<p class="panel-caveat">${c.caveat}</p>` : ''}
-        ${c.cadence ? `<div class="panel-cadence">Updates: ${c.cadence.toLowerCase()}</div>` : ''}
+        ${c.measures ? `<p class="panel-measures">${esc(c.measures)}</p>` : ''}
+        ${c.caveat ? `<p class="panel-caveat">${esc(c.caveat)}</p>` : ''}
+        ${c.cadence ? `<div class="panel-cadence">Updates: ${esc(c.cadence.toLowerCase())}</div>` : ''}
       </div>`;
 
     const chartEl = el.querySelector('.panel-chart');
@@ -820,7 +824,7 @@ async function renderPanel(el) {
     chartEl.on('plotly_afterplot', () => makeChartAccessible(chartEl));
     setupDataTable(el, name, c.title || name);
   } catch (err) {
-    el.innerHTML = `<div class="panel-head"><h3 class="panel-title">${name}</h3></div>
+    el.innerHTML = `<div class="panel-head"><h3 class="panel-title">${esc(name)}</h3></div>
                      <div class="panel-error">Chart unavailable.</div>`;
     console.error(`panel ${name}:`, err);
   }
@@ -857,12 +861,13 @@ async function renderFeed(el) {
       // Results rows carry a one-line outcome and, where the source gives it,
       // turnout; other feeds have neither and render as before.
       const meta = r.metadata || {};
-      const turnout = meta.turnout != null ? ` <span class="feed-turnout">Turnout ${meta.turnout}%</span>` : '';
-      const desc = r.description ? `<div class="feed-desc">${r.description}${turnout}</div>` : '';
-      const inner = `<div class="feed-time">${fmtDay(r.event_date)}${r.country ? ' ' + flagImg(r.country) + ' ' + r.country : ''}</div>
-                      <div class="feed-title">${r.title || 'Untitled report'}</div>${desc}`;
-      return r.url
-        ? `<a class="feed-item" href="${r.url}" target="_blank" rel="noopener">${inner}<span class="sr-only"> (opens in a new tab)</span></a>`
+      const turnout = meta.turnout != null ? ` <span class="feed-turnout">Turnout ${esc(meta.turnout)}%</span>` : '';
+      const desc = r.description ? `<div class="feed-desc">${esc(r.description)}${turnout}</div>` : '';
+      const inner = `<div class="feed-time">${fmtDay(r.event_date)}${r.country ? ' ' + flagImg(r.country) + ' ' + esc(r.country) : ''}</div>
+                      <div class="feed-title">${esc(r.title || 'Untitled report')}</div>${desc}`;
+      const url = safeUrl(r.url);
+      return url
+        ? `<a class="feed-item" href="${url}" target="_blank" rel="noopener">${inner}<span class="sr-only"> (opens in a new tab)</span></a>`
         : `<div class="feed-item">${inner}</div>`;
     }).join('');
   } catch (err) {

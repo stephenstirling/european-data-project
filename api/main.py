@@ -15,11 +15,11 @@ import io
 import json
 import os
 from datetime import date, datetime, timedelta, timezone
-from typing import Optional
+from typing import Annotated, Optional
 
 import psycopg2
 import psycopg2.extras
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -1626,9 +1626,14 @@ def stats():
     return out
 
 
+# Text filters: short, and without the null character PostgreSQL rejects. Values
+# always reach the database as parameters, never as part of the SQL.
+Filter = Annotated[Optional[str], Query(max_length=100, pattern=r"^[^\x00]*$")]
+
+
 @app.get("/api/events")
-def events(category: Optional[str] = None, country: Optional[str] = None,
-            since: Optional[date] = None, limit: int = 200, upcoming: bool = False):
+def events(category: Filter = None, country: Filter = None,
+            since: Optional[date] = None, limit: int = Query(200, ge=1, le=500), upcoming: bool = False):
     # upcoming=true lists what is still ahead, soonest first (the elections
     # calendar); otherwise the newest events first, as every other feed wants.
     since = date.today() if upcoming else (since or (date.today() - timedelta(days=30)))
@@ -1652,9 +1657,9 @@ def events(category: Optional[str] = None, country: Optional[str] = None,
 
 
 @app.get("/api/metrics")
-def metrics(category: Optional[str] = None, metric_name: Optional[str] = None,
-             country: Optional[str] = None, since: Optional[date] = None,
-             limit: int = 1000):
+def metrics(category: Filter = None, metric_name: Filter = None,
+             country: Filter = None, since: Optional[date] = None,
+             limit: int = Query(1000, ge=1, le=5000)):
     clauses, params = [], []
     for col, val in (("category", category), ("metric_name", metric_name), ("country", country)):
         if val:

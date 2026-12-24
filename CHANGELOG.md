@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Security: text from outside sources, such as news headlines, is now escaped
+  before it goes into the page, and only `http` and `https` links are followed.
+  A crafted headline could have added markup to the page. The content security
+  policy already stopped it from running scripts.
+- `/api/metrics` and `/api/events` now cap `limit` at 5000 and 500 rows.
 - Each topic now has its own page, such as `/energy/` and `/accession/`, with
   the same live charts, so search engines can list them separately. They are
   built from `web/index.html` by `tools/build_seo.py` and listed in
