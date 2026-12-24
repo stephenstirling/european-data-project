@@ -258,18 +258,18 @@ PANELS = {
         "series": {"Germany": "power_dayahead_eur_mwh|DE",
                    "France": "power_dayahead_eur_mwh|FR",
                    "Italy (North)": "power_dayahead_eur_mwh|IT",
-                   "Spain": "power_dayahead_eur_mwh|ES",
+                   "Netherlands": "power_dayahead_eur_mwh|NL",
                    "Poland": "power_dayahead_eur_mwh|PL",
                    "Hungary": "power_dayahead_eur_mwh|HU"},
         "shared_axis": True,
         "y_title": "EUR per MWh, daily average",
         "source": "Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0",
         "cadence": "Daily",
-        "measures": "The average day-ahead wholesale electricity price each day for six large "
+        "measures": "The average day-ahead wholesale electricity price each day for six "
                      "markets, over the last 60 days.",
         "caveat": "Wholesale auction prices, not what households pay, which adds network charges, "
                    "taxes and supplier margins. Italy is its northern zone, Germany includes "
-                   "Luxembourg. A daily average hides the evening peaks that drive many of the "
+                   "Luxembourg. Only markets whose prices are openly licensed are shown. A daily average hides the evening peaks that drive many of the "
                    "costs.",
         "days": 60,
     },
@@ -286,9 +286,11 @@ PANELS = {
         "y_title": "EUR per MWh, latest day",
         "source": "Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0",
         "cadence": "Daily",
-        "measures": "The average day-ahead wholesale price on each country's latest day, highest "
+        "measures": "The average day-ahead wholesale price on each country's latest day, for the "
+                     "countries whose prices are openly licensed, highest "
                      "first. Gaps between neighbours show where cross-border lines are full.",
-        "caveat": "One bidding zone stands for each country (northern Italy, western Denmark, "
+        "caveat": "Many countries, such as Spain and Greece, are missing because their prices "
+                   "are not free to republish. One bidding zone stands for each country (northern Italy, western Denmark, "
                    "southern Norway and Sweden), so a national average could differ. Wholesale, "
                    "not retail, prices.",
         "days": 10,

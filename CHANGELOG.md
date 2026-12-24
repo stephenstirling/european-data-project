@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Electricity prices for 12 countries removed: Energy-Charts licenses them for
+  private and internal use only. Stored prices for them are deleted on the next
+  fetch, and each reply's licence is now checked before its prices are kept.
+- Price requests slowed to the Energy-Charts limit of two a minute.
 - Security: a source's access key can no longer appear in the error text at
   `/api/health/sources`.
 - One country that times out no longer stops the electricity price update.

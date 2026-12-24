@@ -1,8 +1,11 @@
 """European day-ahead electricity prices — Energy-Charts (Fraunhofer ISE).
 
-Energy-Charts republishes day-ahead auction prices per bidding zone, keyless,
-under CC BY 4.0 (data from the Bundesnetzagentur / SMARD.de). Attribution is
-required and is carried in the panel source line and the Sources table.
+Energy-Charts republishes day-ahead auction prices per bidding zone, keyless.
+THE LICENCE DIFFERS BY ZONE. Some are CC BY 4.0 (from the Bundesnetzagentur /
+SMARD.de, credited in the panel source line and the Sources table). All others
+are for private and internal use only, so they must not be shown or stored
+here. ZONES lists open zones only, and every reply's license_info is checked
+before its prices are kept. Do not add a zone without checking that field.
 
   https://api.energy-charts.info/price?bzn=DE-LU&start=2026-10-01&end=2026-10-31
   -> {"unix_seconds": [...], "price": [...], "unit": "EUR / MWh", "license_info": ...}
@@ -15,7 +18,7 @@ Metric (category 'energy', source 'energy-charts', unit EUR/MWh):
 Countries with several zones (Italy, Denmark, Norway, Sweden) use one named
 zone, listed in ZONES, so a country's number is that zone's, not a national mean.
 
-THE API RATE-LIMITS HARD (HTTP 429 after a handful of calls in a minute), so
+The API allows two price requests a minute per address, so
 this spaces its requests, backs off on 429, and fetches each country only when its newest stored
 day is before today. Days after
 today are not stored, so "latest" always means a day that has happened.
@@ -42,17 +45,18 @@ log = get_logger("fetch_power")
 
 BASE = "https://api.energy-charts.info/price"
 DAYS = 60
-GAP_S = 12          # pause between zones
-RETRY_WAIT_S = 70   # after a 429
+GAP_S = 31          # pause between zones: the limit is two a minute
+RETRY_WAIT_S = 70   # after a 429, unless the reply asks for longer
+MAX_WAIT_S = 300
+OPEN_LICENCE = "CC BY"
 MAX_FAILURES = 3    # in a row, before treating the service as down
 TZ = ZoneInfo("Europe/Brussels")
 
 # country -> bidding zone code
 ZONES = {
-    "AT": "AT", "BE": "BE", "BG": "BG", "CZ": "CZ", "DE": "DE-LU", "DK": "DK1",
-    "EE": "EE", "ES": "ES", "FI": "FI", "FR": "FR", "GR": "GR", "HR": "HR",
-    "HU": "HU", "IT": "IT-North", "LT": "LT", "LV": "LV", "NL": "NL", "NO": "NO2",
-    "PL": "PL", "PT": "PT", "RO": "RO", "RS": "RS", "SE": "SE4", "SI": "SI", "SK": "SK",
+    "AT": "AT", "BE": "BE", "CZ": "CZ", "DE": "DE-LU", "DK": "DK1", "FR": "FR",
+    "HU": "HU", "IT": "IT-North", "NL": "NL", "NO": "NO2", "PL": "PL", "SE": "SE4",
+    "SI": "SI",
 }
 
 
@@ -77,8 +81,10 @@ def _get(zone: str, start: dt.date, end: dt.date):
                                           "end": end.isoformat()}, timeout=60,
                             headers={"User-Agent": "european-data-project/1.0"})
         if resp.status_code == 429:
-            log.info("429 for %s, waiting %ds", zone, RETRY_WAIT_S)
-            time.sleep(RETRY_WAIT_S)
+            asked = resp.headers.get("Retry-After", "")
+            wait = min(max(RETRY_WAIT_S, int(asked) if asked.isdigit() else 0), MAX_WAIT_S)
+            log.info("429 for %s, waiting %ds", zone, wait)
+            time.sleep(wait)
             continue
         if resp.status_code == 400:
             log.warning("zone %s rejected by the API: %s", zone, resp.text[:100])
@@ -95,11 +101,21 @@ def _newest_by_country(cur) -> dict:
     return dict(cur.fetchall())
 
 
+def _remove(cur, keep) -> None:
+    """Delete stored prices for every country not in keep."""
+    cur.execute("DELETE FROM metrics WHERE source = 'energy-charts' AND NOT (country = ANY(%s))",
+                (list(keep),))
+    if cur.rowcount:
+        log.info("removed %d stored prices that are not openly licensed", cur.rowcount)
+
+
 def run():
     today = dt.date.today()
     written, failures, last_error = 0, 0, None
     with db_conn() as conn:
         cur = conn.cursor()
+        _remove(cur, ZONES)
+        commit(conn)
         # Day-ahead prices for a day are all published the day before, so a
         # country needs fetching only when its newest stored day is before today.
         # Judged per country, so a run cut short (restart, or a zone that stayed
@@ -121,6 +137,10 @@ def run():
                 time.sleep(GAP_S)
                 continue
             failures = 0
+            if js and OPEN_LICENCE not in str(js.get("license_info", "")):
+                log.warning("zone %s is not openly licensed (%s), prices not kept",
+                            zone, str(js.get("license_info"))[:120])
+                js = None
             if js:
                 for day, mean in _daily_means(js).items():
                     if day > today:
