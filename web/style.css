@@ -701,6 +701,20 @@ body {
 }
 .sources tbody tr:last-child td { border-bottom: none; }
 .sources td:first-child { color: var(--amber); }
+/* On phones each source is a card, so its terms are readable without scrolling
+   sideways. The table roles in index.html keep it a table to screen readers. */
+@media (max-width: 760px) {
+  .sources { min-width: 0; display: block; }
+  .sources thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sources tbody { display: block; }
+  .sources tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+  .sources tbody tr:last-child { border-bottom: none; }
+  .sources td { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 3px 0; border-bottom: none; }
+  .sources td:first-child { display: block; font-weight: 500; }
+  .sources td:nth-child(2)::before { content: "Provides"; color: var(--dim); }
+  .sources td:nth-child(3)::before { content: "Updates"; color: var(--dim); }
+  .sources td:nth-child(4)::before { content: "Access"; color: var(--dim); }
+}
 .sources-sub {
   font-family: var(--mono);
   font-size: 12.5px;

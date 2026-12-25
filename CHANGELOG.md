@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sources table: each source is a card on phones, so its terms are readable.
+  NATO's edition corrected, and two sources no chart uses removed.
 - Gas flows no longer include the gas day in progress, whose partial total
   looked like a sudden drop.
 - Links in a chart's source line are readable in dark mode.

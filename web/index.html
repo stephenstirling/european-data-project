@@ -69,7 +69,7 @@
 <!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
      browser cache, so without it a returning visitor keeps the OLD stylesheet
      against NEW markup. Bump the value whenever style.css or app.js changes. -->
-<link rel="stylesheet" href="style.css?v=20261225b">
+<link rel="stylesheet" href="style.css?v=20261225c">
 <script>
   // Applied before first paint to avoid a flash of the wrong theme.
   // Dark is the default; the OS preference is not consulted. Light is opt-in
@@ -564,27 +564,25 @@
         </p>
       </div>
       <div class="sources-wrap" tabindex="0" role="region" aria-label="List of sources">
-      <table class="sources">
-        <thead>
-          <tr><th>Source</th><th>Provides</th><th>Updates</th><th>Access</th></tr>
+      <table class="sources" role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Source</th><th role="columnheader">Provides</th><th role="columnheader">Updates</th><th role="columnheader">Access</th></tr>
         </thead>
-        <tbody>
-          <tr><td>GDELT Project</td><td>News coverage volume, article feeds</td><td>15 min</td><td>Open, credit GDELT with a link</td></tr>
-          <tr><td>Eurostat</td><td>Asylum, temporary protection, defence spending</td><td>Monthly, annual</td><td>Open with credit</td></tr>
-          <tr><td>UNHCR Refugee Data Finder</td><td>Refugees from Ukraine by host country</td><td>Annual, each June</td><td>CC BY 4.0</td></tr>
-          <tr><td>Council of the EU</td><td>Accession chapters and milestones</td><td>After each conference</td><td>Open with credit, manual entry</td></tr>
-          <tr><td>NATO</td><td>Defence expenditure by member: share of GDP, per person, equipment share</td><td>Annual</td><td>Open, from the June 2024 report</td></tr>
-          <tr><td>Energy-Charts (Fraunhofer ISE)</td><td>Day-ahead electricity prices by bidding zone, from Bundesnetzagentur | SMARD.de</td><td>Daily</td><td>CC BY 4.0 for the zones shown; other zones are restricted and not used</td></tr>
-          <tr><td>ENTSOG Transparency Platform</td><td>Daily gas flow at the Kipoi, Strandzha and Melendugno border points</td><td>Daily</td><td>Free to use with credit, no key; ENTSOG&rsquo;s own terms</td></tr>
-          <tr><td>Bruegel</td><td>Monthly LNG imports into the EU, from Russia and in total, based on Bloomberg</td><td>Monthly</td><td>Open with credit, manual entry</td></tr>
-          <tr><td>SIPRI (via Our World in Data)</td><td>Military spending as a share of GDP, 2000 to 2025</td><td>Annual</td><td>SIPRI&rsquo;s own terms: non-commercial use with credit, up to 10% of a data set</td></tr>
-          <tr><td>National election authorities, news agencies</td><td>Dates of upcoming national elections</td><td>As called</td><td>Hand-checked, source linked on each row</td></tr>
-          <tr><td>Chapel Hill Expert Survey</td><td>Party positions on the EU, applied to national vote shares, 31 countries</td><td>Each survey wave</td><td>Open, 2024 wave; cite Rovny et al. 2025</td></tr>
-          <tr><td>UN HRMMU</td><td>Verified civilian casualties in Ukraine</td><td>Monthly</td><td>Manual entry</td></tr>
-          <tr><td>GIE AGSI+</td><td>EU gas storage levels and flows</td><td>Daily</td><td>Free key, open with credit to GIE</td></tr>
-          <tr><td>alerts.in.ua</td><td>Air raid alerts by oblast</td><td>Real time</td><td>Free token</td></tr>
-          <tr><td>ACLED</td><td>Georeferenced conflict events</td><td>Weekly</td><td>Free key, non-commercial</td></tr>
-          <tr><td>EuRepoC</td><td>European cyber incidents</td><td>Periodic</td><td>Manual export</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">GDELT Project</td><td role="cell">News coverage volume, article feeds</td><td role="cell">15 min</td><td role="cell">Open, credit GDELT with a link</td></tr>
+          <tr role="row"><td role="cell">Eurostat</td><td role="cell">Asylum, temporary protection, defence spending</td><td role="cell">Monthly, annual</td><td role="cell">Open with credit</td></tr>
+          <tr role="row"><td role="cell">UNHCR Refugee Data Finder</td><td role="cell">Refugees from Ukraine by host country</td><td role="cell">Annual, each June</td><td role="cell">CC BY 4.0</td></tr>
+          <tr role="row"><td role="cell">Council of the EU</td><td role="cell">Accession chapters and milestones</td><td role="cell">After each conference</td><td role="cell">Open with credit, manual entry</td></tr>
+          <tr role="row"><td role="cell">NATO</td><td role="cell">Defence expenditure by member: share of GDP, per person, equipment share</td><td role="cell">Annual</td><td role="cell">Open, from the July 2026 report</td></tr>
+          <tr role="row"><td role="cell">Energy-Charts (Fraunhofer ISE)</td><td role="cell">Day-ahead electricity prices by bidding zone, from Bundesnetzagentur | SMARD.de</td><td role="cell">Daily</td><td role="cell">CC BY 4.0 for the zones shown; other zones are restricted and not used</td></tr>
+          <tr role="row"><td role="cell">ENTSOG Transparency Platform</td><td role="cell">Daily gas flow at the Kipoi, Strandzha and Melendugno border points</td><td role="cell">Daily</td><td role="cell">Free to use with credit, no key; ENTSOG&rsquo;s own terms</td></tr>
+          <tr role="row"><td role="cell">Bruegel</td><td role="cell">Monthly LNG imports into the EU, from Russia and in total, based on Bloomberg</td><td role="cell">Monthly</td><td role="cell">Open with credit, manual entry</td></tr>
+          <tr role="row"><td role="cell">SIPRI (via Our World in Data)</td><td role="cell">Military spending as a share of GDP, 2000 to 2025</td><td role="cell">Annual</td><td role="cell">SIPRI&rsquo;s own terms: non-commercial use with credit, up to 10% of a data set</td></tr>
+          <tr role="row"><td role="cell">National election authorities, news agencies</td><td role="cell">Dates of upcoming national elections</td><td role="cell">As called</td><td role="cell">Hand-checked, source linked on each row</td></tr>
+          <tr role="row"><td role="cell">Chapel Hill Expert Survey</td><td role="cell">Party positions on the EU, applied to national vote shares, 31 countries</td><td role="cell">Each survey wave</td><td role="cell">Open, 2024 wave; cite Rovny et al. 2025</td></tr>
+          <tr role="row"><td role="cell">UN HRMMU</td><td role="cell">Verified civilian casualties in Ukraine</td><td role="cell">Monthly</td><td role="cell">Manual entry</td></tr>
+          <tr role="row"><td role="cell">GIE AGSI+</td><td role="cell">EU gas storage levels and flows</td><td role="cell">Daily</td><td role="cell">Free key, open with credit to GIE</td></tr>
+          <tr role="row"><td role="cell">alerts.in.ua</td><td role="cell">Air raid alerts by oblast</td><td role="cell">Real time</td><td role="cell">Free token</td></tr>
         </tbody>
       </table>
       </div>
@@ -708,7 +706,7 @@
           <thead><tr><th>Date</th><th>Panel</th><th>Correction</th></tr></thead>
           <tbody>
             <tr><td>2026-12-25</td><td>Gas flow at the border points</td><td>The chart and map included the gas day still in progress, whose total is only partly counted, so the latest reading looked like a sharp drop. On 25 December, Kipoi read 164 GWh and Melendugno 137 for this reason. Only completed gas days are shown now.</td></tr>
-            <tr><td>2026-12-25</td><td>Sources list</td><td>SIPRI&rsquo;s military spending data was listed as open under CC BY. That licence covers Our World in Data&rsquo;s own work, not SIPRI&rsquo;s figures, which stay under SIPRI&rsquo;s terms: non-commercial use, with credit, of up to 10% of a data set. Reworded. UNHCR and the Council of the EU were missing from the list and have been added. No figures changed.</td></tr>
+            <tr><td>2026-12-25</td><td>Sources list</td><td>SIPRI&rsquo;s military spending data was listed as open under CC BY. That licence covers Our World in Data&rsquo;s own work, not SIPRI&rsquo;s figures, which stay under SIPRI&rsquo;s terms: non-commercial use, with credit, of up to 10% of a data set. Reworded. UNHCR and the Council of the EU were missing from the list and have been added. ACLED and EuRepoC were listed although no chart uses them, and have been removed. NATO&rsquo;s figures were described as coming from its June 2024 report; they come from the July 2026 one. No figures changed.</td></tr>
             <tr><td>2026-12-24</td><td>Electricity prices</td><td>Prices for 12 countries (Bulgaria, Croatia, Estonia, Finland, Greece, Latvia, Lithuania, Portugal, Romania, Serbia, Slovakia and Spain) were shown and offered for download as CC BY 4.0. Energy-Charts licenses those for private and internal use only. Removed. The prices for the other 13 countries are openly licensed and were not affected.</td></tr>
             <tr><td>2026-12-23</td><td>Accession chapters</td><td>T&uuml;rkiye was shown with no chapters opened. The Council of the EU states 16 opened and one provisionally closed, with talks at a standstill since June 2018. Corrected, and a note added under the chart.</td></tr>
             <tr><td>2026-12-23</td><td>Russian LNG into the EU</td><td>The note under the chart said France reports no Russian LNG to Eurostat. That is true only of Eurostat&rsquo;s monthly figures; its annual figures do show it. Reworded. The chart&rsquo;s numbers, from Bruegel, were not affected.</td></tr>
