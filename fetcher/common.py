@@ -140,6 +140,20 @@ def record_fetch(source: str, status: str, started_at, rows_written=None, error=
         get_logger("common").exception("could not write fetch_log row for %s", source)
 
 
+def last_fetch(source: str):
+    """(status, finished_at) of the latest run, or None if there is none or it
+    cannot be read, in which case the source is simply fetched."""
+    try:
+        with db_conn(retries=2, delay=1.0) as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT status, finished_at FROM fetch_log WHERE source = %s "
+                        "ORDER BY finished_at DESC LIMIT 1", (source,))
+            return cur.fetchone()
+    except Exception:
+        get_logger("common").exception("could not read fetch_log for %s", source)
+        return None
+
+
 class Skipped(Exception):
     """Raised by a fetcher that is deliberately inactive — no key, no input
     file. Logged as 'skipped' rather than 'error' so a source you haven't set

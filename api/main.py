@@ -1126,6 +1126,17 @@ def _source_health(cur) -> dict:
     return out
 
 
+def _credit(spec, last_success) -> Optional[str]:
+    """The source line. ENTSOG's terms (LAG0689-26, article 5.2) ask for the
+    extraction date and address in this form."""
+    source = spec.get("source")
+    if spec.get("source_key") != "entsog" or not last_success:
+        return source
+    rest = (source or "").partition(";")[2]
+    day = datetime.fromisoformat(last_success).strftime("%d-%m-%Y")
+    return f"ENTSOG TP [{day}] https://transparency.entsog.eu/" + (f";{rest}" if rest else "")
+
+
 def _panel_freshness(cur, spec, health=None) -> dict:
     """Freshness verdict for one panel: fetcher state + newest data point."""
     source_key = spec.get("source_key")
@@ -1216,6 +1227,8 @@ SOURCE_LABELS = {
 # The fetcher loops every 30 minutes by default. A source with no run at all in
 # this long means the loop itself has stopped, not that a source has nothing new.
 IDLE_AFTER_HOURS = 6
+# Sources that run_all.py asks less often (MIN_GAP_HOURS there) get longer.
+IDLE_AFTER_HOURS_BY_SOURCE = {"entsog": 14}
 _STATE_RANK = {"error": 5, "stale": 4, "idle": 3, "empty": 2, "inactive": 1, "ok": 0}
 
 
@@ -1251,7 +1264,7 @@ def health_summary():
         last_attempt = h.get("last_attempt")
         if state in ("ok", "empty") and last_attempt:
             age_h = (now - datetime.fromisoformat(last_attempt)).total_seconds() / 3600
-            if age_h > IDLE_AFTER_HOURS:
+            if age_h > IDLE_AFTER_HOURS_BY_SOURCE.get(sk, IDLE_AFTER_HOURS):
                 state = "idle"
         if not h:
             state = "inactive"
@@ -1461,6 +1474,7 @@ def chart(panel: str, days: Optional[int] = None, theme: str = "dark", compact: 
         payload["context"]["views"] = views   # map presets the page turns into buttons
     with get_conn() as conn, conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
         payload["freshness"] = _panel_freshness(cur, spec)
+        payload["context"]["source"] = _credit(spec, payload["freshness"].get("last_success"))
     return payload
 
 
@@ -1555,7 +1569,7 @@ def export_panel(panel: str, format: str = "csv", days: Optional[int] = None):
     meta = {
         "panel": panel,
         "title": spec["title"],
-        "source": spec.get("source"),
+        "source": _credit(spec, fresh.get("last_success")),
         "source_last_successful_fetch": fresh.get("last_success"),
         "newest_data_period": fresh.get("newest_period"),
         "freshness": fresh.get("state"),

@@ -10,7 +10,7 @@ imports below once you've set up a key / dropped in a CSV.
 """
 import datetime as dt
 
-from common import Skipped, get_logger, record_fetch
+from common import Skipped, get_logger, last_fetch, record_fetch
 
 import fetch_accession
 import fetch_agsi         # no-op unless AGSI_API_KEY is set
@@ -54,9 +54,35 @@ FETCHERS = [
 ]
 
 
+# Hours to leave between requests to a source: (after a success, after a
+# failure). The loop runs every 30 minutes, which is far more often than these
+# two publish. Anything not listed runs every time. A longer gap here needs a
+# matching IDLE_AFTER_HOURS_BY_SOURCE in api/main.py.
+MIN_GAP_HOURS = {
+    "entsog": (6, 3),           # daily data
+    "energy-charts": (0, 3),    # already asks only when a new day is due
+}
+
+
+def too_soon(name, now) -> bool:
+    """True when this source was asked recently enough to leave alone."""
+    if name not in MIN_GAP_HOURS:
+        return False
+    last = last_fetch(name)
+    if not last:
+        return False
+    status, finished = last
+    after_ok, after_failure = MIN_GAP_HOURS[name]
+    gap = after_ok if status == "ok" else after_failure
+    return now - finished < dt.timedelta(hours=gap)
+
+
 def main():
     for name, fn in FETCHERS:
         started = dt.datetime.now(dt.timezone.utc)
+        if too_soon(name, started):
+            log.info("=== %s was asked recently, leaving it for a later run ===", name)
+            continue
         log.info("=== starting %s ===", name)
         try:
             fn()

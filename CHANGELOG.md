@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- ENTSOG is asked for gas flows every six hours instead of every 30 minutes, and
+  its charts and downloads now carry the citation its terms ask for, with the
+  extraction date and link.
+- After a failure, ENTSOG and Energy-Charts are left alone for three hours.
 - Every dataset description now states its licence, using the publisher's own
   terms where they have been checked and the Sources table otherwise.
 - Sources table corrected: SIPRI's figures stay under SIPRI's terms, not CC BY.

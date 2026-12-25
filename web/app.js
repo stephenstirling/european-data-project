@@ -627,6 +627,12 @@ function tagsHTML(tags) {
   }).join('');
 }
 
+// The source line, with any web address in it made a link.
+function sourceHTML(source) {
+  return esc(source || '').replace(/https:\/\/[\w./-]+/g,
+    (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/|\/$/g, '')}</a>`);
+}
+
 function downloadHTML(panel, title) {
   const base = `${API}/api/export/${encodeURIComponent(panel)}`;
   return `<details class="panel-dl">
@@ -767,7 +773,7 @@ async function renderPanel(el) {
       <div class="panel-head${flagged ? ' flagged' : ''}">
         <div class="panel-title-row"><h3 class="panel-title">${esc(c.title || name)}</h3>${flag}${tagsHTML(c.tags)}</div>
         <span class="panel-head-r">
-          <span class="panel-src">${esc(c.source || '')}</span>
+          <span class="panel-src">${sourceHTML(c.source)}</span>
           ${c.downloadable ? downloadHTML(name, c.title || name) : ''}
         </span>
       </div>
