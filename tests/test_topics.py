@@ -44,3 +44,25 @@ def test_every_topic_is_linked_and_in_the_sitemap():
     for t in TOPICS.values():
         assert f'<a href="/{t["slug"]}/" class="rail-link"' in INDEX
         assert f"/{t['slug']}/</loc>" in sitemap
+
+
+def test_every_dataset_states_its_licence():
+    """Google asks for one, and it must be the publisher's own terms, never a blanket CC BY."""
+    import json
+    import re
+    from pathlib import Path
+    web = Path(__file__).resolve().parents[1] / "web"
+    cc_by = "https://creativecommons.org/licenses/by/4.0/"
+    seen = 0
+    for page in web.glob("**/index.html"):
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                                page.read_text(encoding="utf-8"), re.S):
+            data = json.loads(block)
+            for entry in data.get("@graph", [data]):
+                if entry.get("@type") != "Dataset":
+                    continue
+                seen += 1
+                assert entry.get("license", "").strip(), entry["name"]
+                if entry["license"] == cc_by:
+                    assert entry["isBasedOn"].startswith(("Energy-Charts", "UNHCR")), entry["name"]
+    assert seen > 40

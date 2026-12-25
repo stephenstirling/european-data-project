@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Every dataset description now states its licence, using the publisher's own
+  terms where they have been checked and the Sources table otherwise.
+- Sources table corrected: SIPRI's figures stay under SIPRI's terms, not CC BY.
+  UNHCR and the Council of the EU added.
 - Electricity prices for 12 countries removed: Energy-Charts licenses them for
   private and internal use only. Stored prices for them are deleted on the next
   fetch, and each reply's licence is now checked before its prices are kept.

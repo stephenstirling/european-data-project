@@ -94,6 +94,31 @@ def _section_of(src: str, name: str) -> str | None:
     return m.group(1) if m else None
 
 
+# Reuse terms for each publisher, read on 2026-12-25 at the address given. A
+# panel whose source is not listed here, or that combines sources, points at the
+# site's own Sources table instead. Never add a licence that has not been read:
+# "free to download" is not the same as openly licensed.
+SOURCES_TERMS = "__SITE_URL__/#sources"
+LICENSE_BY_SOURCE = {
+    "energy-charts": "https://creativecommons.org/licenses/by/4.0/",
+    "unhcr": "https://creativecommons.org/licenses/by/4.0/",
+    "eurostat": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "gdelt": "https://www.gdeltproject.org/about.html",
+    "gie-agsi": "https://iip.gie.eu/data-usage",
+    "sipri": "https://www.sipri.org/about/terms-and-conditions",
+}
+SOURCE_LABEL = {"energy-charts": "Energy-Charts", "unhcr": "UNHCR", "eurostat": "Eurostat",
+                "gdelt": "GDELT", "gie-agsi": "GIE", "sipri": "SIPRI"}
+
+
+def license_for(spec: dict) -> str:
+    """The publisher's own terms, only when the panel's stated source is that publisher."""
+    key = spec.get("source_key")
+    if key in LICENSE_BY_SOURCE and (spec.get("source") or "").startswith(SOURCE_LABEL[key]):
+        return LICENSE_BY_SOURCE[key]
+    return SOURCES_TERMS
+
+
 def dataset_ld(panels: dict, src: str, section: str) -> tuple[str, int]:
     """For one topic page: one schema.org Dataset per downloadable panel, so each can be found on
     its own in Google Dataset Search. Every entry points at the panel's own
@@ -118,6 +143,7 @@ def dataset_ld(panels: dict, src: str, section: str) -> tuple[str, int]:
             "description": " ".join(desc.split()),
             "url": page,
             "isAccessibleForFree": True,
+            "license": license_for(spec),
             "isPartOf": {"@id": "__SITE_URL__/#dataset"},
             "creator": {"@type": "Person", "name": "Stephen Stirling",
                         "url": "__SITE_URL__/#about"},
