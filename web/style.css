@@ -502,6 +502,8 @@ body {
 .panel-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin: 0; }
 .panel-title-row { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; min-width: 0; }
 .panel-src { font-size: 11.5px; color: var(--faint); overflow-wrap: anywhere; min-width: 0; }
+.panel-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.panel-src a:hover { color: var(--text); }
 
 /* Freshness badge. Amber for stale, hotter for a broken fetcher, muted for a
    source that simply isn't set up. Nothing at all when the data is current —

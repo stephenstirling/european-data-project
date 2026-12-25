@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Gas flows no longer include the gas day in progress, whose partial total
+  looked like a sudden drop.
+- Links in a chart's source line are readable in dark mode.
 - ENTSOG is asked for gas flows every six hours instead of every 30 minutes, and
   its charts and downloads now carry the citation its terms ask for, with the
   extraction date and link.

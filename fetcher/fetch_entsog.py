@@ -33,6 +33,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import time
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -93,12 +94,23 @@ def _series(rows: list[dict], direction: str, operator: str) -> dict[dt.date, tu
     return out
 
 
+def last_full_gas_day(now: dt.datetime) -> dt.date:
+    """The newest gas day that has ended. A gas day runs from 06:00 to 06:00
+    Central European time. ENTSOG publishes a running total for the day in
+    progress, which reads like a sudden drop in flow, so it is not stored."""
+    local = now.astimezone(ZoneInfo("Europe/Brussels"))
+    return local.date() - dt.timedelta(days=1 if local.hour >= 6 else 2)
+
+
 def run():
     today = dt.date.today()
+    newest = last_full_gas_day(dt.datetime.now(dt.timezone.utc))
     written = 0
     failed: list[str] = []
     with db_conn() as conn:
         cur = conn.cursor()
+        cur.execute("DELETE FROM metrics WHERE source = 'entsog' AND period_start > %s "
+                    "AND metric_name LIKE 'entsog_flow_%%'", (newest,))
         for name, (country, parts) in POINTS.items():
             for indicator, metric, days in (
                     ("Physical Flow", f"entsog_flow_gwh_{name}", FLOW_DAYS),
@@ -118,6 +130,8 @@ def run():
                         total[day] = total.get(day, 0.0) + val
                         status[day] = st
                 for day, val in total.items():
+                    if indicator == "Physical Flow" and day > newest:
+                        continue
                     upsert_metric(
                         cur, source="entsog", category="energy", metric_name=metric,
                         country=country, period_start=day, period_end=day,
