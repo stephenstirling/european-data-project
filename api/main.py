@@ -150,10 +150,11 @@ PANELS = {
         "kind": "country_bar",
         "metric_name": "gas_storage_full_pct",
         "latest_only": True,
+        "top_n": 25,
         "y_title": "% full",
         "source": "GIE AGSI+",
         "cadence": "Daily",
-        "measures": "How full each country's storage is on the latest reported gas day.",
+        "measures": "How full each country's storage is on the latest reported gas day, with the EU as a whole for comparison.",
         "caveat": "Percentages are not comparable as supply: a state with small capacity can sit at "
                    "100% and still hold a fraction of what a larger neighbour holds at 60%. Ukraine "
                    "is included — its storage is the largest in Europe and a security question in "
@@ -396,7 +397,7 @@ PANELS = {
         "y_title": "people",
         "source": "Eurostat (migr_asytpsm)",
         "cadence": "Monthly",
-        "measures": "Where Ukrainians under temporary protection are hosted, at the latest month.",
+        "measures": "Where Ukrainians under temporary protection are hosted, at the latest month. The ten largest hosts are shown.",
         "caveat": "Reflects where people registered, not necessarily where they now live — onward "
                    "movement within the EU is not fully captured.",
         "days": 365,
@@ -855,7 +856,7 @@ PANELS = {
         "source": "Eurostat (migr_asyappctzm)",
         "cadence": "Monthly",
         "measures": "Which European states (EU plus EFTA) received the most asylum applications "
-                     "over the period.",
+                     "over the period. The top ten are shown.",
         "caveat": "Where applications were lodged, which is shaped by route and border geography "
                    "as much as by destination preference.",
         "days": 365,
@@ -1449,7 +1450,7 @@ def chart(panel: str, days: Optional[int] = None, theme: str = "dark", compact: 
                     latest_only=spec.get("latest_only", False), theme=theme,
                     top_n=spec.get("top_n", 10), refs=spec.get("refs"),
                     decimals=spec.get("decimals", 0),
-                    labels_by_country={**WORLD_NAMES, **EU_NAMES, **ACCESSION_NAMES})
+                    labels_by_country={**WORLD_NAMES, **EU_NAMES, **ACCESSION_NAMES, "eu": "EU"})
             else:
                 fig = charts.timeseries_figure(rows, category=category,
                                                 y_title=spec.get("y_title"),

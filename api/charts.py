@@ -96,6 +96,7 @@ THEMES = {
         },
         "marker": "#ffa028",     # peak / leader highlight
         "second": "#d9a441",     # second series on a dual axis
+        "series": ["#d9a441", "#6ea8ff", "#f08bbd", "#f2f5f9", "#b18cff"],
         "text": "#c5cdd8",
         "dim": "#8b96a6",
         "grid": "#1c232e",
@@ -119,6 +120,7 @@ THEMES = {
         },
         "marker": "#9a4508",
         "second": "#846010",
+        "series": ["#846010", "#1f5fc4", "#b0307a", "#15181c", "#6d3fc0"],
         "text": "#15181c",
         "dim": "#3a3f46",
         "grid": "#ddd7c9",
@@ -313,6 +315,10 @@ def multiseries_figure(series_map, *, category: str, y_title: str | None = None,
     accent = _accent(theme, category)
     fig = go.Figure(layout=_layout(theme, accent, y_title, legend=True))
     palette = [accent, t["second"], t["dim"]]
+    # With more than three lines every one needs its own colour, and the later
+    # ones are dashed too so colour is not the only way to tell them apart.
+    if len(series_map) > len(palette):
+        palette = [accent, *t["series"]]
 
     prepared = []
     for label, rows in series_map.items():
@@ -337,7 +343,8 @@ def multiseries_figure(series_map, *, category: str, y_title: str | None = None,
         else:
             fig.add_trace(go.Scatter(
                 x=x, y=y, mode="lines+markers", name=label,
-                line=dict(color=color, width=1.6), marker=dict(size=4),
+                line=dict(color=color, width=1.6, dash="solid" if i < 3 else "dash"),
+                marker=dict(size=4),
                 yaxis="y2" if secondary else "y",
                 hovertemplate=f"{label}: %{{y:,.{y_decimals}f}}<extra></extra>"))
 
@@ -359,17 +366,23 @@ def multiseries_figure(series_map, *, category: str, y_title: str | None = None,
     return fig
 
 
+# Labels of vertical reference lines each get their own row, or two nearby
+# marks (2% and 3.5%) print over each other on a phone.
+REF_LABEL_PX = 16
+
+
 def _add_refs(fig, theme, refs, *, vertical: bool) -> None:
     """Dotted reference lines, e.g. NATO's 2% and 3.5% of GDP marks. vertical=True
     for horizontal bar charts (value on x), False for time series (value on y)."""
     t = _t(theme)
-    for value, label in refs or []:
+    for i, (value, label) in enumerate(refs or []):
         line = dict(color=t["marker"], width=1, dash="dot")
         if vertical:
             fig.add_shape(type="line", x0=value, x1=value, y0=0, y1=1, yref="paper",
                           line=line, layer="above")
             fig.add_annotation(x=value, y=1, yref="paper", text=label, showarrow=False,
-                               xanchor="center", yanchor="bottom", yshift=1,
+                               xanchor="center", yanchor="bottom",
+                               yshift=1 + REF_LABEL_PX * i,
                                font=dict(family=MONO, size=12, color=t["marker"]))
         else:
             fig.add_shape(type="line", y0=value, y1=value, x0=0, x1=1, xref="paper",
@@ -454,7 +467,7 @@ def country_bar_figure(rows, *, category: str, top_n: int = 10,
     # cannot move left of that bar. Off here. The unit label also moves from
     # the y axis (country names) to the x axis, where the values actually are.
     fig.update_layout(margin=dict(l=140 if labels_by_country else 52,
-                                   r=12, t=24 if refs else 8,
+                                   r=12, t=8 + REF_LABEL_PX * len(refs or []),
                                    b=56 if y_title else 34),
                        hovermode="closest")
     fig.update_xaxes(showspikes=False,

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Defence: a section on the suspected Russian cruise missile shot down over
+  Finland on 23 December.
+- Accession: Canada joining SAFE and the December Erasmus+ announcement added;
+  the summit statement is now quoted exactly.
+- Gas storage by country shows every country, and the EU is labelled "EU".
+- Charts with more than three lines give each its own colour, and the 2% and
+  3.5% labels no longer overlap on phones.
+- Charts that show only the largest ten say so.
 - Sources table: each source is a card on phones, so its terms are readable.
   NATO's edition corrected, and two sources no chart uses removed.
 - Gas flows no longer include the gas day in progress, whose partial total
