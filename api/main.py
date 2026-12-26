@@ -1005,6 +1005,17 @@ PANELS = {
     },
 }
 
+# Sources whose data must not be shown or handed out for now. Their panels are
+# set aside, not deleted, and /api/metrics leaves their rows out.
+#   energy-charts: since a check on 2026-12-26, SMARD (the Bundesnetzagentur),
+#   where the prices come from, asks that wholesale prices not be used until it
+#   has settled their licensing in its HEDWIG proceedings. To bring them back:
+#   read https://www.smard.de/en/datennutzung first, then empty this set, turn
+#   the fetcher on in run_all.py and restore the panels in web/index.html.
+WITHDRAWN_SOURCES = {"energy-charts"}
+WITHDRAWN_PANELS = {k: PANELS.pop(k) for k, v in list(PANELS.items())
+                    if v.get("source_key") in WITHDRAWN_SOURCES}
+
 # Headline figures for the ticker strip and stat row.
 STATS = [
     {"key": "ua_casualties_total", "label": "Civilians killed + injured, latest month",
@@ -1118,6 +1129,8 @@ def _source_health(cur) -> dict:
 
     out = {}
     for src, row in latest.items():
+        if src in WITHDRAWN_SOURCES:
+            continue
         out[src] = {
             "status": row["status"],
             "error": _redact(row["error"]),
@@ -1689,7 +1702,7 @@ def events(category: Filter = None, country: Filter = None,
 def metrics(category: Filter = None, metric_name: Filter = None,
              country: Filter = None, since: Optional[date] = None,
              limit: int = Query(1000, ge=1, le=5000)):
-    clauses, params = [], []
+    clauses, params = ["source <> ALL(%s)"], [list(WITHDRAWN_SOURCES)]
     for col, val in (("category", category), ("metric_name", metric_name), ("country", country)):
         if val:
             clauses.append(f"{col} = %s")
@@ -1697,7 +1710,7 @@ def metrics(category: Filter = None, metric_name: Filter = None,
     if since:
         clauses.append("period_start >= %s")
         params.append(since)
-    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    where = f"WHERE {' AND '.join(clauses)}"
 
     with get_conn() as conn, conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
         cur.execute(

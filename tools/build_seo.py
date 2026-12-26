@@ -100,14 +100,13 @@ def _section_of(src: str, name: str) -> str | None:
 # "free to download" is not the same as openly licensed.
 SOURCES_TERMS = "__SITE_URL__/#sources"
 LICENSE_BY_SOURCE = {
-    "energy-charts": "https://creativecommons.org/licenses/by/4.0/",
     "unhcr": "https://creativecommons.org/licenses/by/4.0/",
     "eurostat": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
     "gdelt": "https://www.gdeltproject.org/about.html",
     "gie-agsi": "https://iip.gie.eu/data-usage",
     "sipri": "https://www.sipri.org/about/terms-and-conditions",
 }
-SOURCE_LABEL = {"energy-charts": "Energy-Charts", "unhcr": "UNHCR", "eurostat": "Eurostat",
+SOURCE_LABEL = {"unhcr": "UNHCR", "eurostat": "Eurostat",
                 "gdelt": "GDELT", "gie-agsi": "GIE", "sipri": "SIPRI"}
 
 

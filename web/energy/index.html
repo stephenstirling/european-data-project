@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>EU gas storage, Russian LNG and power prices</title>
-<meta name="description" content="Daily EU gas storage by country, monthly Russian LNG imports, gas flows by route and wholesale power prices, charted from open data.">
+<title>EU gas storage, gas flows and Russian LNG</title>
+<meta name="description" content="Daily EU gas storage by country, monthly Russian LNG imports and pipeline gas flows by route, charted from open data.">
 
 <!-- https://eudataproject.com is substituted at container start from the SITE_URL variable
      in .env. Absolute URLs are required here: Open Graph and canonical tags
@@ -16,8 +16,8 @@
 <meta name="author" content="Stephen Stirling">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="European Data Project">
-<meta property="og:title" content="EU gas storage, Russian LNG and power prices">
-<meta property="og:description" content="Daily EU gas storage by country, monthly Russian LNG imports, gas flows by route and wholesale power prices, charted from open data.">
+<meta property="og:title" content="EU gas storage, gas flows and Russian LNG">
+<meta property="og:description" content="Daily EU gas storage by country, monthly Russian LNG imports and pipeline gas flows by route, charted from open data.">
 <meta property="og:url" content="https://eudataproject.com/energy/">
 <meta property="og:image" content="https://eudataproject.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 <meta property="og:locale" content="en_GB">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EU gas storage, Russian LNG and power prices">
-<meta name="twitter:description" content="Daily EU gas storage by country, monthly Russian LNG imports, gas flows by route and wholesale power prices, charted from open data.">
+<meta name="twitter:title" content="EU gas storage, gas flows and Russian LNG">
+<meta name="twitter:description" content="Daily EU gas storage by country, monthly Russian LNG imports and pipeline gas flows by route, charted from open data.">
 <meta name="twitter:image" content="https://eudataproject.com/og-image.png">
 
 <link rel="icon" href="/favicon.svg?v=20261022a" type="image/svg+xml">
@@ -64,8 +64,8 @@
    "@type": "WebPage",
    "@id": "https://eudataproject.com/energy/",
    "url": "https://eudataproject.com/energy/",
-   "name": "EU gas storage, Russian LNG and power prices",
-   "description": "Daily EU gas storage by country, monthly Russian LNG imports, gas flows by route and wholesale power prices, charted from open data.",
+   "name": "EU gas storage, gas flows and Russian LNG",
+   "description": "Daily EU gas storage by country, monthly Russian LNG imports and pipeline gas flows by route, charted from open data.",
    "inLanguage": "en-GB",
    "isPartOf": {
     "@id": "https://eudataproject.com/#website"
@@ -83,7 +83,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "EU gas storage, Russian LNG imports and power prices",
+     "name": "EU gas storage, gas flows and Russian LNG imports",
      "item": "https://eudataproject.com/energy/"
     }
    ]
@@ -305,66 +305,6 @@
     }
    ],
    "isBasedOn": "Bruegel, European natural gas imports, based on Bloomberg"
-  },
-  {
-   "@type": "Dataset",
-   "@id": "https://eudataproject.com/energy/#dataset-power_price_trend",
-   "name": "Day-ahead electricity prices",
-   "description": "The average day-ahead wholesale electricity price each day for six markets, over the last 60 days. Wholesale auction prices, not what households pay, which adds network charges, taxes and supplier margins. Italy is its northern zone, Germany includes Luxembourg. Only markets whose prices are openly licensed are shown. A daily average hides the evening peaks that drive many of the costs.",
-   "url": "https://eudataproject.com/energy/",
-   "isAccessibleForFree": true,
-   "license": "https://creativecommons.org/licenses/by/4.0/",
-   "isPartOf": {
-    "@id": "https://eudataproject.com/#dataset"
-   },
-   "creator": {
-    "@type": "Person",
-    "name": "Stephen Stirling",
-    "url": "https://eudataproject.com/#about"
-   },
-   "distribution": [
-    {
-     "@type": "DataDownload",
-     "encodingFormat": "text/csv",
-     "contentUrl": "https://eudataproject.com/api/export/power_price_trend?format=csv"
-    },
-    {
-     "@type": "DataDownload",
-     "encodingFormat": "application/json",
-     "contentUrl": "https://eudataproject.com/api/export/power_price_trend?format=json"
-    }
-   ],
-   "isBasedOn": "Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0"
-  },
-  {
-   "@type": "Dataset",
-   "@id": "https://eudataproject.com/energy/#dataset-power_price_by_country",
-   "name": "Electricity prices by country",
-   "description": "The average day-ahead wholesale price on each country's latest day, for the countries whose prices are openly licensed, highest first. Gaps between neighbours show where cross-border lines are full. Many countries, such as Spain and Greece, are missing because their prices are not free to republish. One bidding zone stands for each country (northern Italy, western Denmark, southern Norway and Sweden), so a national average could differ. Wholesale, not retail, prices.",
-   "url": "https://eudataproject.com/energy/",
-   "isAccessibleForFree": true,
-   "license": "https://creativecommons.org/licenses/by/4.0/",
-   "isPartOf": {
-    "@id": "https://eudataproject.com/#dataset"
-   },
-   "creator": {
-    "@type": "Person",
-    "name": "Stephen Stirling",
-    "url": "https://eudataproject.com/#about"
-   },
-   "distribution": [
-    {
-     "@type": "DataDownload",
-     "encodingFormat": "text/csv",
-     "contentUrl": "https://eudataproject.com/api/export/power_price_by_country?format=csv"
-    },
-    {
-     "@type": "DataDownload",
-     "encodingFormat": "application/json",
-     "contentUrl": "https://eudataproject.com/api/export/power_price_by_country?format=json"
-    }
-   ],
-   "isBasedOn": "Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0"
   }
  ]
 }
@@ -442,7 +382,7 @@
 
     <header class="masthead">
       <p class="topic-home"><a href="/">European Data Project</a></p>
-      <h1 id="topic-title">EU gas storage, Russian LNG imports and power prices</h1>
+      <h1 id="topic-title">EU gas storage, gas flows and Russian LNG imports</h1>
       <p class="standfirst">
         The most closely watched European security indicator since 2022, and
           updated daily. Storage operators report what is
@@ -494,10 +434,6 @@
       <div class="grid grid-2">
         <div class="panel" data-panel="gas_route_flows"><!-- seo:start --><h3 class="panel-title">Daily flow at the border points</h3><p class="panel-src">Source: ENTSOG Transparency Platform</p><p class="panel-measures">Physical gas flow per gas day at the three EU border points on the Southern Gas Corridor and TurkStream routes, for the last 60 days.</p><p class="panel-caveat">Figures for the latest days are provisional and ENTSOG can revise them. Strandzha sums its two measurement points.</p><p class="panel-cadence">Updates: daily, about one day behind</p><!-- seo:end --></div>
         <div class="panel" data-panel="eu_russian_lng"><!-- seo:start --><h3 class="panel-title">Russian LNG into the EU</h3><p class="panel-src">Source: Bruegel, European natural gas imports, based on Bloomberg</p><p class="panel-measures">Liquefied natural gas from Russia arriving in the EU each month. EU law ends these imports from 1 January 2027, and Russian pipeline gas from autumn 2027.</p><p class="panel-caveat">Tanker cargoes only. Russian gas also arrives by the TurkStream pipeline, part of the Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat&#x27;s monthly figures are lower: they show none for France, though Eurostat&#x27;s annual figures show France among the largest buyers.</p><p class="panel-cadence">Updates: monthly</p><!-- seo:end --></div>
-      </div>
-      <div class="grid grid-2">
-        <div class="panel" data-panel="power_price_trend"><!-- seo:start --><h3 class="panel-title">Day-ahead electricity prices</h3><p class="panel-src">Source: Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0</p><p class="panel-measures">The average day-ahead wholesale electricity price each day for six markets, over the last 60 days.</p><p class="panel-caveat">Wholesale auction prices, not what households pay, which adds network charges, taxes and supplier margins. Italy is its northern zone, Germany includes Luxembourg. Only markets whose prices are openly licensed are shown. A daily average hides the evening peaks that drive many of the costs.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
-        <div class="panel" data-panel="power_price_by_country"><!-- seo:start --><h3 class="panel-title">Electricity prices by country</h3><p class="panel-src">Source: Energy-Charts (Fraunhofer ISE); Bundesnetzagentur | SMARD.de, CC BY 4.0</p><p class="panel-measures">The average day-ahead wholesale price on each country&#x27;s latest day, for the countries whose prices are openly licensed, highest first. Gaps between neighbours show where cross-border lines are full.</p><p class="panel-caveat">Many countries, such as Spain and Greece, are missing because their prices are not free to republish. One bidding zone stands for each country (northern Italy, western Denmark, southern Norway and Sweden), so a national average could differ. Wholesale, not retail, prices.</p><p class="panel-cadence">Updates: daily</p><!-- seo:end --></div>
       </div>
     </section>
   </main>

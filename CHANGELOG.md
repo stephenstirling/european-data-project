@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Electricity price charts withdrawn: SMARD, the original source, asks that
+  wholesale prices not be used while it reviews their licensing. The fetcher is
+  off, and stored prices are no longer returned by the API.
 - Defence: a section on the suspected Russian cruise missile shot down over
   Finland on 23 December.
 - Accession: Canada joining SAFE and the December Erasmus+ announcement added;

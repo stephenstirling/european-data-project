@@ -24,7 +24,6 @@ import fetch_sipri
 import fetch_elections
 import fetch_ches
 import fetch_entsog
-import fetch_power
 import fetch_unhcr
 
 # import fetch_acled     # needs ACLED_API_KEY + ACLED_EMAIL — see fetch_acled.py
@@ -45,7 +44,8 @@ FETCHERS = [
     ("elections", fetch_elections.run),
     ("ches", fetch_ches.run),
     ("entsog", fetch_entsog.run),
-    ("energy-charts", fetch_power.run),
+    # Off since 2026-12-26: see WITHDRAWN_SOURCES in api/main.py.
+    # ("energy-charts", fetch_power.run),
     ("council-eu", fetch_accession.run),
     ("alerts.in.ua", fetch_alerts.run),
     ("gie-agsi", fetch_agsi.run),

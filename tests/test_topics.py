@@ -64,5 +64,5 @@ def test_every_dataset_states_its_licence():
                 seen += 1
                 assert entry.get("license", "").strip(), entry["name"]
                 if entry["license"] == cc_by:
-                    assert entry["isBasedOn"].startswith(("Energy-Charts", "UNHCR")), entry["name"]
+                    assert entry["isBasedOn"].startswith("UNHCR"), entry["name"]
     assert seen > 40

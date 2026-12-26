@@ -24,10 +24,10 @@ TOPICS = {
     },
     "energy": {
         "slug": "energy",
-        "title": "EU gas storage, Russian LNG and power prices",
-        "h1": "EU gas storage, Russian LNG imports and power prices",
-        "description": "Daily EU gas storage by country, monthly Russian LNG imports, gas flows by route and "
-                       "wholesale power prices, charted from open data.",
+        "title": "EU gas storage, gas flows and Russian LNG",
+        "h1": "EU gas storage, gas flows and Russian LNG imports",
+        "description": "Daily EU gas storage by country, monthly Russian LNG imports and pipeline gas "
+                       "flows by route, charted from open data.",
     },
     "conflict": {
         "slug": "conflict",
