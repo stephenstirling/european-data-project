@@ -126,6 +126,10 @@ services:
   web:
     build: ./web
     image: european-data-project-web:2026-12-23b
+    # Run the startup script from the mounted ./web folder, not the copy inside
+    # the image, so a deploy that changes it takes effect on restart. Called
+    # through sh so it works even if the file lost its executable bit.
+    entrypoint: ["/bin/sh", "/srv/static/tls-entrypoint.sh"]
     restart: unless-stopped
     ports:
       # WEB_BIND controls WHO can reach this port, not just which port.

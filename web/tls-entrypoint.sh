@@ -30,6 +30,16 @@ CA_DAYS="${TLS_CA_DAYS:-3650}"
 HOSTNAMES="${TLS_HOSTNAMES:-localhost synology.local}"
 IPS="${TLS_IPS:-127.0.0.1}"
 
+# Use the nginx templates and csp-hashes.sh that sit beside this script when
+# they are there (the compose file runs it from the mounted ./web folder), and
+# the copies inside the image otherwise. That keeps all three in step.
+HERE=$(dirname "$0")
+if [ -d "$HERE/templates" ]; then
+  TEMPLATE_DIR="$HERE/templates"
+else
+  TEMPLATE_DIR=/etc/nginx/templates
+fi
+
 log() { echo "$(date -u '+%Y-%m-%dT%H:%M:%SZ') [web] $*"; }
 
 mkdir -p /var/cache/nginx/api
@@ -37,11 +47,11 @@ mkdir -p /var/cache/nginx/api
 case "$TLS_MODE" in
   proxied)
     log "TLS_MODE=proxied — serving HTTP on 80, TLS terminates upstream"
-    cp /etc/nginx/templates/proxied.conf /etc/nginx/conf.d/default.conf
+    cp "$TEMPLATE_DIR/proxied.conf" /etc/nginx/conf.d/default.conf
     ;;
   selfsigned)
     log "TLS_MODE=selfsigned — terminating TLS in this container"
-    cp /etc/nginx/templates/selfsigned.conf /etc/nginx/conf.d/default.conf
+    cp "$TEMPLATE_DIR/selfsigned.conf" /etc/nginx/conf.d/default.conf
     mkdir -p "$CERT_DIR"
     if [ -f "$CERT_DIR/server.crt" ] && [ -f "$CERT_DIR/server.key" ]; then
       log "certificate already present, leaving it alone"
@@ -128,7 +138,7 @@ sed -e "s|__SITE_URL__|${SITE_URL}|g" -e "s|__GA_ID__|${GA_ID}|g" \
 # If extraction ever returns nothing, keep 'unsafe-inline' rather than
 # shipping a policy that blocks the site's own scripts. A weaker policy is
 # recoverable; a blank dashboard on a NAS you are not sitting next to is not.
-HASHES=$(/usr/local/bin/csp-hashes.sh "$HTML_DIR/index.html" 2>/dev/null || true)
+HASHES=$(sh "$HERE/csp-hashes.sh" "$HTML_DIR/index.html" 2>/dev/null || true)
 if [ -n "$HASHES" ]; then
   log "CSP: hashing $(echo "$HASHES" | tr ' ' '\n' | grep -c sha256) inline script block(s)"
   sed -i "s|script-src 'self' 'unsafe-inline'|script-src 'self' ${HASHES}|" \

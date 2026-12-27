@@ -659,9 +659,10 @@ must delete the old image under Image first.
 `app.js`, `index.html` or a flag takes effect on refresh. No Container
 Manager rebuild.
 
-A rebuild is still needed after changing anything the image actually
-contains: `api/`, `fetcher/`, `backup/`, the nginx templates, or the
-entrypoint. Container Manager, open the project, Action, Build.
+The startup script (`tls-entrypoint.sh`), `csp-hashes.sh` and the nginx
+templates are read from the same folder, so changing them needs a container
+restart. A rebuild is only needed after changing `backup/` or a `Dockerfile`,
+and for that you must delete the old image first, as above.
 
 Note that `web/index.html` is a **template**, not the served file. The
 entrypoint renders it with `SITE_URL` substituted into `/run/generated/`,

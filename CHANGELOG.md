@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The web container runs its startup script and nginx templates from the `web/`
+  folder, so a deploy that changes them takes effect on restart. Before this,
+  robots.txt kept leaving out `sitemap-topics.xml`. Needs the new
+  `docker-compose.yml` applied once.
 - Electricity price charts withdrawn: SMARD, the original source, asks that
   wholesale prices not be used while it reviews their licensing. The fetcher is
   off, and stored prices are no longer returned by the API.

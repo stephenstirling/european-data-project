@@ -86,7 +86,8 @@ Do not forward 8080 on the router. The proxy is the only public door.
 - Add the backup folder to Hyper Backup. The Postgres volume is not enough on
   its own — the GDELT history it holds cannot be re-fetched from anywhere.
 - Editing `web/style.css`, `web/app.js` or a flag takes effect on refresh.
-  Changing `api/`, `fetcher/` or `web/index.html` needs Action, Build.
+  Changing `api/`, `fetcher/`, `web/index.html`, the web startup script or the
+  nginx templates needs a restart.
 - Moving to a bought domain later is a new proxy rule, a new certificate and
   a changed `SITE_URL`. Nothing else in the stack changes.
 
