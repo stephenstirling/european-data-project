@@ -24,10 +24,17 @@ TOPICS = {
     },
     "energy": {
         "slug": "energy",
-        "title": "EU gas storage, gas flows and Russian LNG",
-        "h1": "EU gas storage, gas flows and Russian LNG imports",
-        "description": "Daily EU gas storage by country, monthly Russian LNG imports and pipeline gas "
+        "title": "EU gas storage and gas flows by route",
+        "h1": "EU gas storage and gas flows by route",
+        "description": "Daily EU gas storage by country, gas moving in and out of storage, and pipeline gas "
                        "flows by route, charted from open data.",
+    },
+    "russiangas": {
+        "slug": "russian-gas",
+        "title": "Russian LNG ban tracker: is gas still arriving?",
+        "h1": "Is Russian gas still arriving in the EU?",
+        "description": "Tracking the EU ban on Russian LNG from 1 January 2027: monthly imports, the deadlines, "
+                       "what the ban leaves out and where official data disagree.",
     },
     "conflict": {
         "slug": "conflict",

@@ -242,9 +242,27 @@ PANELS = {
         "measures": "Liquefied natural gas from Russia arriving in the EU each month. EU law ends these "
                      "imports from 1 January 2027, and Russian pipeline gas from autumn 2027.",
         "caveat": "Tanker cargoes only. Russian gas also arrives by the TurkStream pipeline, part of the "
-                   "Strandzha flow shown on this tab. Bruegel revises recent months. Eurostat's "
+                   "Strandzha flow shown on the Energy tab. Bruegel revises recent months. Eurostat's "
                    "monthly figures are lower: they show none for France, though Eurostat's annual "
                    "figures show France among the largest buyers.",
+        "days": 2200,
+    },
+    "eu_russian_lng_share": {
+        "title": "Russia's share of EU LNG imports",
+        "category": "energy",
+        "source_key": "bruegel-lng",
+        "stale_after_days": 80,
+        "kind": "timeseries",
+        "metric_name": "eu_lng_russia_share",
+        "country": "EU27_2020",
+        "aggregate": False,
+        "y_title": "% of all LNG imports",
+        "source": "Calculated from Bruegel, European natural gas imports, based on Bloomberg",
+        "cadence": "Monthly",
+        "measures": "Of all the liquefied natural gas arriving in the EU each month, the percentage "
+                     "that came from Russia.",
+        "caveat": "A falling share can mean less Russian gas or more gas from elsewhere, so read it "
+                   "with the volume chart. Pipeline gas is not included.",
         "days": 2200,
     },
 

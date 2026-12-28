@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New page, /russian-gas/: whether Russian LNG still reaches the EU, the legal
+  deadlines, what the ban leaves out and where official figures disagree. Adds a
+  chart of Russia's share of EU LNG imports. The LNG chart moved there from Energy.
 - Electricity price charts withdrawn: SMARD, the original source, asks that
   wholesale prices not be used while it reviews their licensing. The fetcher is
   off, and stored prices are no longer returned by the API.

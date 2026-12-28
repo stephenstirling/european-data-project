@@ -52,6 +52,16 @@ def run():
                     metadata={"dataset": "Bruegel, European natural gas imports"},
                 )
                 count += 1
+            total = float(row["all_lng_mcm"])
+            if total > 0:
+                upsert_metric(
+                    cur, source="bruegel-lng", category="energy", metric_name="eu_lng_russia_share",
+                    country="EU27_2020",
+                    period_start=dt.date(year, month, 1),
+                    period_end=dt.date(year, month, calendar.monthrange(year, month)[1]),
+                    value=round(100 * float(row["russia_mcm"]) / total, 1), unit="percent",
+                    metadata={"dataset": "Bruegel, European natural gas imports", "derived": True},
+                )
         commit(conn)
     log.info("upserted %d LNG import rows", count)
 

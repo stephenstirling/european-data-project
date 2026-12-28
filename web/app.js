@@ -1004,3 +1004,10 @@ async function init() {
 }
 
 init();
+
+// Text that changes on a known date, such as the day a ban starts:
+// data-until hides an element from that moment, data-from shows it.
+(function datedText(now) {
+  document.querySelectorAll('[data-until]').forEach((el) => { el.hidden = now >= Date.parse(el.dataset.until); });
+  document.querySelectorAll('[data-from]').forEach((el) => { el.hidden = now < Date.parse(el.dataset.from); });
+})(Date.now());

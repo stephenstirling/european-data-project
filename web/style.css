@@ -311,6 +311,7 @@ body {
 .rail-link[data-accent="ukraine"]   { --tab: var(--ukraine); }
 .rail-link[data-accent="accession"] { --tab: var(--accession); }
 .rail-link[data-accent="energy"]    { --tab: var(--energy); }
+.rail-link[data-accent="russiangas"] { --tab: #e0703f; }
 .rail-link[data-accent="conflict"]  { --tab: var(--conflict); }
 .rail-link[data-accent="migration"] { --tab: var(--migration); }
 .rail-link[data-accent="cyber"]     { --tab: var(--cyber); }
@@ -454,6 +455,7 @@ body {
 .block[data-accent="ukraine"]   { --accent: var(--ukraine); }
 .block[data-accent="accession"] { --accent: var(--accession); }
 .block[data-accent="energy"]    { --accent: var(--energy); }
+.block[data-accent="russiangas"] { --accent: var(--energy); }
 .block[data-accent="conflict"]  { --accent: var(--conflict); }
 .block[data-accent="migration"] { --accent: var(--migration); }
 .block[data-accent="cyber"]     { --accent: var(--cyber); }
@@ -1038,6 +1040,7 @@ html:has(.consent:not([hidden])) { scroll-padding-bottom: 170px; }
 .cx-context { max-width: var(--content-max); margin: 20px 0; padding: 14px 18px; background: var(--panel); border: 1px solid var(--rule); }
 .cx-context ul { margin: 8px 0 10px; padding-left: 18px; font-family: var(--prose); font-size: 15px; line-height: 1.6; color: var(--dim); max-width: 86ch; }
 .cx-context li { margin-bottom: 6px; }
+.verdict { margin: 10px 0; padding-left: 12px; border-left: 3px solid var(--accent, var(--amber)); font-family: var(--prose); font-size: 20px; line-height: 1.4; color: var(--text); max-width: 60ch; }
 .cx-context a { color: inherit; text-decoration: underline; }
 .cx-context strong { color: var(--text); font-weight: 500; }
 
