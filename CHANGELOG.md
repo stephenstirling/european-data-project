@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Finland: police confirmed on 27 December that the object was a Russian Kh-101.
+- Barič: death toll updated to 20, and the claims about who was responsible
+  reworded to show they are preliminary.
 - New page, /russian-gas/: whether Russian LNG still reaches the EU, the legal
   deadlines, what the ban leaves out and where official figures disagree. Adds a
   chart of Russia's share of EU LNG imports. The LNG chart moved there from Energy.
