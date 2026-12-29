@@ -76,7 +76,7 @@ services:
 
   api:
     build: ./api
-    image: european-data-project-api:2026-12-23
+    image: european-data-project-api:2026-12-28
     # Same reasoning as the fetcher: mount the code so a Restart picks it up.
     volumes:
       - ./api:/app:ro
@@ -91,8 +91,11 @@ services:
     environment:
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:-edp}
-      POSTGRES_USER: ${POSTGRES_USER:-edp}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a password in .env}
+      # The API only reads, so it gets its own login that cannot change anything
+      # (see db/readonly-role.sql). Until both API_DB_ values are set in .env it
+      # falls back to the main login, so this file is safe to deploy first.
+      POSTGRES_USER: ${API_DB_USER:-${POSTGRES_USER:-edp}}
+      POSTGRES_PASSWORD: ${API_DB_PASSWORD:-${POSTGRES_PASSWORD:?set a password in .env}}
     depends_on:
       db:
         condition: service_healthy
@@ -125,7 +128,7 @@ services:
 
   web:
     build: ./web
-    image: european-data-project-web:2026-12-23b
+    image: european-data-project-web:2026-12-28
     restart: unless-stopped
     ports:
       # WEB_BIND controls WHO can reach this port, not just which port.
@@ -206,7 +209,7 @@ services:
   # can read code and nothing else.
   updater:
     build: ./updater
-    image: european-data-project-updater:2026-12-23
+    image: european-data-project-updater:2026-12-28
     restart: unless-stopped
     read_only: true
     tmpfs:

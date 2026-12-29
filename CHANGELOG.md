@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The API can use its own database login that can only read. See
+  db/readonly-role.sql. plotly.py 7.3.0 and Alpine 3.25.
 - Finland: police confirmed on 27 December that the object was a Russian Kh-101.
 - Barič: death toll updated to 20, and the claims about who was responsible
   reworded to show they are preliminary.
