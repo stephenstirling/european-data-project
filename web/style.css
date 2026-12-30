@@ -316,6 +316,7 @@ body {
 .rail-link[data-accent="migration"] { --tab: var(--migration); }
 .rail-link[data-accent="cyber"]     { --tab: var(--cyber); }
 .rail-link[data-accent="defense"]   { --tab: var(--defense); }
+.rail-link[data-accent="incidents"] { --tab: #3f9c93; }
 .rail-link[data-accent="elections"] { --tab: var(--elections); }
 .rail-link[data-accent="support"]   { --tab: var(--support); }
 .rail-link[data-accent="sources"]   { --tab: #6f9fc9; }
@@ -460,6 +461,7 @@ body {
 .block[data-accent="migration"] { --accent: var(--migration); }
 .block[data-accent="cyber"]     { --accent: var(--cyber); }
 .block[data-accent="defense"]   { --accent: var(--defense); }
+.block[data-accent="incidents"] { --accent: #3f9c93; }
 .block[data-accent="elections"] { --accent: var(--elections); }
 .block[data-accent="support"]   { --accent: var(--support); }
 
@@ -1041,6 +1043,17 @@ html:has(.consent:not([hidden])) { scroll-padding-bottom: 170px; }
 .cx-context ul { margin: 8px 0 10px; padding-left: 18px; font-family: var(--prose); font-size: 15px; line-height: 1.6; color: var(--dim); max-width: 86ch; }
 .cx-context li { margin-bottom: 6px; }
 .verdict { margin: 10px 0; padding-left: 12px; border-left: 3px solid var(--accent, var(--amber)); font-family: var(--prose); font-size: 20px; line-height: 1.4; color: var(--text); max-width: 60ch; }
+.case-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; line-height: 1.45; color: var(--dim); }
+.case-table th, .case-table td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-top: 1px solid var(--rule); }
+.case-table thead th { border-top: 0; font-weight: 500; color: var(--faint); }
+.case-table tbody th { width: 34%; font-weight: 500; color: var(--text); }
+@media (max-width: 700px) {
+  .case-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .case-table, .case-table tbody, .case-table tr, .case-table th, .case-table td { display: block; width: auto; }
+  .case-table tr { border-top: 1px solid var(--rule); padding: 10px 0; }
+  .case-table tbody th, .case-table td { border: 0; padding: 2px 0; width: auto; }
+  .case-table td::before { content: attr(data-label) ": "; color: var(--faint); }
+}
 .cx-context a { color: inherit; text-decoration: underline; }
 .cx-context strong { color: var(--text); font-weight: 500; }
 

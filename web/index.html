@@ -69,7 +69,7 @@
 <!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
      browser cache, so without it a returning visitor keeps the OLD stylesheet
      against NEW markup. Bump the value whenever style.css or app.js changes. -->
-<link rel="stylesheet" href="style.css?v=20261228a">
+<link rel="stylesheet" href="style.css?v=20261229a">
 <script>
   // Applied before first paint to avoid a flash of the wrong theme.
   // Dark is the default; the OS preference is not consulted. Light is opt-in
@@ -181,6 +181,8 @@
          aria-controls="cyber" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.300 10.500V7.300a5.700 5.700 0 0 1 11.400 0v3.200h-3V7.300a2.700 2.700 0 0 0-5.400 0v3.200z" class="b"/><rect x="3.400" y="9.800" width="17.200" height="13" rx="2.800" class="a"/><circle cx="12" cy="15" r="2" class="c"/><path d="M11 15.500h2l.5 4.200h-3z" class="c"/></svg>Cyber</a>
       <a href="/defence/" class="rail-link" data-accent="defense" role="tab"
          aria-controls="defense" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l9 3.300v6.900c0 5.700-3.700 9.800-9 11.800-5.300-2-9-6.100-9-11.800V4.300z" class="a"/><path d="M12 1l9 3.300v6.900c0 5.700-3.700 9.800-9 11.800z" class="b"/><path d="M7.700 11.700l3 3 5.600-5.800" class="line"/></svg>Defence</a>
+      <a href="/incident-record/" class="rail-link" data-accent="incidents" role="tab"
+         aria-controls="incidents" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 1.500h11.500L20.500 6.500v16H4z" class="a"/><path d="M15.500 1.500v5h5z" class="b"/><path d="M8 13.200l2.900 2.900 5.300-5.800" class="line"/></svg>Incidents</a>
       <a href="/elections/" class="rail-link" data-accent="elections" role="tab"
          aria-controls="elections" aria-selected="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.200 1.500h9.600v11H7.200z" class="k-paper"/><path d="M9.500 6l1.800 1.800L14.700 4.300" class="tick"/><path d="M3.700 10.500h16.600l2 4.200H1.700z" class="b"/><rect x="1.700" y="13.200" width="20.600" height="9.500" rx="1.600" class="a"/><rect x="7" y="15.200" width="10" height="1.900" rx=".95" class="c"/></svg>Elections</a>
       <a href="#sources" class="rail-link" data-accent="sources" role="tab"
@@ -608,6 +610,151 @@
       </div>
       <div class="grid grid-1">
         <div class="feed" data-feed="defense"></div>
+      </div>
+    </section>
+
+    <section class="block" id="incidents" data-accent="incidents" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Incident record</h2>
+        <p class="block-intro">
+          When something breaks or burns in Europe, sabotage is often suspected
+          within hours. The answer can take years. This page follows well-known
+          cases from the first claim to what investigators and courts found.
+        </p>
+      </div>
+      <div class="cx-context">
+        <h3 class="panel-title">How nine cases have held up</h3>
+        <p class="verdict">One was ruled an accident, one probably was, and one could not be settled. Two ended in convictions. Four are still in court or open to appeal.</p>
+        <table class="case-table">
+          <thead><tr><th scope="col">Case</th><th scope="col">Cause</th><th scope="col">Who did it</th><th scope="col">Who ordered it</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Nord Stream pipelines, September 2022</th><td data-label="Cause">Deliberate</td><td data-label="Who did it">Charged, not proven</td><td data-label="Who ordered it">Officially attributed to Ukrainian state agencies; Kyiv denies it</td></tr>
+          <tr><th scope="row">Warehouse fire in Leyton, London, March 2024</th><td data-label="Cause">Deliberate</td><td data-label="Who did it">Proven in court</td><td data-label="Who ordered it">Officially attributed to the Wagner Group, by prosecutors; Moscow denies such claims</td></tr>
+          <tr><th scope="row">IKEA fire in Vilnius, May 2024</th><td data-label="Cause">Deliberate</td><td data-label="Who did it">Proven in court, final</td><td data-label="Who ordered it">Officially attributed to Russian military intelligence; Moscow denies such claims</td></tr>
+          <tr><th scope="row">Exploding parcels in Germany, Poland and Britain, July 2024</th><td data-label="Cause">Deliberate</td><td data-label="Who did it">Charged, not proven</td><td data-label="Who ordered it">Officially attributed to Russian military intelligence, by prosecutors; Moscow denies it</td></tr>
+          <tr><th scope="row">Yi Peng 3 and two Baltic cables, November 2024</th><td data-label="Cause">Could not be determined</td><td data-label="Who did it">A ship is officially suspected</td><td data-label="Who ordered it">No one named</td></tr>
+          <tr><th scope="row">Cargo plane crash in Vilnius, November 2024</th><td data-label="Cause">Not established; probably an accident</td><td data-label="Who did it">No one named</td><td data-label="Who ordered it">No one named</td></tr>
+          <tr><th scope="row">Eagle S and the Estlink 2 cable, December 2024</th><td data-label="Cause">Not established</td><td data-label="Who did it">Charged, not proven</td><td data-label="Who ordered it">No one named</td></tr>
+          <tr><th scope="row">Vezhen and the Gotland&ndash;Ventspils cable, January 2025</th><td data-label="Cause">Accident</td><td data-label="Who did it">A ship&rsquo;s anchor, not on purpose</td><td data-label="Who ordered it">No one named</td></tr>
+          <tr><th scope="row">Fitburg and the Gulf of Finland cables, December 2025</th><td data-label="Cause">Deliberate; court ruling not final</td><td data-label="Who did it">Convicted, not final</td><td data-label="Who ordered it">No one named</td></tr>
+          </tbody>
+        </table>
+        <p class="panel-caveat">These cases were chosen, so they are not a count of attacks in Europe and say nothing about how many Russia or anyone else has carried out. Written by hand and last checked on 29 December 2026. <span data-from="2027-02-28T00:00:00+01:00" hidden><strong>Not checked in the past 60 days, so some entries may be out of date.</strong></span></p>
+      </div>
+      <article class="cx-context">
+        <h3 class="panel-title">Nord Stream pipelines, September 2022</h3>
+        <p class="verdict">On trial in Hamburg. Nothing has been proven.</p>
+        <ul>
+          <li><strong>26 September 2022.</strong> Explosions badly damaged the Nord Stream 1 and 2 gas pipelines in the Baltic Sea.</li>
+          <li><strong>30 June 2026.</strong> German federal prosecutors <a href="https://www.generalbundesanwalt.de/SharedDocs/Pressemitteilungen/EN/2026/Pressemitteilung-vom-02-07-2026-engl.html?nn=677796" rel="noopener">charged a former Ukrainian officer</a>, alleging that his group acted &ldquo;by order of Ukrainian state agencies&rdquo;.</li>
+          <li><strong>19 August 2026.</strong> A <a href="https://www.generalbundesanwalt.de/SharedDocs/Pressemitteilungen/DE/2026/Pressemitteilung-vom-19-08-2026.html" rel="noopener">second suspect was arrested</a>.</li>
+          <li><strong>14 October 2026.</strong> The first trial <a href="https://www.aljazeera.com/news/2026/10/14/ukrainian-ex-officer-goes-on-trial-in-germany-over-nord-stream-blasts" rel="noopener">opened in Hamburg</a>. It is expected to run into 2027.</li>
+        </ul>
+        <p class="panel-caveat">The defendant denies any involvement, and so does Ukraine&rsquo;s government.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Warehouse fire in Leyton, London, March 2024</h3>
+        <p class="verdict">Six people were jailed. We have not found any record of an appeal.</p>
+        <ul>
+          <li><strong>20 March 2024.</strong> A warehouse holding aid and satellite equipment for Ukraine was set on fire.</li>
+          <li><strong>24 October 2025.</strong> Six people were <a href="https://www.cps.gov.uk/node/27578" rel="noopener">jailed for between 7 and 17 years</a> in connection with the case. Prosecutors said the organiser acted for the Wagner Group, a private military company they called &ldquo;intimately connected to the Russian state&rdquo;. The three men recruited for the attack did not know who it was for.</li>
+        </ul>
+        <p class="panel-caveat">Moscow <a href="https://www.aol.com/articles/lithuania-prosecutes-five-people-over-112616318.html" rel="noopener">has always denied</a> being behind attacks of this kind in Europe.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">IKEA fire in Vilnius, May 2024</h3>
+        <p class="verdict">The conviction is final. Who ordered the attack has not been tested in the same way.</p>
+        <ul>
+          <li><strong>9 May 2024.</strong> A device started a fire in the store.</li>
+          <li><strong>17 March 2025.</strong> Lithuanian prosecutors <a href="https://www.yahoo.com/news/lithuania-suspects-russia-behind-arson-142545221.html" rel="noopener">said Russian military intelligence was behind it</a>.</li>
+          <li><strong>24 November 2025.</strong> A court <a href="https://www.lrt.lt/en/news-in-english/19/2755273/man-sentenced-in-lithuania-over-attack-on-behalf-of-russian-intelligence" rel="noopener">sentenced one person to three years and four months</a>. Reports differ on whether the court itself found a Russian link or only prosecutors claimed one. We have not read the judgment.</li>
+          <li><strong>29 December 2025.</strong> The court said the convicted person <a href="https://www.15min.lt/naujiena/aktualu/nusikaltimaiirnelaimes/terorizmo-ir-ikea-vilniuje-padegimo-byla-netiketai-jau-baigta-59-2591566" rel="noopener">would not appeal</a>.</li>
+        </ul>
+        <p class="panel-caveat">Moscow <a href="https://www.aol.com/articles/lithuania-prosecutes-five-people-over-112616318.html" rel="noopener">has always denied</a> being behind attacks of this kind in Europe.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Exploding parcels in Germany, Poland and Britain, July 2024</h3>
+        <p class="verdict">On trial in Lithuania, with charges in Poland. We have not found a verdict.</p>
+        <ul>
+          <li><strong>20&ndash;22 July 2024.</strong> Parcels sent from Vilnius caught fire at a depot in Leipzig, on a lorry in Poland and at a depot in Birmingham.</li>
+          <li><strong>16 January 2026.</strong> Poland announced <a href="https://notesfrompoland.com/2026/01/16/poland-charges-five-over-plot-to-send-explosive-courier-packages-on-behalf-of-russia/" rel="noopener">charges against five people</a>, saying they acted for Russian intelligence.</li>
+          <li><strong>6 March 2026.</strong> European agencies said <a href="https://www.aol.com/articles/lithuania-prosecutes-five-people-over-112616318.html" rel="noopener">22 suspects had been identified</a>. They described the role of Russian military intelligence as suspected.</li>
+          <li><strong>17 April 2026.</strong> Five people <a href="https://ca.news.yahoo.com/trial-five-men-accused-sending-171820263.html" rel="noopener">went on trial in Vilnius</a>.</li>
+        </ul>
+        <p class="panel-caveat">All five defendants in Vilnius <a href="https://www.baltictimes.com/vilnius_court_continues_hearing_in_terrorism_trial_over_incendiary_device_shipments/" rel="noopener">deny the charges</a>. Moscow <a href="https://www.aol.com/articles/lithuania-prosecutes-five-people-over-112616318.html" rel="noopener">denies involvement</a>.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Yi Peng 3 and two Baltic cables, November 2024</h3>
+        <p class="verdict">Accident investigators could not say whether it was deliberate.</p>
+        <ul>
+          <li><strong>17&ndash;18 November 2024.</strong> Two cables in Swedish waters were damaged. A Chinese bulk carrier was suspected of dragging its anchor over them.</li>
+          <li><strong>20 December 2024.</strong> The Swedish prosecutor said China had <a href="https://www.gp.se/nyheter/sverige/aklagare-nekades-ga-ombord-pa-yi-peng-3.16ac2cc5-6681-5ea0-8730-9b44f8986f45" rel="noopener">not allowed him to investigate on board</a>.</li>
+          <li><strong>15 April 2025.</strong> Sweden&rsquo;s accident investigators said they <a href="https://therecord.media/sweden-report-chinese-ship-baltic-sea-cable" rel="noopener">could not rule out either an accident or sabotage</a>. They had no access to the ship&rsquo;s voyage recorder, and Chinese officials sat in on crew interviews.</li>
+        </ul>
+        <p class="panel-caveat">We have not found the outcome of Sweden&rsquo;s separate criminal investigation, or a public answer from the ship&rsquo;s owner.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Cargo plane crash in Vilnius, November 2024</h3>
+        <p class="verdict">Prosecutors think it was human error. We have not found the final safety report.</p>
+        <ul>
+          <li><strong>25 November 2024.</strong> Germany&rsquo;s foreign minister <a href="https://gulfnews.com/world/europe/germany-fears-outside-hand-in-deadly-lithuania-jet-crash-1.1732559450171" rel="noopener">asked whether it was an accident or &ldquo;another hybrid incident&rdquo;</a>. Lithuania&rsquo;s defence minister said there were no signs of sabotage.</li>
+          <li><strong>20 December 2024.</strong> Lithuanian investigators said the flight recorders showed <a href="https://www.aerotime.aero/articles/lithuania-finds-no-unlawful-interference-in-dhl-crash" rel="noopener">no evidence of unlawful interference</a>.</li>
+          <li><strong>26 March 2025.</strong> Prosecutors said <a href="https://www.yahoo.com/news/investigators-lithuania-cite-human-error-131935821.html" rel="noopener">human error was the likely cause</a>.</li>
+          <li><strong>18 November 2025.</strong> Safety investigators said the <a href="https://sia.lrv.lt/public/canonical/1763460254/677/2025-11-18_Interim_Statement_to_the_accident_of_Boeing_737-400SF,_EC-MFE.pdf" rel="noopener">final report was still being prepared</a>.</li>
+        </ul>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Eagle S and the Estlink 2 cable, December 2024</h3>
+        <p class="verdict">Waiting for Finland&rsquo;s Supreme Court. No court has ruled on whether it was deliberate.</p>
+        <ul>
+          <li><strong>25 December 2024.</strong> The tanker&rsquo;s anchor damaged a power cable and four telecoms cables in the Gulf of Finland.</li>
+          <li><strong>11 August 2025.</strong> Finland <a href="https://www.triplefrontiers.com/investigations/baltic-sea-cable-cuts-investigations/" rel="noopener">charged the captain and two officers</a>.</li>
+          <li><strong>3 October 2025.</strong> The district court dismissed the case, saying Finland did not have jurisdiction.</li>
+          <li><strong>27 August 2026.</strong> The appeal court <a href="https://www.tuomioistuimet.fi/ajankohtaista/tiedotteet/tiedote-hovioikeuden-paatoksesta-ns-eagle-s-aluksen-asiassa-r-16-2025-2572/" rel="noopener">overturned that and sent the case back</a>. It <a href="https://www.lkoslaw.fi/insights/params/post/5301548/anchor-cable-jurisdiction-the-eagle-s-appeal-and-unclos-article-97" rel="noopener">did not rule on guilt</a>.</li>
+          <li><strong>27 October 2026.</strong> The officers were reported to be <a href="https://yle.fi/a/74-20253528" rel="noopener">asking the Supreme Court to hear an appeal</a>. We have not found a decision.</li>
+        </ul>
+        <p class="panel-caveat">The officers deny the charges.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Vezhen and the Gotland&ndash;Ventspils cable, January 2025</h3>
+        <p class="verdict">Ruled an accident by the Swedish prosecutor.</p>
+        <ul>
+          <li><strong>26 January 2025.</strong> The cable was found damaged. Sweden opened an aggravated sabotage case and <a href="https://www.triplefrontiers.com/investigations/baltic-sea-cable-cuts-investigations/" rel="noopener">seized the ship</a>.</li>
+          <li><strong>3 February 2025.</strong> The prosecutor said it was not sabotage, and the ship was released.</li>
+          <li><strong>13 October 2025.</strong> The prosecutor <a href="https://www.aklagare.se/for-media/pressmeddelanden/2025/oktober/forundersokning-om-grovt-sabotage-av-kommunikationskabel-laggs-ned/" rel="noopener">closed the case</a>, blaming heavy weather, technical faults and suspected poor seamanship.</li>
+        </ul>
+        <p class="panel-caveat">Latvia has its own investigation. We have not found its result.</p>
+      </article>
+      <article class="cx-context">
+        <h3 class="panel-title">Fitburg and the Gulf of Finland cables, December 2025</h3>
+        <p class="verdict">Two crew members were convicted, and the captain&rsquo;s lawyer has said he will appeal.</p>
+        <ul>
+          <li><strong>31 December 2025.</strong> Two telecoms cables were damaged, and Finland seized the ship.</li>
+          <li><strong>15 June 2026.</strong> The captain and boatswain <a href="https://www.triplefrontiers.com/investigations/baltic-sea-cable-cuts-investigations/" rel="noopener">were charged</a>.</li>
+          <li><strong>5 November 2026.</strong> Helsinki District Court <a href="https://www.lkoslaw.fi/insights/params/post/5354868/fitburg-subsea-cable-damage-ruling" rel="noopener">convicted both of aggravated sabotage</a>. It found they must have known the anchor was down. Prosecutors did not claim that they lowered it.</li>
+        </ul>
+        <p class="panel-caveat">Nothing we have read says who, if anyone, gave an order.</p>
+      </article>
+      <div class="cx-context">
+        <h3 class="panel-title">What the labels mean</h3>
+        <ul>
+          <li><strong>Cause.</strong> &ldquo;Deliberate&rdquo; and &ldquo;accident&rdquo; are used only when an investigating authority or a court has said so. Otherwise the cause is not established, or could not be determined.</li>
+          <li><strong>Officially suspected.</strong> A named public body says it suspects someone.</li>
+          <li><strong>Officially attributed.</strong> A government, prosecutor or other investigating authority says who was responsible. That is a claim, not proof.</li>
+          <li><strong>Charged, not proven.</strong> People are accused in court, and no court has found them guilty.</li>
+          <li><strong>Proven in court.</strong> There is a conviction. We say so if it can still be appealed.</li>
+        </ul>
+      </div>
+      <div class="cx-context">
+        <h3 class="panel-title">How this record is kept</h3>
+        <ul>
+          <li><strong>What gets in.</strong> Physical incidents in Europe since 24 February 2022, outside Ukraine, Russia and Belarus, where a named authority or a major news agency publicly raised hostile action by a state. Claims made only by unnamed officials are left out, and so are cyberattacks.</li>
+          <li><strong>Any culprit.</strong> A case stays in if the evidence points away from Russia, or to an accident.</li>
+          <li><strong>Old claims stay.</strong> New findings are added as dated lines. Earlier claims are not removed when they turn out to be wrong.</li>
+          <li><strong>Names.</strong> Private individuals are not named, even after a conviction.</li>
+          <li><strong>Sources.</strong> Court and prosecutor statements are used where we could open them, and news reports elsewhere. We have not read the full judgments.</li>
+          <li><strong>Newer cases.</strong> The missile shot down over Finland and the explosions at Bari&#269; in Serbia, both in December 2026, are covered on the <a href="/defence/">Defence page</a>.</li>
+        </ul>
       </div>
     </section>
 

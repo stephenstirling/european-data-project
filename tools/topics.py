@@ -64,6 +64,13 @@ TOPICS = {
         "description": "Defence spending as a share of GDP and per person for NATO and EU countries, compared "
                        "across NATO, Eurostat and SIPRI figures.",
     },
+    "incidents": {
+        "slug": "incident-record",
+        "title": "Sabotage claims in Europe: how they held up",
+        "h1": "Sabotage claims in Europe: how they held up",
+        "description": "Nord Stream, cut Baltic cables, arson and exploding parcels: what was first claimed, "
+                       "what courts and investigators found, and what is still open.",
+    },
     "elections": {
         "slug": "elections",
         "title": "European elections: calendar, results and EU stance",

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New page, /incident-record/: nine suspected sabotage cases, from the first claim
+  to what investigators and courts found, with separate labels for the cause, who
+  did it and who ordered it.
 - The API can use its own database login that can only read. See
   db/readonly-role.sql. plotly.py 7.3.0 and Alpine 3.25.
 - Finland: police confirmed on 27 December that the object was a Russian Kh-101.
