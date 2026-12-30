@@ -25,5 +25,6 @@ COPY migration/ /srv/static/migration/
 COPY cyber/ /srv/static/cyber/
 COPY defence/ /srv/static/defence/
 COPY elections/ /srv/static/elections/
+COPY russian-gas/ /srv/static/russian-gas/
 
 ENTRYPOINT ["/usr/local/bin/tls-entrypoint.sh"]
