@@ -474,26 +474,27 @@ const FEED_TITLES = {
 
 // Requests take turns, a few at a time. Clicking quickly through the sections
 // used to send dozens at once, and the server refuses one visitor that many.
-// The section opened last goes first, so nobody waits for charts they left.
+// Whatever is on screen goes first, so nobody waits for charts they left.
 const Requests = {
   MAX: 6,
   RETRY_MS: [800, 2000, 5000],
   BUSY: [429, 502, 503, 504],
   active: 0,
-  turn: 0,
   waiting: [],
 
-  slot() {
+  // `el` is the panel or list the data is for; without one it always counts as
+  // on screen.
+  slot(el) {
     return new Promise(go => {
-      this.waiting.push({ go, turn: this.turn });
+      this.waiting.push({ go, el });
       this.next();
     });
   },
 
   next() {
     if (this.active >= this.MAX || !this.waiting.length) return;
-    let pick = 0;
-    this.waiting.forEach((w, i) => { if (w.turn > this.waiting[pick].turn) pick = i; });
+    const onScreen = this.waiting.findIndex(w => !w.el || !w.el.closest('[hidden]'));
+    const pick = Math.max(onScreen, 0);
     this.active += 1;
     this.waiting.splice(pick, 1)[0].go();
   },
@@ -504,11 +505,11 @@ const Requests = {
   },
 };
 
-async function getJSON(path) {
+async function getJSON(path, el) {
   for (let attempt = 0; ; attempt += 1) {
     let problem;
     let retry = true;
-    await Requests.slot();
+    await Requests.slot(el);
     try {
       const res = await fetch(`${API}${path}`);
       if (res.ok) return await res.json();
@@ -796,7 +797,7 @@ async function renderPanel(el) {
     // a compact figure and leans on the readings cards below it instead.
     const compact = el.hasAttribute('data-responsive-map')
       && window.matchMedia('(max-width: 640px)').matches;
-    const fig = await getJSON(`/api/chart/${name}?theme=${Theme.current()}${compact ? '&compact=1' : ''}`);
+    const fig = await getJSON(`/api/chart/${name}?theme=${Theme.current()}${compact ? '&compact=1' : ''}`, el);
     const c = fig.context || {};
     const f = fig.freshness || {};
 
@@ -901,7 +902,7 @@ async function renderFeed(el) {
     const limit = el.dataset.limit || 6;
     const rows = await getJSON(el.dataset.upcoming
       ? `/api/events?category=${category}&upcoming=true&limit=12`
-      : `/api/events?category=${category}&limit=${limit}${since}`);
+      : `/api/events?category=${category}&limit=${limit}${since}`, el);
     if (!rows.length) {
       list.innerHTML = el.dataset.upcoming
         ? '<div class="feed-empty">No upcoming votes on the calendar.</div>'
@@ -946,7 +947,6 @@ const Router = {
     const panels = [...document.querySelectorAll('.block[role="tabpanel"]')];
     const target = panels.find(p => p.id === id) || panels[0];
     if (!target) return;
-    Requests.turn += 1;
 
     panels.forEach(p => { p.hidden = p !== target; });
     this.tabs().forEach(a => {
