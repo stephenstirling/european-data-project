@@ -15,6 +15,8 @@ import io
 import json
 import os
 import re
+import threading
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from typing import Annotated, Optional
 
@@ -33,14 +35,32 @@ app.add_middleware(
 )
 
 
+# The API's own database login allows 20 connections, and the whole database 40.
+# A burst of charts could ask for more than that and fail, so requests queue here
+# for one of a fixed number instead. Well under 20, to leave room for a restart.
+_DB_SLOTS = threading.BoundedSemaphore(12)
+
+
+@contextmanager
 def get_conn():
-    return psycopg2.connect(
-        host=os.environ.get("POSTGRES_HOST", "db"),
-        port=os.environ.get("POSTGRES_PORT", "5432"),
-        dbname=os.environ["POSTGRES_DB"],
-        user=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-    )
+    """One connection for the length of a `with` block, then closed.
+
+    psycopg2's own `with conn:` ends the transaction but leaves the connection
+    open. Never nest these: a request must not hold one slot and wait for another.
+    """
+    with _DB_SLOTS:
+        conn = psycopg2.connect(
+            host=os.environ.get("POSTGRES_HOST", "db"),
+            port=os.environ.get("POSTGRES_PORT", "5432"),
+            dbname=os.environ["POSTGRES_DB"],
+            user=os.environ["POSTGRES_USER"],
+            password=os.environ["POSTGRES_PASSWORD"],
+        )
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
 
 # ---------------------------------------------------------------------------

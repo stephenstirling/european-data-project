@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Charts no longer fail when sections are opened quickly: the page makes six
+  requests at a time and retries when the server is busy, and the API queues for
+  database connections and closes each one.
 - New page, /incident-record/: nine suspected sabotage cases, from the first claim
   to what investigators and courts found, with separate labels for the cause, who
   did it and who ordered it.

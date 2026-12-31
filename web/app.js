@@ -472,10 +472,57 @@ const FEED_TITLES = {
   election_results: 'Recent national votes',
 };
 
+// Requests take turns, a few at a time. Clicking quickly through the sections
+// used to send dozens at once, and the server refuses one visitor that many.
+// The section opened last goes first, so nobody waits for charts they left.
+const Requests = {
+  MAX: 6,
+  RETRY_MS: [800, 2000, 5000],
+  BUSY: [429, 502, 503, 504],
+  active: 0,
+  turn: 0,
+  waiting: [],
+
+  slot() {
+    return new Promise(go => {
+      this.waiting.push({ go, turn: this.turn });
+      this.next();
+    });
+  },
+
+  next() {
+    if (this.active >= this.MAX || !this.waiting.length) return;
+    let pick = 0;
+    this.waiting.forEach((w, i) => { if (w.turn > this.waiting[pick].turn) pick = i; });
+    this.active += 1;
+    this.waiting.splice(pick, 1)[0].go();
+  },
+
+  done() {
+    this.active -= 1;
+    this.next();
+  },
+};
+
 async function getJSON(path) {
-  const res = await fetch(`${API}${path}`);
-  if (!res.ok) throw new Error(`${path} -> ${res.status}`);
-  return res.json();
+  for (let attempt = 0; ; attempt += 1) {
+    let problem;
+    let retry = true;
+    await Requests.slot();
+    try {
+      const res = await fetch(`${API}${path}`);
+      if (res.ok) return await res.json();
+      problem = new Error(`${path} -> ${res.status}`);
+      retry = Requests.BUSY.includes(res.status);
+    } catch (err) {
+      problem = err;
+    } finally {
+      Requests.done();
+    }
+    // A busy server or a dropped connection is worth another try; a 404 is not.
+    if (!retry || attempt >= Requests.RETRY_MS.length) throw problem;
+    await new Promise(r => setTimeout(r, Requests.RETRY_MS[attempt] * (0.75 + Math.random() / 2)));
+  }
 }
 
 // Bundled flag PNGs in web/flags/, not emoji: emoji flags render as bare
@@ -899,6 +946,7 @@ const Router = {
     const panels = [...document.querySelectorAll('.block[role="tabpanel"]')];
     const target = panels.find(p => p.id === id) || panels[0];
     if (!target) return;
+    Requests.turn += 1;
 
     panels.forEach(p => { p.hidden = p !== target; });
     this.tabs().forEach(a => {
@@ -998,7 +1046,7 @@ async function init() {
   Consent.init();
   Theme.init();
   startClock();
-  await renderTicker();
+  renderTicker();      // not awaited: the menu must work even if this is slow
   initHealth();
   Router.init();
 }
