@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Russian gas page updated for the first day of the LNG ban: the last cargoes, the
+  court challenges, and a source that disagrees with the 2026 trend.
 - Charts no longer fail when sections are opened quickly: the page makes six
   requests at a time and retries when the server is busy, and the API queues for
   database connections and closes each one.
