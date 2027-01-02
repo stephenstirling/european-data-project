@@ -1203,3 +1203,72 @@ span.tag { cursor: default; margin-left: 0; }
   .panel-head { flex-wrap: wrap; row-gap: 5px; }
   .panel-head-r { flex: 1 1 100%; justify-content: space-between; }
 }
+
+/* ======================================================= phone layout === */
+.nav-toggle, .phone-only { display: none; }
+a.tick { color: inherit; text-decoration: none; }
+a.tick:hover { background: var(--raise); }
+a.tick:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+
+@media (max-width: 760px) {
+  .wide-only { display: none; }
+  .phone-only { display: inline; }
+
+  /* Sections button, in the place the clock takes on a wide screen. */
+  .rail-foot { display: none; }
+  .nav-toggle {
+    all: unset; box-sizing: border-box; cursor: pointer; order: 2; margin-left: auto;
+    display: inline-flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 12px;
+    font: 500 14px var(--mono); color: var(--bright); border: 1px solid var(--rule-lt);
+  }
+  .nav-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .nav-bars { width: 15px; height: 10px; border-block: 2px solid currentColor; position: relative; }
+  .nav-bars::after { content: ''; position: absolute; inset: 2px 0 auto; height: 2px; background: currentColor; }
+  .rail-link { font-size: 14px; }
+  .rail.nav-open .rail-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px;
+    max-height: calc(100vh - 70px); overflow: hidden auto; padding-bottom: 6px;
+  }
+  .rail.nav-open .rail-link { min-height: 46px; font-size: 15px; border-bottom: 1px solid var(--rule); }
+  .rail.nav-open .rail-link.active { border-bottom-color: var(--tab, var(--amber)); }
+
+  /* Home page: one headline figure from each of four sections, in view
+     together. Topic pages keep the single strip, so their topic comes sooner. */
+  body:not(:has([data-topic-page])) .ticker-wrap::after { display: none; }
+  body:not(:has([data-topic-page])) .ticker:has(.tick) { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); }
+  body:not(:has([data-topic-page])) .tick { min-width: 0; border-right: none; background: var(--panel); display: flex; flex-direction: column; padding: 7px 12px 6px; }
+  body:not(:has([data-topic-page])) .tick:is([data-key="ua_protection"], [data-key="ua_alerts_now"]) { display: none; }
+  body:not(:has([data-topic-page])) .tick-label { white-space: normal; flex: 1 0 auto; margin-bottom: 1px; }
+  body:not(:has([data-topic-page])) .tick-meta { margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tick-label { font: 14px/1.2 var(--prose); color: var(--text); text-wrap: balance; }
+  .tick-value { font-size: 21px; line-height: 1.25; }
+  .tick-meta { font: 13px var(--prose); color: var(--dim); }
+
+  /* One-line status bar. */
+  .health-bar { flex-wrap: nowrap; gap: 10px; min-height: 36px; font-size: 12.5px; white-space: nowrap; }
+  .health-main { overflow: hidden; text-overflow: ellipsis; }
+  .health-more { font-size: 0; }
+  .health-caret { font-size: 14px; }
+
+  /* A section opened from the menu starts just under the sticky bar. */
+  html { scroll-padding-top: 88px; }
+  .block { scroll-margin-top: 0; padding-top: 12px; }
+
+  .masthead { padding: 12px 14px 10px; }
+  .masthead h1 { margin-bottom: 5px; }
+  .standfirst { line-height: 1.42; }
+  .legend { padding: 8px 14px 2px; }
+  .block-intro { line-height: 1.42; }
+  .byline { margin-top: 5px; font-size: 14px; }
+  .legend-hint { display: none; }
+
+  /* Reading text at 16px; labels no smaller than 12.5px. */
+  .standfirst, .block-intro, .panel-measures, .feed-title, .cx-context li { font-size: 16px; }
+  .panel-caveat, .legend-grid dd { font-size: 15px; }
+  .block-head h2 { font-size: 17px; }
+  .panel-title { font-size: 15px; }
+  .legend h2, .legend-key, .legend-foot, .feed-head, .topic-home a { font-size: 14px; }
+  .panel-src, .panel-cadence, .panel-freshnote, .panel-flag, .tag, .feed-time, .legend-key-label,
+  .panel-dl > summary, .panel-table > summary, .theme-toggle, .theme-toggle-state { font-size: 12.5px; }
+  .panel-dl-menu a, .panel-dl-menu p { font-size: 13.5px; }
+}

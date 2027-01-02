@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Phone layout: a Sections button that lists every section, four headline figures
+  in view together, a one-line status bar, a shorter introduction and larger text.
+  Headline figures now open the section they come from, on any screen.
 - Russian gas page updated for the first day of the LNG ban: the last cargoes, the
   court challenges, and a source that disagrees with the 2026 trend.
 - Charts no longer fail when sections are opened quickly: the page makes six

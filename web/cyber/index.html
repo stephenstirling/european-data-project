@@ -44,7 +44,7 @@
 <!-- ?v= is a cache-buster: CSS, JS and icons are served with a 7-day
      browser cache, so without it a returning visitor keeps the OLD stylesheet
      against NEW markup. Bump the value whenever style.css or app.js changes. -->
-<link rel="stylesheet" href="/style.css?v=20261229a">
+<link rel="stylesheet" href="/style.css?v=20270101a">
 <script>
   // Applied before first paint to avoid a flash of the wrong theme.
   // Dark is the default; the OS preference is not consulted. Light is opt-in
@@ -242,7 +242,10 @@
 <linearGradient id="lmdataG" x1="415" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d6dff"/><stop offset="1" stop-color="#18bdf7"/></linearGradient>
 </defs><g transform="translate(60 250)"><path d="M245.0,44.1 A145,145 0 1 0 246.7,284.8" fill="none" stroke="url(#lmarcG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="245.0" cy="44.1" r="11" fill="url(#lmdotG)"/><circle cx="66.1" cy="271.0" r="11" fill="url(#lmdotG)"/><path d="M78,80 L204,80 L180,111 L107.5,111 L107.5,134 L174,134 L174,180 L107.5,180 L107.5,229 L190,229 L209,254 L78,254 Q72,254 72,248 L72,86 Q72,80 78,80 Z" fill="currentColor"/><path d="M197,118.0 L209,102.0 L274,102.0 L274,118.0 Z" fill="url(#lmbarG)"/><circle cx="274" cy="110" r="12.5" fill="url(#lmdotG)"/><rect x="160" y="133.0" width="156" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="316" cy="141" r="12.5" fill="url(#lmdotG)"/><rect x="190" y="163.5" width="70" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="260" cy="171.5" r="12.5" fill="url(#lmdotG)"/><rect x="165" y="193.5" width="133" height="16" rx="8.0" fill="url(#lmbarF)"/><circle cx="298" cy="201.5" r="12.5" fill="url(#lmdotG)"/><path d="M209,241.0 L221,225.0 L254,225.0 L254,241.0 Z" fill="url(#lmbarG)"/><circle cx="254" cy="233" r="12.5" fill="url(#lmdotG)"/></g></svg>
     </a>
-    <nav class="rail-nav" aria-label="Categories">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="rail-nav">
+      <span class="nav-bars" aria-hidden="true"></span>Sections
+    </button>
+    <nav class="rail-nav" id="rail-nav" aria-label="Categories">
       <a href="/ukraine/" class="rail-link" data-accent="ukraine"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8.6" cy="9.4" r="7.1" class="k-ub"/><path d="M1.5 9.4a7.1 7.1 0 0 0 14.2 0z" class="k-uy"/><circle cx="15.4" cy="14.6" r="8.1" class="k-gap"/><circle cx="15.4" cy="14.6" r="7.1" class="k-rb"/><path d="M8.7 12.25a7.1 7.1 0 0 1 13.4 0z" class="k-rw"/><path d="M8.7 16.95a7.1 7.1 0 0 0 13.4 0z" class="k-rr"/></svg>Ukraine &amp; Russia</a>
       <a href="/accession/" class="rail-link" data-accent="accession"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" class="k-eu"/><circle cx="12.00" cy="5.10" r="1.25" class="k-star"/><circle cx="15.45" cy="6.02" r="1.25" class="k-star"/><circle cx="17.98" cy="8.55" r="1.25" class="k-star"/><circle cx="18.90" cy="12.00" r="1.25" class="k-star"/><circle cx="17.98" cy="15.45" r="1.25" class="k-star"/><circle cx="15.45" cy="17.98" r="1.25" class="k-star"/><circle cx="12.00" cy="18.90" r="1.25" class="k-star"/><circle cx="8.55" cy="17.98" r="1.25" class="k-star"/><circle cx="6.02" cy="15.45" r="1.25" class="k-star"/><circle cx="5.10" cy="12.00" r="1.25" class="k-star"/><circle cx="6.02" cy="8.55" r="1.25" class="k-star"/><circle cx="8.55" cy="6.02" r="1.25" class="k-star"/></svg>EU accession</a>
       <a href="/energy/" class="rail-link" data-accent="energy"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" class="a"/><path d="M13.6 3.6 6.4 13.4h4.7l-1 7 7.5-10.1h-4.9z" class="k-bolt"/></svg>Energy</a>
@@ -401,6 +404,6 @@
 </div>
 
 <script src="/plotly-basic.min.js?v=4.4.0"></script>
-<script src="/app.js?v=20261230a"></script>
+<script src="/app.js?v=20270101a"></script>
 </body>
 </html>

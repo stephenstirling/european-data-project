@@ -606,15 +606,20 @@ async function renderTicker() {
       const delta = s.change_pct === null || s.change_pct === undefined
         ? ''
         : `<span class="tick-delta ${esc(s.direction)}">${s.change_pct >= 0 ? '+' : ''}${s.change_pct.toFixed(1)}%</span>`;
+      // Each figure opens the section it comes from.
+      const tab = document.querySelector(`.rail-link[data-accent="${s.category}"]`);
+      const [open, close] = tab
+        ? [`<a class="tick" href="${esc(tab.getAttribute('href'))}" data-section="${esc(s.category)}" data-key="${esc(s.key)}">`, '</a>']
+        : [`<div class="tick" data-key="${esc(s.key)}">`, '</div>'];
       return `
-        <div class="tick">
+        ${open}
           <div class="tick-label">${esc(s.label)}</div>
           <div class="tick-row">
             <span class="tick-value${hasValue ? '' : ' na'}">${hasValue ? fmtValue(s.value) : 'no data'}</span>
             ${delta}
           </div>
           <div class="tick-meta">${esc(s.source)}${s.period ? ' · ' + fmtPeriod(s.period) : ''}</div>
-        </div>`;
+        ${close}`;
     }).join('');
 
     fetchEl.textContent = summary.last_fetch
@@ -622,7 +627,7 @@ async function renderTicker() {
           { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
       : 'no data yet';
   } catch (err) {
-    el.innerHTML = '<div class="ticker-empty">Data store unreachable. Check the api and db containers.</div>';
+    el.innerHTML = '<div class="ticker-empty">Headline figures are unavailable right now.</div>';
     console.error(err);
   }
 }
@@ -745,12 +750,15 @@ async function renderHealth() {
     const h = await getJSON('/api/health/summary');
     root.dataset.state = h.stale_count ? 'stale' : 'ok';
     const when = h.last_refresh ? new Date(h.last_refresh) : null;
-    main.textContent = when ? `Last data refresh ${ago(h.last_refresh)}` : 'No successful data refresh yet';
+    // A phone has room for one line, so it gets the shorter wording.
+    main.innerHTML = when
+      ? `<span class="wide-only">Last data refresh</span><span class="phone-only">Updated</span> ${ago(h.last_refresh)}`
+      : 'No data refresh yet';
     main.title = when ? when.toLocaleString() : '';
     const live = h.source_count - h.inactive_count;
-    sub.textContent = h.stale_count
-      ? `${h.stale_count} of ${live} sources stale`
-      : `All ${live} sources current`;
+    sub.innerHTML = h.stale_count
+      ? `${h.stale_count} <span class="wide-only">of ${live} </span>${h.stale_count === 1 ? '<span class="wide-only">sources</span><span class="phone-only">source</span>' : 'sources'} stale`
+      : `All <span class="wide-only">${live} </span>sources current`;
     list.innerHTML = `
       <table class="health-table">
         <caption class="sr-only">Data sources, their status and last successful fetch</caption>
@@ -967,7 +975,13 @@ const Router = {
     this.renderTab(target);
     // Scroll the content back to the top; otherwise switching from a long tab
     // to a short one leaves the reader mid-page looking at nothing.
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    // On a phone the page introduction fills most of the screen, so a section
+    // the reader chose opens at its own heading instead.
+    if (push && window.matchMedia('(max-width: 760px)').matches) {
+      target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   },
 
   // Render only what this tab contains, and only the first time it's shown.
@@ -1029,6 +1043,12 @@ const Router = {
         this.activate(next.getAttribute('aria-controls'), { push: true });
       });
     });
+    document.getElementById('ticker').addEventListener('click', e => {
+      const a = e.target.closest('a[data-section]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      this.activate(a.dataset.section, { push: true });
+    });
     document.querySelectorAll('.block[role="tabpanel"]').forEach(p => {
       const h = p.querySelector('h2');
       if (h) p.setAttribute('aria-label', h.textContent.trim());
@@ -1041,6 +1061,29 @@ const Router = {
   },
 };
 
+// --------------------------------------------------------- phone menu ---
+// The Sections button, shown only on a phone, opens the sideways menu out into
+// a list of every section.
+function initNavToggle() {
+  const btn = document.getElementById('nav-toggle');
+  const rail = btn && btn.closest('.rail');
+  if (!rail) return;
+  const set = open => {
+    rail.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    const here = rail.querySelector('.rail-link.active');
+    if (!open && here) here.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  const isOpen = () => rail.classList.contains('nav-open');
+  btn.addEventListener('click', () => set(!isOpen()));
+  // Capture, so the list has closed before the router scrolls to the section.
+  rail.querySelector('.rail-nav').addEventListener('click', e => {
+    if (isOpen() && e.target.closest('.rail-link')) set(false);
+  }, true);
+  document.addEventListener('click', e => { if (isOpen() && !rail.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
+}
+
 // ----------------------------------------------------------------- init ---
 async function init() {
   Consent.init();
@@ -1048,6 +1091,7 @@ async function init() {
   startClock();
   renderTicker();      // not awaited: the menu must work even if this is slow
   initHealth();
+  initNavToggle();
   Router.init();
 }
 
